@@ -1,0 +1,7 @@
+define memory mem with size = 4G;
+define region RAM = mem:[from 0x00000000 to 0x000FFFFF];
+define block CSTACK with size = 0x4000 { };
+define block HEAP with size = 0x4000 { };
+initialize by copy { readwrite };
+do not initialize { section .noinit };
+place in RAM { readonly, readwrite, block CSTACK, block HEAP };

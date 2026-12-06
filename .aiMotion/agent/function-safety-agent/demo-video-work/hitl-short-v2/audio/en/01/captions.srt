@@ -1,0 +1,11 @@
+1
+00:00:00,100 --> 00:00:03,655
+The methodology combines a workflow and toolchain.
+
+2
+00:00:03,655 --> 00:00:07,895
+People guide each stage; AI supports evidence-aware work and reusable
+
+3
+00:00:07,895 --> 00:00:09,075
+learning.

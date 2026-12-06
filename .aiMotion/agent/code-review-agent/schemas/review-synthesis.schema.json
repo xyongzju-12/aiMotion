@@ -1,0 +1,998 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "review-synthesis.schema.json",
+    "title": "Code Review Synthesis",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "generated_at_utc",
+        "repository",
+        "before_sha",
+        "after_sha",
+        "commit_range",
+        "sha_identities",
+        "evidence_manifest",
+        "jira_requirements",
+        "functional_jira_mapping",
+        "specialists",
+        "findings",
+        "finding_ids",
+        "overall_outcome",
+        "safety_route",
+        "human_attention",
+        "decision_scope",
+        "unknown_checks",
+        "open_actions",
+        "review_role",
+        "technical_outcome",
+        "assessments",
+        "checklist",
+        "jira_assessments",
+        "review_record_coverage",
+        "generation_checks"
+    ],
+    "properties": {
+        "schema_version": {
+            "type": "string",
+            "const": "1.0"
+        },
+        "generated_at_utc": {
+            "type": "string",
+            "minLength": 1
+        },
+        "repository": {
+            "type": "string",
+            "minLength": 1
+        },
+        "before_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+        },
+        "after_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+        },
+        "commit_range": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}\\.\\.[0-9a-f]{40}$"
+        },
+        "sha_identities": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+                "$ref": "#/$defs/sha_identity"
+            }
+        },
+        "evidence_manifest": {
+            "type": "string",
+            "const": "evidence-manifest.json"
+        },
+        "jira_requirements": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "status",
+                "jira_keys",
+                "detail",
+                "commits_without_jira_keys"
+            ],
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "READY",
+                        "BLOCKED"
+                    ]
+                },
+                "jira_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9]*-\\d+$"
+                    }
+                },
+                "detail": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "commits_without_jira_keys": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "functional_jira_mapping": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "status",
+                "file",
+                "group_count",
+                "unmapped_group_ids",
+                "ambiguous_group_ids"
+            ],
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "READY",
+                        "BLOCKED"
+                    ]
+                },
+                "file": {
+                    "type": "string",
+                    "const": "mappings/functional-jira-map.json"
+                },
+                "group_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "unmapped_group_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^FG-[A-Z0-9][A-Z0-9_-]*$"
+                    }
+                },
+                "ambiguous_group_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^FG-[A-Z0-9][A-Z0-9_-]*$"
+                    }
+                }
+            }
+        },
+        "specialists": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "review_dimension",
+                    "specialist",
+                    "status",
+                    "file"
+                ],
+                "properties": {
+                    "review_dimension": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "specialist": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "COMPLETE",
+                            "BLOCKED",
+                            "NOT_APPLICABLE"
+                        ]
+                    },
+                    "file": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            }
+        },
+        "findings": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "review_dimension",
+                    "specialist",
+                    "responsible_owners",
+                    "finding"
+                ],
+                "properties": {
+                    "review_dimension": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "specialist": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "responsible_owners": {
+                        "type": "array",
+                        "minItems": 1,
+                        "uniqueItems": true,
+                        "items": {
+                            "$ref": "#/$defs/responsible_owner"
+                        }
+                    },
+                    "finding": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "finding_ids": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "finding_count": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "overall_outcome": {
+            "type": "string",
+            "enum": [
+                "BLOCKED",
+                "FAIL",
+                "CONDITIONAL",
+                "PASS_WITHIN_SCOPE"
+            ]
+        },
+        "safety_route": {
+            "type": "string",
+            "enum": [
+                "NOT_TRIGGERED",
+                "SAFETY_REVIEW_REQUIRED"
+            ]
+        },
+        "human_attention": {
+            "type": "string",
+            "enum": [
+                "NOT_REQUIRED",
+                "RECOMMENDED"
+            ]
+        },
+        "decision_scope": {
+            "type": "string",
+            "const": "TECHNICAL_ADVICE_ONLY"
+        },
+        "unknown_checks": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "open_actions": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "review_role": {
+            "type": "string",
+            "enum": [
+                "Developer",
+                "Reviewer"
+            ]
+        },
+        "technical_outcome": {
+            "type": "string",
+            "enum": [
+                "BLOCKED",
+                "FAIL",
+                "CONDITIONAL",
+                "PASS_WITHIN_SCOPE"
+            ]
+        },
+        "assessments": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/assessment"
+            }
+        },
+        "checklist": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "review_dimension",
+                    "functional_group_id",
+                    "jira_keys",
+                    "check"
+                ],
+                "properties": {
+                    "review_dimension": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                    },
+                    "functional_group_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                    },
+                    "jira_keys": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        }
+                    },
+                    "check": {
+                        "$ref": "#/$defs/check"
+                    }
+                }
+            }
+        },
+        "jira_assessments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "jira_key",
+                    "functional_group_ids",
+                    "status",
+                    "incomplete_assessment_ids"
+                ],
+                "properties": {
+                    "jira_key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                    },
+                    "functional_group_ids": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Z0-9_-]+$"
+                        }
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "PASS",
+                            "GAP",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                        ]
+                    },
+                    "incomplete_assessment_ids": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Z0-9_-]+$"
+                        }
+                    },
+                    "scope_reason": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            }
+        },
+        "review_record_coverage": {
+            "type": "object"
+        },
+        "evidence_root": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+        },
+        "review_output_root": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+        },
+        "run_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+        },
+        "generation_checks": {
+            "type": "array",
+            "items": {
+                "type": "object"
+            }
+        },
+        "review_scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "schema_version",
+                "before_sha",
+                "after_sha",
+                "ignore_file",
+                "ignore_file_sha256",
+                "ignore_entries",
+                "ignored_changed_paths",
+                "reviewed_changed_paths",
+                "status"
+            ],
+            "properties": {
+                "schema_version": {
+                    "type": "string",
+                    "const": "1.0"
+                },
+                "before_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                },
+                "after_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                },
+                "ignore_file": {
+                    "type": "string",
+                    "const": "review-ignore.txt"
+                },
+                "ignore_file_sha256": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "pattern": "^[0-9a-f]{64}$"
+                },
+                "ignore_entries": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "ignored_changed_paths": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "reviewed_changed_paths": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "READY",
+                        "NO_REVIEWABLE_CHANGES"
+                    ]
+                }
+            }
+        },
+        "ignored_only_jira_keys": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        }
+    },
+    "$defs": {
+        "person_identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "name",
+                "email"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "sha_identity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "role",
+                "sha",
+                "author",
+                "committer",
+                "authored_at",
+                "committed_at",
+                "subject"
+            ],
+            "properties": {
+                "role": {
+                    "type": "string",
+                    "enum": [
+                        "before",
+                        "intermediate",
+                        "after"
+                    ]
+                },
+                "sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                },
+                "author": {
+                    "$ref": "#/$defs/person_identity"
+                },
+                "committer": {
+                    "$ref": "#/$defs/person_identity"
+                },
+                "authored_at": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "committed_at": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "subject": {
+                    "type": "string"
+                }
+            }
+        },
+        "responsible_owner": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "sha",
+                "name",
+                "email",
+                "identity_source"
+            ],
+            "properties": {
+                "sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                },
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "email": {
+                    "type": "string"
+                },
+                "identity_source": {
+                    "type": "string",
+                    "const": "GIT_AUTHOR"
+                }
+            }
+        },
+        "check": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "check_id",
+                "status",
+                "summary",
+                "evidence",
+                "finding_ids"
+            ],
+            "properties": {
+                "check_id": {
+                    "type": "string",
+                    "pattern": "^(B0[1-3]|R0[1-5]|D0[1-3]|I0[1-4]|T0[1-6]|C0[1-2])$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "PASS",
+                        "GAP",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                    ]
+                },
+                "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "source",
+                            "detail",
+                            "authority"
+                        ],
+                        "properties": {
+                            "source": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "detail": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "authority": {
+                                "type": "string",
+                                "enum": [
+                                    "CODE",
+                                    "GIT_COMMIT",
+                                    "ISSUE_FIELD",
+                                    "COMMENT",
+                                    "ATTACHMENT",
+                                    "PROJECT_RULE",
+                                    "TOOL_RESULT",
+                                    "REVIEWER_INFERENCE",
+                                    "EVIDENCE_GAP"
+                                ]
+                            },
+                            "jira_citation": {
+                                "$ref": "#/$defs/jira_citation"
+                            }
+                        }
+                    }
+                },
+                "finding_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_-]+$"
+                    }
+                },
+                "impact": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "closure": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                }
+            }
+        },
+        "complexity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "level",
+                "rationale",
+                "risk_factors",
+                "required_depth",
+                "evidence"
+            ],
+            "properties": {
+                "level": {
+                    "type": "string",
+                    "enum": [
+                        "LOW",
+                        "MEDIUM",
+                        "HIGH",
+                        "UNKNOWN"
+                    ]
+                },
+                "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "risk_factors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                    }
+                },
+                "required_depth": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "design",
+                        "impact",
+                        "tests"
+                    ],
+                    "properties": {
+                        "design": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "impact": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "tests": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        }
+                    }
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "source",
+                            "detail",
+                            "authority"
+                        ],
+                        "properties": {
+                            "source": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "detail": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "authority": {
+                                "type": "string",
+                                "enum": [
+                                    "CODE",
+                                    "GIT_COMMIT",
+                                    "ISSUE_FIELD",
+                                    "COMMENT",
+                                    "ATTACHMENT",
+                                    "PROJECT_RULE",
+                                    "TOOL_RESULT",
+                                    "REVIEWER_INFERENCE",
+                                    "EVIDENCE_GAP"
+                                ]
+                            },
+                            "jira_citation": {
+                                "$ref": "#/$defs/jira_citation"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "topic",
+                "functional_group_id",
+                "status",
+                "summary",
+                "evidence",
+                "finding_ids",
+                "checks"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_-]+$"
+                },
+                "topic": {
+                    "type": "string",
+                    "enum": [
+                        "requirements-quality",
+                        "design-completeness",
+                        "impact-analysis",
+                        "test-execution",
+                        "test-coverage"
+                    ]
+                },
+                "functional_group_id": {
+                    "type": "string",
+                    "pattern": "^(FG-[A-Z0-9][A-Z0-9_-]*|PACKAGE)$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "PASS",
+                        "GAP",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                    ]
+                },
+                "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "source",
+                            "detail",
+                            "authority"
+                        ],
+                        "properties": {
+                            "source": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "detail": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "authority": {
+                                "type": "string",
+                                "enum": [
+                                    "CODE",
+                                    "GIT_COMMIT",
+                                    "ISSUE_FIELD",
+                                    "COMMENT",
+                                    "ATTACHMENT",
+                                    "PROJECT_RULE",
+                                    "TOOL_RESULT",
+                                    "REVIEWER_INFERENCE",
+                                    "EVIDENCE_GAP"
+                                ]
+                            },
+                            "jira_citation": {
+                                "$ref": "#/$defs/jira_citation"
+                            }
+                        }
+                    }
+                },
+                "finding_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_-]+$"
+                    }
+                },
+                "checks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "impact": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "closure": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "complexity": {
+                    "$ref": "#/$defs/complexity"
+                },
+                "execution_status": {
+                    "type": "string",
+                    "enum": [
+                        "NOT_RUN",
+                        "PLANNED",
+                        "EXECUTED_PASS",
+                        "EXECUTED_FAIL",
+                        "PARTIAL",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                    ]
+                },
+                "execution": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "tested_sha",
+                        "configuration",
+                        "environment",
+                        "procedure",
+                        "executed_at",
+                        "result_artifact",
+                        "applicability",
+                        "result_sha256"
+                    ],
+                    "properties": {
+                        "tested_sha": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{40}$"
+                        },
+                        "configuration": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "environment": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "procedure": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "executed_at": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "result_artifact": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "applicability": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "result_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                        }
+                    }
+                }
+            },
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "topic": {
+                                "const": "requirements-quality"
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": [
+                            "complexity"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "topic": {
+                                "const": "test-execution"
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": [
+                            "execution_status"
+                        ]
+                    }
+                }
+            ]
+        },
+        "jira_citation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "key",
+                "markdown",
+                "section"
+            ],
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9]*-\\d+$"
+                },
+                "markdown": {
+                    "type": "string",
+                    "pattern": "^jira-requirements/[A-Z][A-Z0-9]*-\\d+\\.md$"
+                },
+                "section": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        }
+    }
+}

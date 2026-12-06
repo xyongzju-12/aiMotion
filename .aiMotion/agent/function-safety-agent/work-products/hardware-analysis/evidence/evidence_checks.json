@@ -1,0 +1,338 @@
+{
+  "status": "PASS",
+  "pin_checks": [
+    {
+      "board": "control",
+      "component": "IC10",
+      "pin": "1",
+      "net": "STO1_EN",
+      "pst_source_lines": [
+        763
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC10",
+      "pin": "19",
+      "net": "SF_MCU1_EN",
+      "pst_source_lines": [
+        982
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC10",
+      "pin": "20",
+      "net": "P5M_STO",
+      "pst_source_lines": [
+        12314
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC11",
+      "pin": "1",
+      "net": "STO2_EN",
+      "pst_source_lines": [
+        13061
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC11",
+      "pin": "19",
+      "net": "SF_MCU2_EN",
+      "pst_source_lines": [
+        923
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC11",
+      "pin": "20",
+      "net": "P5M",
+      "pst_source_lines": [
+        8221
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC13",
+      "pin": "5",
+      "net": "P5M_STO",
+      "pst_source_lines": [
+        12287
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC13",
+      "pin": "2",
+      "net": "0VM",
+      "pst_source_lines": [
+        1736
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "7",
+      "net": "STM_BUF_TEST_FB_1",
+      "pst_source_lines": [
+        1129
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "10",
+      "net": "STM_BUF_TEST_1",
+      "pst_source_lines": [
+        1075
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "12",
+      "net": "STM_BUF_TEST_FB_2",
+      "pst_source_lines": [
+        1194
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "14",
+      "net": "STM_BUF_TEST_2",
+      "pst_source_lines": [
+        1166
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "15",
+      "net": "P5M_STO_DET2",
+      "pst_source_lines": [
+        6302
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "16",
+      "net": "P3.3M_DET2",
+      "pst_source_lines": [
+        5439
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "17",
+      "net": "P5M_DET2",
+      "pst_source_lines": [
+        6228
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "19",
+      "net": "STM_STO1_TEST",
+      "pst_source_lines": [
+        5023
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "21",
+      "net": "STM_STO2_TEST",
+      "pst_source_lines": [
+        5055
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "22",
+      "net": "STO1_TEST_FB",
+      "pst_source_lines": [
+        5257
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "23",
+      "net": "STO2_TEST_FB",
+      "pst_source_lines": [
+        5218
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "28",
+      "net": "P5M_STO_DET",
+      "pst_source_lines": [
+        5345
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "29",
+      "net": "P5M_DET",
+      "pst_source_lines": [
+        3580
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "30",
+      "net": "STM_EN_1",
+      "pst_source_lines": [
+        6675
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC24",
+      "pin": "31",
+      "net": "STM_EN_2",
+      "pst_source_lines": [
+        8490
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC52",
+      "pin": "5",
+      "net": "P5M_STO",
+      "pst_source_lines": [
+        12329
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC52",
+      "pin": "1",
+      "net": "P5M_DET",
+      "pst_source_lines": [
+        3571
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC52",
+      "pin": "6",
+      "net": "P5M_DET",
+      "pst_source_lines": [
+        3574
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC55",
+      "pin": "5",
+      "net": "P5M",
+      "pst_source_lines": [
+        8236
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC55",
+      "pin": "1",
+      "net": "P5M_STO_DET",
+      "pst_source_lines": [
+        5336
+      ]
+    },
+    {
+      "board": "control",
+      "component": "IC55",
+      "pin": "6",
+      "net": "P5M_STO_DET",
+      "pst_source_lines": [
+        5339
+      ]
+    }
+  ],
+  "PWM_chain_checks": [
+    {
+      "signal": "UH",
+      "CN8_S2_pin_position": 15,
+      "IC10_input_net": "N17902590",
+      "IC10_output_IC11_input_net": "N17902594",
+      "IC11_output_net": "N18021963",
+      "physical_mating_verified": false
+    },
+    {
+      "signal": "VH",
+      "CN8_S2_pin_position": 17,
+      "IC10_input_net": "N17902607",
+      "IC10_output_IC11_input_net": "N17902611",
+      "IC11_output_net": "N18021969",
+      "physical_mating_verified": false
+    },
+    {
+      "signal": "WH",
+      "CN8_S2_pin_position": 19,
+      "IC10_input_net": "N17902617",
+      "IC10_output_IC11_input_net": "N17902621",
+      "IC11_output_net": "N18021975",
+      "physical_mating_verified": false
+    },
+    {
+      "signal": "UL",
+      "CN8_S2_pin_position": 16,
+      "IC10_input_net": "N17902812",
+      "IC10_output_IC11_input_net": "N17902816",
+      "IC11_output_net": "N18021981",
+      "physical_mating_verified": false
+    },
+    {
+      "signal": "VL",
+      "CN8_S2_pin_position": 18,
+      "IC10_input_net": "N17902829",
+      "IC10_output_IC11_input_net": "N17902833",
+      "IC11_output_net": "N18021987",
+      "physical_mating_verified": false
+    },
+    {
+      "signal": "WL",
+      "CN8_S2_pin_position": 20,
+      "IC10_input_net": "N17902839",
+      "IC10_output_IC11_input_net": "N17902843",
+      "IC11_output_net": "N18021993",
+      "physical_mating_verified": false
+    }
+  ],
+  "path_ids": [
+    "SCH-STO-A-001",
+    "SCH-STO-B-001",
+    "SCH-PWM-001",
+    "SCH-LINK-001",
+    "SCH-DRV-001",
+    "SCH-DIAG-A-001",
+    "SCH-DIAG-B-001",
+    "SCH-BUF-A-001",
+    "SCH-BUF-B-001",
+    "SCH-MCU-001",
+    "SCH-SUP-D01",
+    "SCH-SUP-D02",
+    "SCH-SUP-A01",
+    "SCH-CCF-001",
+    "SCH-CCF-002",
+    "SCH-CCF-003",
+    "SCH-CARD-001"
+  ],
+  "source_hashes_unchanged": true,
+  "historical_inputs_used": false,
+  "limitation": "Machine checks establish connectivity consistency, not electrical behavior or safety credit."
+}

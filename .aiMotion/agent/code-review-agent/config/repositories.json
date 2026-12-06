@@ -1,0 +1,10 @@
+{
+    "schema_version": "1.0",
+    "repositories": {
+        "LXM18H": {
+            "repository_path": "C:\\Workspace\\Github\\LXM18H",
+            "review_root": "C:\\Workspace\\Github\\LXM18H-review",
+            "remote": "origin"
+        }
+    }
+}

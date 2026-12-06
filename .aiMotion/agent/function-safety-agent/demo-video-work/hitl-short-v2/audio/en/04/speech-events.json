@@ -1,0 +1,128 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  3,
+        "Text":  "The"
+    },
+    {
+        "Char":  4,
+        "At":  0.21,
+        "Length":  8,
+        "Text":  "hardware"
+    },
+    {
+        "Char":  13,
+        "At":  0.695,
+        "Length":  5,
+        "Text":  "Skill"
+    },
+    {
+        "Char":  19,
+        "At":  1,
+        "Length":  6,
+        "Text":  "parses"
+    },
+    {
+        "Char":  26,
+        "At":  1.49,
+        "Length":  8,
+        "Text":  "netlists"
+    },
+    {
+        "Char":  35,
+        "At":  2.0549999999999997,
+        "Length":  6,
+        "Text":  "before"
+    },
+    {
+        "Char":  42,
+        "At":  2.4299999999999997,
+        "Length":  8,
+        "Text":  "checking"
+    },
+    {
+        "Char":  51,
+        "At":  2.8049999999999997,
+        "Length":  4,
+        "Text":  "PDFs"
+    },
+    {
+        "Char":  57,
+        "At":  4.47,
+        "Length":  2,
+        "Text":  "It"
+    },
+    {
+        "Char":  60,
+        "At":  4.6,
+        "Length":  6,
+        "Text":  "traces"
+    },
+    {
+        "Char":  67,
+        "At":  5.05,
+        "Length":  3,
+        "Text":  "STO"
+    },
+    {
+        "Char":  72,
+        "At":  5.535,
+        "Length":  11,
+        "Text":  "diagnostics"
+    },
+    {
+        "Char":  85,
+        "At":  6.5749999999999993,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  89,
+        "At":  6.705,
+        "Length":  6,
+        "Text":  "shared"
+    },
+    {
+        "Char":  96,
+        "At":  7.0699999999999994,
+        "Length":  9,
+        "Text":  "resources"
+    },
+    {
+        "Char":  107,
+        "At":  8.645,
+        "Length":  12,
+        "Text":  "Connectivity"
+    },
+    {
+        "Char":  120,
+        "At":  9.32,
+        "Length":  5,
+        "Text":  "alone"
+    },
+    {
+        "Char":  126,
+        "At":  9.6749999999999989,
+        "Length":  6,
+        "Text":  "proves"
+    },
+    {
+        "Char":  133,
+        "At":  10.045,
+        "Length":  2,
+        "Text":  "no"
+    },
+    {
+        "Char":  136,
+        "At":  10.26,
+        "Length":  6,
+        "Text":  "safety"
+    },
+    {
+        "Char":  143,
+        "At":  10.75,
+        "Length":  9,
+        "Text":  "integrity"
+    }
+]

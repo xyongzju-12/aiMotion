@@ -1,0 +1,676 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "review-findings.schema.json",
+    "title": "Code Review Specialist Findings",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "review_dimension",
+        "specialist",
+        "evidence_manifest",
+        "repository",
+        "before_sha",
+        "after_sha",
+        "status",
+        "findings"
+    ],
+    "properties": {
+        "schema_version": {
+            "type": "string",
+            "const": "1.0"
+        },
+        "review_dimension": {
+            "type": "string",
+            "enum": [
+                "requirements",
+                "design-and-logic",
+                "architecture",
+                "standards",
+                "tests",
+                "safety-routing"
+            ]
+        },
+        "specialist": {
+            "type": "string",
+            "minLength": 1
+        },
+        "evidence_manifest": {
+            "type": "string",
+            "minLength": 1
+        },
+        "repository": {
+            "type": "string",
+            "minLength": 1
+        },
+        "before_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+        },
+        "after_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "COMPLETE",
+                "BLOCKED",
+                "NOT_APPLICABLE"
+            ]
+        },
+        "findings": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/finding"
+            }
+        },
+        "assessments": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/assessment"
+            }
+        },
+        "checks": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/check"
+            }
+        }
+    },
+    "$defs": {
+        "finding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "severity",
+                "outcome",
+                "title",
+                "evidence",
+                "impact",
+                "closure",
+                "basis",
+                "confidence",
+                "related_shas"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_-]+$"
+                },
+                "severity": {
+                    "type": "string",
+                    "enum": [
+                        "Critical",
+                        "Major",
+                        "Minor",
+                        "Observation",
+                        "Inherited Risk"
+                    ]
+                },
+                "outcome": {
+                    "type": "string",
+                    "enum": [
+                        "BLOCKED",
+                        "FAIL",
+                        "CONDITIONAL",
+                        "PASS_WITHIN_SCOPE"
+                    ]
+                },
+                "title": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "source",
+                            "detail",
+                            "authority"
+                        ],
+                        "properties": {
+                            "source": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "detail": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "authority": {
+                                "type": "string",
+                                "enum": [
+                                    "CODE",
+                                    "GIT_COMMIT",
+                                    "ISSUE_FIELD",
+                                    "COMMENT",
+                                    "ATTACHMENT",
+                                    "PROJECT_RULE",
+                                    "TOOL_RESULT",
+                                    "REVIEWER_INFERENCE",
+                                    "EVIDENCE_GAP"
+                                ]
+                            },
+                            "jira_citation": {
+                                "$ref": "#/$defs/jira_citation"
+                            }
+                        }
+                    }
+                },
+                "impact": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "closure": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "basis": {
+                    "type": "string",
+                    "enum": [
+                        "VERIFIED_CODE_DEFECT",
+                        "REQUIREMENT_GAP",
+                        "INFERRED_RISK",
+                        "EVIDENCE_GAP",
+                        "INHERITED_RISK",
+                        "SAFETY_ROUTING"
+                    ]
+                },
+                "confidence": {
+                    "type": "string",
+                    "enum": [
+                        "HIGH",
+                        "MEDIUM",
+                        "LOW"
+                    ]
+                },
+                "related_shas": {
+                    "description": "Exact reviewed commit SHA(s) whose changes are responsible for this finding. The validator derives responsible owners from Git metadata; reviewers must not guess owner names.",
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}$"
+                    }
+                },
+                "functional_group_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_-]+$"
+                    }
+                },
+                "safety_route": {
+                    "type": "string",
+                    "enum": [
+                        "NOT_TRIGGERED",
+                        "SAFETY_REVIEW_REQUIRED"
+                    ]
+                },
+                "location": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "file"
+                    ],
+                    "properties": {
+                        "file": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "line": {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "scope": {
+                            "type": "string",
+                            "enum": [
+                                "CHANGED",
+                                "IMPACTED_UNCHANGED"
+                            ]
+                        },
+                        "impact_chain": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "jira_citation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "key",
+                "markdown",
+                "section"
+            ],
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9]*-\\d+$"
+                },
+                "markdown": {
+                    "type": "string",
+                    "pattern": "^jira-requirements/[A-Z][A-Z0-9]*-\\d+\\.md$"
+                },
+                "section": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "check": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "check_id",
+                "status",
+                "summary",
+                "evidence",
+                "finding_ids"
+            ],
+            "properties": {
+                "check_id": {
+                    "type": "string",
+                    "pattern": "^(B0[1-3]|R0[1-5]|D0[1-3]|I0[1-4]|T0[1-6]|C0[1-2])$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "PASS",
+                        "GAP",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                    ]
+                },
+                "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "source",
+                            "detail",
+                            "authority"
+                        ],
+                        "properties": {
+                            "source": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "detail": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "authority": {
+                                "type": "string",
+                                "enum": [
+                                    "CODE",
+                                    "GIT_COMMIT",
+                                    "ISSUE_FIELD",
+                                    "COMMENT",
+                                    "ATTACHMENT",
+                                    "PROJECT_RULE",
+                                    "TOOL_RESULT",
+                                    "REVIEWER_INFERENCE",
+                                    "EVIDENCE_GAP"
+                                ]
+                            },
+                            "jira_citation": {
+                                "$ref": "#/$defs/jira_citation"
+                            }
+                        }
+                    }
+                },
+                "finding_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_-]+$"
+                    }
+                },
+                "impact": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "closure": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                }
+            }
+        },
+        "complexity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "level",
+                "rationale",
+                "risk_factors",
+                "required_depth",
+                "evidence"
+            ],
+            "properties": {
+                "level": {
+                    "type": "string",
+                    "enum": [
+                        "LOW",
+                        "MEDIUM",
+                        "HIGH",
+                        "UNKNOWN"
+                    ]
+                },
+                "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "risk_factors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                    }
+                },
+                "required_depth": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "design",
+                        "impact",
+                        "tests"
+                    ],
+                    "properties": {
+                        "design": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "impact": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "tests": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        }
+                    }
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "source",
+                            "detail",
+                            "authority"
+                        ],
+                        "properties": {
+                            "source": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "detail": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "authority": {
+                                "type": "string",
+                                "enum": [
+                                    "CODE",
+                                    "GIT_COMMIT",
+                                    "ISSUE_FIELD",
+                                    "COMMENT",
+                                    "ATTACHMENT",
+                                    "PROJECT_RULE",
+                                    "TOOL_RESULT",
+                                    "REVIEWER_INFERENCE",
+                                    "EVIDENCE_GAP"
+                                ]
+                            },
+                            "jira_citation": {
+                                "$ref": "#/$defs/jira_citation"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "topic",
+                "functional_group_id",
+                "status",
+                "summary",
+                "evidence",
+                "finding_ids",
+                "checks"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_-]+$"
+                },
+                "topic": {
+                    "type": "string",
+                    "enum": [
+                        "requirements-quality",
+                        "design-completeness",
+                        "impact-analysis",
+                        "test-execution",
+                        "test-coverage"
+                    ]
+                },
+                "functional_group_id": {
+                    "type": "string",
+                    "pattern": "^(FG-[A-Z0-9][A-Z0-9_-]*|PACKAGE)$"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "PASS",
+                        "GAP",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                    ]
+                },
+                "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "source",
+                            "detail",
+                            "authority"
+                        ],
+                        "properties": {
+                            "source": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "detail": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "authority": {
+                                "type": "string",
+                                "enum": [
+                                    "CODE",
+                                    "GIT_COMMIT",
+                                    "ISSUE_FIELD",
+                                    "COMMENT",
+                                    "ATTACHMENT",
+                                    "PROJECT_RULE",
+                                    "TOOL_RESULT",
+                                    "REVIEWER_INFERENCE",
+                                    "EVIDENCE_GAP"
+                                ]
+                            },
+                            "jira_citation": {
+                                "$ref": "#/$defs/jira_citation"
+                            }
+                        }
+                    }
+                },
+                "finding_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_-]+$"
+                    }
+                },
+                "checks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/check"
+                    }
+                },
+                "impact": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "closure": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                },
+                "complexity": {
+                    "$ref": "#/$defs/complexity"
+                },
+                "execution_status": {
+                    "type": "string",
+                    "enum": [
+                        "NOT_RUN",
+                        "PLANNED",
+                        "EXECUTED_PASS",
+                        "EXECUTED_FAIL",
+                        "PARTIAL",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                    ]
+                },
+                "execution": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "tested_sha",
+                        "configuration",
+                        "environment",
+                        "procedure",
+                        "executed_at",
+                        "result_artifact",
+                        "applicability",
+                        "result_sha256"
+                    ],
+                    "properties": {
+                        "tested_sha": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{40}$"
+                        },
+                        "configuration": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "environment": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "procedure": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "executed_at": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
+                        "result_artifact": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "applicability": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                        },
+                        "result_sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                        }
+                    }
+                }
+            },
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "topic": {
+                                "const": "requirements-quality"
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": [
+                            "complexity"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "topic": {
+                                "const": "test-execution"
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": [
+                            "execution_status"
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}

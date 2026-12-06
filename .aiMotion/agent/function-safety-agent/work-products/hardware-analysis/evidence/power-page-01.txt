@@ -1,0 +1,138 @@
+A
+A
+B
+B
+C
+C
+D
+D
+E
+E
+F
+F
+G
+G
+H
+H
+4
+4
+3
+3
+2
+2
+1
+1
+00
+ROOT
+LXM18H S3  POWER BOARD PCBA
+Page03-Gate Driver
+R288 R221 R290 R232
+= HUA25694
+LXM18H Power PCB 3PH 380V S3 VU Sheet
+R288 R221 R290 R232
+= 311064370
+R292 R245 R294 R256
+= HUA25694
+3kW
+R292 R245 R294 R256
+= 311064370
+Page01-POWER
+2kW
+Page05_I MEAS
+Design standards and specifications
+INPUT: 
+3PH AC380V~440V, 8.0A, 50/60Hz
+OUTPUT:  
+3PH AC0~440V, 11.9A, 0~500Hz, 3.0kW
+额额额额12A，峰峰额额36A；
+建建
+1、
+2、
+3、
+4、
+5、
+6、
+7、
+8、
+00
+08MAY2026
+P00618028
+Creation for ES Phase
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+1
+LXM18H
+PDM
+Silas LIU
+P00618028
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+1
+LXM18H
+PDM
+Silas LIU
+P00618028
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+1
+LXM18H
+PDM
+Silas LIU
+P00618028
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.

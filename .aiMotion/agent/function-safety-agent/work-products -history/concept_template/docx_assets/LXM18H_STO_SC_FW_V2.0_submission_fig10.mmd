@@ -1,0 +1,19 @@
+flowchart LR
+    P0["0 · Safe defaults"] --> P1["1 · Reset cause<br/>read · clear · qualify"]
+    P1 --> P2["2 · MCU self-diagnostics<br/>CPU · RAM · CRC unit"]
+    P2 --> P3["3 · Configuration CRC"]
+    P3 --> P4["4 · Device option readback"]
+    P4 --> P5["5 · Pin-configuration readback<br/>remap · arbitration input-only"]
+    P5 --> P6["6 · Supply check<br/>digital + analog + reference"]
+    P6 --> P7["7 · Test loop A"]
+    P7 --> P8["8 · Test loop B"]
+    P8 --> P9["9 · Buffer test A / B"]
+    P9 --> P10{"all executed steps pass?"}
+    P10 -- yes --> RDY["READY"]
+    P10 -- no --> FLT["DIAGNOSTIC_FAULT<br/>latched"]
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef ok fill:#e7f4ea,stroke:#2e7d46,color:#12351f;
+    classDef bad fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    class P0,P1,P2,P3,P4,P5,P6,P7,P8,P9 sw;
+    class RDY ok;
+    class FLT bad;

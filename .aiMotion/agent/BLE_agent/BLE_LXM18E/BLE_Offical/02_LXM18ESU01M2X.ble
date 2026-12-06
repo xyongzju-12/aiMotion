@@ -1,0 +1,37 @@
+# AUTOMATICALLY GENERATED FILE - DO NOT CHANGE HERE !
+# LXM18ESU01M2X
+# LXM18 EtherCAT drive, STO, 100W 1~220
+
+# command index subindex value comments parameter name
+write 1 10 3 # Login: Commissioing MAND.LOGIN
+write 1 11 0x54455354 # Level TEST MAND.ACCESSLEVEL
+
+# Vendor name: "Schneider Electric  "
+write 1 30 0x5363686E # Schn MAND.VENDOR1
+write 1 31 0x65696465 # eide MAND.VENDOR2
+write 1 32 0x7220456C # r El MAND.VENDOR3
+write 1 33 0x65637472 # ectr MAND.VENDOR4
+write 1 34 0x69632020 # ic   MAND.VENDOR5
+
+# Device name: "Lexium 18E       "
+write 1 18 0x4C657869 # Lexi MAND.PNAME1
+write 1 19 0x756D2031 # um 1 MAND.PNAME2
+write 1 20 0x38452020 # 8E    MAND.PNAME3
+write 1 21 0x20202020 #      MAND.PNAME4
+
+# Model name: e.g. "LXM18Exxxxxxxxxx"
+write 1 35 0x4C584D31 # LXM1 MAND.MNAME1
+write 1 36 0x38455355 # 8ESU MAND.MNAME2
+write 1 37 0x30314D32 # 01M2 MAND.MNAME3
+write 1 38 0x58202020 # X    MAND.MNAME4
+
+# EAN code, e.g. "3606480076640   "
+write 1 43 0x33363036 # 3606 MAND.PRODUCTCODE1
+write 1 44 0x34383730 # 4870 MAND.PRODUCTCODE2
+write 1 45 0x36343937 # 6497 MAND.PRODUCTCODE3
+write 1 46 0x38202020 # 8    MAND.PRODUCTCODE4
+
+write 4 3 3 # save to EEPROM      PARAM.MSTORE
+#write 1 11 0 # Level Normal MAND.ACCESSLEVEL
+
+# END

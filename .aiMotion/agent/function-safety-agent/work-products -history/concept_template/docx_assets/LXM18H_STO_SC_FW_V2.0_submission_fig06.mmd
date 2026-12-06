@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant A as Channel A observation
+    participant B as Channel B observation
+    participant SM as Consistency monitor
+    A-->>SM: sample active / inactive every tick
+    B-->>SM: sample active / inactive every tick
+    alt observations agree
+        SM->>SM: reset mismatch timer
+    else one channel active, the other inactive
+        SM->>SM: start or continue the mismatch timer
+        SM->>SM: apply per-input filtering and the skew allowance
+        SM->>SM: latch discrepancy fault when timer > Tmismatch_max (1 s)
+        SM->>SM: assert additive inhibit within Treact,fw (10 ms)
+    end
+    Note over SM: total detection + reaction approx. 1.01 s — the LONGEST online group

@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph CHA["Channel A"]
+        direction LR
+        A1["Opto input stage A"] --> A2["Enable network A<br/>RC low-pass"] --> A3["Output buffer A<br/>primary OE · secondary OE"]
+    end
+    subgraph CHB["Channel B"]
+        direction LR
+        B1["Opto input stage B"] --> B2["Enable network B<br/>RC low-pass"] --> B3["Output buffer B<br/>primary OE · secondary OE"]
+    end
+    subgraph OBS["What the Safety-MCU can observe"]
+        direction LR
+        O1["Channel observations A / B<br/>via a SHARED feedback buffer,<br/>tapped UPSTREAM of the RC"]
+        O2["Buffer-test returns A / B<br/>package high-impedance evidence"]
+        O3["Supply monitors<br/>digital detectors + analog range"]
+    end
+    BLIND["NOT observable:<br/>channel enable levels<br/>secondary-OE drive levels<br/>buffer output nets"]
+    A1 -. tap .-> O1
+    B1 -. tap .-> O1
+    A3 -. test return .-> O2
+    B3 -. test return .-> O2
+    A2 -.-> BLIND
+    B2 -.-> BLIND
+    classDef s fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef d fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef x fill:#f4f6f8,stroke:#8a97a5,color:#333,stroke-dasharray: 4 3;
+    class A1,A2,A3,B1,B2,B3 s;
+    class O1,O2,O3 d;
+    class BLIND x;

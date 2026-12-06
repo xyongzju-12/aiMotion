@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph HW["Credited STO hardware — torque removal happens here"]
+        direction LR
+        DMD["STO demand<br/>CN5 · 24 V PELV<br/>two channels"] --> OPT["Opto input stages<br/>channel A / channel B"]
+        OPT --> ENA["Channel enable networks"]
+        ENA --> BUF["Output buffers<br/>primary output-enable"]
+        BUF --> GD["Gate drive removed<br/>CN8 — no torque"]
+    end
+    subgraph MCU["Safety-MCU — diagnostic layer (this document) · SC 2"]
+        direction LR
+        OBS["Observation<br/>channel feedback · buffer return · supply monitors"]
+        DIAG["Diagnostic engines<br/>consistency · supply · buffer · liveness"]
+        REACT["Latch · additive inhibit<br/>block re-enable"]
+        OBS --> DIAG --> REACT
+    end
+    subgraph QM["RZ/T2M main controller — outside the safety boundary · QM"]
+        RPT["Status display · fault history<br/>commissioning configuration"]
+    end
+    HW == "sense — credited DC input" ==> MCU
+    MCU -. "additive inhibit only — NOT the credited actuation" .-> BUF
+    MCU -- "status report — no credit" --> QM
+    classDef s fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef d fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef n fill:#f4f6f8,stroke:#8a97a5,color:#333;
+    class DMD,OPT,ENA,BUF,GD s;
+    class OBS,DIAG,REACT d;
+    class RPT n;

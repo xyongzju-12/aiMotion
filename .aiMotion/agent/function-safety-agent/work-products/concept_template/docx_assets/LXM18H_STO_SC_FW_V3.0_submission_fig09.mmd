@@ -1,0 +1,16 @@
+flowchart TB
+    R["Reset"] --> RD["Read + clear reset-cause information"]
+    RD --> Q{"Cause?"}
+    Q -- "power-on / brown-out<br/>external reset pin<br/>authorized command" --> N["Normal startup path"]
+    Q -- "watchdog<br/>hard-fault escalation<br/>unexpected software reset" --> U["Uncontrolled reset"]
+    N --> L{"Latched fault restored<br/>from persistent store?"}
+    L -- no --> ST["STARTUP_SELF_TEST"]
+    L -- yes --> DF["DIAGNOSTIC_FAULT"]
+    U --> C["Increment consecutive<br/>uncontrolled-reset counter"]
+    C --> T{"counter > threshold?"}
+    T -- no --> DF
+    T -- yes --> PF["PERMANENT fault<br/>clearable only by the authorized<br/>procedure in the safety manual"]
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef bad fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    class R,RD,N,C,ST sw;
+    class U,DF,PF bad;

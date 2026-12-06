@@ -1,0 +1,122 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  3,
+        "Text":  "The"
+    },
+    {
+        "Char":  4,
+        "At":  0.215,
+        "Length":  8,
+        "Text":  "assessor"
+    },
+    {
+        "Char":  13,
+        "At":  0.67999999999999994,
+        "Length":  4,
+        "Text":  "role"
+    },
+    {
+        "Char":  18,
+        "At":  0.97,
+        "Length":  6,
+        "Text":  "raises"
+    },
+    {
+        "Char":  25,
+        "At":  1.3599999999999999,
+        "Length":  3,
+        "Text":  "six"
+    },
+    {
+        "Char":  29,
+        "At":  1.63,
+        "Length":  8,
+        "Text":  "findings"
+    },
+    {
+        "Char":  38,
+        "At":  2.17,
+        "Length":  7,
+        "Text":  "without"
+    },
+    {
+        "Char":  46,
+        "At":  2.495,
+        "Length":  7,
+        "Text":  "editing"
+    },
+    {
+        "Char":  54,
+        "At":  2.855,
+        "Length":  6,
+        "Text":  "frozen"
+    },
+    {
+        "Char":  61,
+        "At":  3.3049999999999997,
+        "Length":  7,
+        "Text":  "version"
+    },
+    {
+        "Char":  69,
+        "At":  3.6799999999999997,
+        "Length":  3,
+        "Text":  "one"
+    },
+    {
+        "Char":  74,
+        "At":  4.88,
+        "Length":  4,
+        "Text":  "This"
+    },
+    {
+        "Char":  79,
+        "At":  5.06,
+        "Length":  7,
+        "Text":  "same-AI"
+    },
+    {
+        "Char":  87,
+        "At":  5.62,
+        "Length":  4,
+        "Text":  "role"
+    },
+    {
+        "Char":  92,
+        "At":  5.88,
+        "Length":  6,
+        "Text":  "review"
+    },
+    {
+        "Char":  99,
+        "At":  6.245,
+        "Length":  2,
+        "Text":  "is"
+    },
+    {
+        "Char":  102,
+        "At":  6.39,
+        "Length":  3,
+        "Text":  "not"
+    },
+    {
+        "Char":  106,
+        "At":  6.645,
+        "Length":  11,
+        "Text":  "independent"
+    },
+    {
+        "Char":  118,
+        "At":  7.2349999999999994,
+        "Length":  5,
+        "Text":  "human"
+    },
+    {
+        "Char":  124,
+        "At":  7.58,
+        "Length":  10,
+        "Text":  "assessment"
+    }
+]

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RZT2M GPT / PWM / EtherCAT / Sigma-Delta Synchronization Analysis</title>
+  <style>
+    :root {
+      --bg: #f6f7f2;
+      --paper: #ffffff;
+      --ink: #1e2528;
+      --muted: #5f6b70;
+      --line: #d8ded9;
+      --accent: #0d6b5f;
+      --accent-2: #a4501c;
+      --soft: #edf5f2;
+      --code: #162124;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #e4f1ec 0, transparent 360px), var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.62;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+    header {
+      padding: 30px 34px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #ffffff 0%, #eef7f4 100%);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(30, 37, 40, 0.07);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin-top: 38px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+      font-size: 24px;
+    }
+    h3 {
+      margin-top: 28px;
+      font-size: 19px;
+      color: var(--accent);
+    }
+    .meta, .note {
+      color: var(--muted);
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin: 20px 0;
+      box-shadow: 0 6px 18px rgba(30, 37, 40, 0.04);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .summary-grid div {
+      background: var(--soft);
+      border: 1px solid #cfe0d8;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      background: var(--paper);
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+    th {
+      background: #e8f1ed;
+      text-align: left;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #edf1ef;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      overflow-x: auto;
+      background: var(--code);
+      color: #e9f1ef;
+      padding: 16px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e8f1ed;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .risk { color: var(--accent-2); font-weight: 600; }
+    .mermaid {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    @media print {
+      body { background: #fff; }
+      main { max-width: none; padding: 12px; }
+      header, .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>RZT2M GPT / PWM / EtherCAT / Sigma-Delta Synchronization Analysis</h1>
+    <p class="meta">Code Architecture Agent + MCU Datasheet Analyzer · 2026-07-12</p>
+    <p>本报告把 RZ/T2M datasheet 中 GPT、PWM/MTU、ELC、EtherCAT ESC、ADC12、DSMIF 的配置方式，与 LXM18H 仓库中的实际代码配置对应起来，形成可审阅的同步机制说明。</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Executive Summary</h2>
+    <div class="summary-grid">
+      <div><strong>EtherCAT Sync0</strong><br>作为外部时间基准，经 ELC 送到 GPT8 capture，硬件锁存到达时刻。</div>
+      <div><strong>三相 PWM</strong><br>由 MTU3/MTU4 three-phase 单元生成，不由 GPT 生成。</div>
+      <div><strong>同步策略</strong><br>读取 GPT8 时间戳和 MTU6 counter，计算相位误差后微调本地周期。</div>
+      <div><strong>Sigma-Delta</strong><br>MTU7 触发 DSMIF counter init 与 capture，采样 U/W 相电流和 VBus。</div>
+      <div><strong>ADC12</strong><br>MTU6 TGIA6 经 ELC 触发 ADC0/ADC1，服务慢速电源/温度/模拟量监测。</div>
+      <div><strong>GPT 角色</strong><br>GPT8 Sync0 时间戳；GPT SDFM master clock；GPT DAC reference filter PWM。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. End-to-End Architecture</h2>
+    <div class="mermaid">
+flowchart LR
+    subgraph ECAT["EtherCAT / ESC 时间基准"]
+        Master["EtherCAT Master DC"] --> Sync0["ESC Sync0"]
+        Sync0 --> ELC0["ELC_EVENT_ESC_SYNC0"]
+        ELC0 --> GPT8["GPT8 Capture A<br/>Sync0 timestamp"]
+    end
+
+    subgraph SyncSW["同步策略软件"]
+        GPT8 --> Ref["getSync0CapturedCounter()<br/>getSync0FreeRunCounter()"]
+        MTU6Cnt["MTU6.TCNT<br/>getEcatSync0IsrCounter()"] --> Phase["Phase error / sync state"]
+        Ref --> Phase
+        Phase --> AdjIrq["setIrqPeriodForSync(period)"]
+        Phase --> AdjPwm["setTripPhasePeriodForSync(period)"]
+    end
+
+    subgraph LocalTime["本地实时执行时间基准"]
+        AdjIrq --> MTU6["MTU6 62.5us scheduler<br/>TGIA6"]
+        AdjIrq --> MTU7["MTU7 Sigma-Delta trigger<br/>TGIB7/TGIC7"]
+        AdjPwm --> MTU34["MTU3/MTU4 3-phase PWM"]
+    end
+
+    subgraph Sampling["采样链"]
+        MTU6 --> ADC["ADC0/ADC1 ELC trigger<br/>slow analog scan"]
+        MTU7 --> DSMIFInit["DSMIF decimation counter init"]
+        MTU7 --> DSMIFCap["DSMIF current/VBus capture"]
+        DSMIFInit --> DSMIF["DSMIF U/W current + VBus"]
+        DSMIFCap --> DSMIF
+    end
+
+    MTU34 --> Power["3-phase inverter PWM"]
+    DSMIF --> Ctrl["current loop / monitoring"]
+    ADC --> Ctrl
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Datasheet Evidence Map</h2>
+    <table>
+      <thead><tr><th>Datasheet area</th><th>Pages / sections</th><th>Mechanism</th><th>Confidence</th></tr></thead>
+      <tbody>
+        <tr><td>GPT chapter</td><td>p706-p851, especially p727-p738</td><td><code>GTCR</code>, <code>GTUDDTYC</code>, <code>GTIOR</code>, <code>GTBER</code>, <code>GTPR</code></td><td><span class="tag">datasheet-confirmed</span></td></tr>
+        <tr><td>GPT period behavior</td><td>p738, section 19.2.21</td><td>Sawtooth period = <code>GTPR + 1</code>; triangle-wave period = <code>GTPR x 2</code></td><td><span class="tag">datasheet-confirmed</span></td></tr>
+        <tr><td>EtherCAT ESC</td><td>p1287-p1307</td><td>ESC distributed clocks; <code>ESC_SYNC0</code> / <code>ESC_SYNC1</code> events</td><td><span class="tag">datasheet-confirmed</span></td></tr>
+        <tr><td>ELC</td><td>p401-p410 TOC; event listings p238/p373/p406</td><td>Peripheral event routing for Sync0, MTU, ADC, DSMIF</td><td><span class="tag">code-confirmed</span></td></tr>
+        <tr><td>DSMIF</td><td>p2106-p2136</td><td>Capture trigger and decimation counter initialization trigger</td><td><span class="tag">datasheet-confirmed</span></td></tr>
+        <tr><td>ADC12</td><td>p2137-p2172, especially p2144</td><td>A/D conversion start trigger selection via timer/ELC</td><td><span class="tag">datasheet-confirmed</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. GPT Principles and Code Mapping</h2>
+    <p>RZ/T2M GPT 可以独立产生 PWM，但在本工程中，GPT 不承担主三相逆变 PWM。GPT 的实际角色如下：</p>
+    <table>
+      <thead><tr><th>GPT role</th><th>Code object</th><th>Purpose</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Sync0 timestamp</td><td><code>CaptureEcatSync0</code> / GPT8</td><td>Free-running counter capture on EtherCAT Sync0 edge</td><td><a href="../../../../LXM18H_IAR960/src/hwl_entry/src_rzt2m/hwl_PWM.c#L660-L716">hwl_PWM.c</a>, <a href="../../../../LXM18H_IAR960/rzt_gen/elc_data.c#L16">elc_data.c</a></td></tr>
+        <tr><td>Sigma-Delta master clock</td><td><code>sigmaDeltaClock</code></td><td>Generate modulator/SDFM clock output</td><td><a href="../../../../LXM18H_IAR960/src/hwl_entry/src_rzt2m/hwl_PWM.c#L169-L183">hwl_PWM.c</a>, <a href="../../../../LXM18H_IAR960/rzt_gen/hal_data.c#L3155-L3325">hal_data.c</a></td></tr>
+        <tr><td>DAC reference filter PWM</td><td><code>dacTimer</code></td><td>Generate 100 kHz-ish PWM filter for DAC reference</td><td><a href="../../../../LXM18H_IAR960/src/hwl_entry/src_rzt2m/hwl_PWM.c#L186-L199">hwl_PWM.c</a>, <a href="../../../../LXM18H_IAR960/rzt_gen/hal_data.c#L2982-L3155">hal_data.c</a></td></tr>
+      </tbody>
+    </table>
+    <p>Datasheet 的 GPT 配置方式仍然重要，因为 GPT8 capture、SDFM clock 和 DAC PWM 都遵循 GPT 的 period / compare / output 模型；但主电机 PWM 走 MTU3/MTU4。</p>
+  </section>
+
+  <section>
+    <h2>5. Three-Phase PWM Configuration</h2>
+    <p>三相 PWM 链路为：control duty command → <code>Update_PWM_tripPhase()</code> → MTU3/MTU4 compare registers → MTU3 three-phase complementary mode → POE3 / trip-zone → inverter gates。</p>
+    <table>
+      <thead><tr><th>Configuration item</th><th>Value / behavior</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Peripheral</td><td>MTU3/MTU4 three-phase PWM</td><td><a href="../../../../LXM18H_IAR960/rzt_gen/hal_data.c#L3918-L3956">hal_data.c</a></td></tr>
+        <tr><td>PWM mode</td><td><code>MTU3_THREE_PHASE_PWM_MODE_3</code></td><td><a href="../../../../LXM18H_IAR960/rzt_gen/hal_data.c#L3918-L3938">hal_data.c</a></td></tr>
+        <tr><td>Buffering</td><td><code>THREE_PHASE_BUFFER_MODE_SINGLE</code></td><td><a href="../../../../LXM18H_IAR960/rzt_gen/hal_data.c#L3940-L3956">hal_data.c</a></td></tr>
+        <tr><td>Period constants</td><td>8 kHz: <code>0x30D4</code>; 16 kHz: <code>0x186A</code></td><td><a href="../../../../LXM18H_IAR960/src/hwl_entry/src_rzt2m/hwl_PWM.c#L53-L57">hwl_PWM.c</a></td></tr>
+        <tr><td>Duty registers</td><td>U: <code>R_MTU3-&gt;TGRD</code>; V: <code>R_MTU4-&gt;TGRC</code>; W: <code>R_MTU4-&gt;TGRD</code></td><td><a href="../../../../LXM18H_IAR960/src/hwl_entry/src_rzt2m/hwl_PWM.c#L249-L258">hwl_PWM.c</a></td></tr>
+        <tr><td>Sync period update</td><td><code>R_MTU3-&gt;TGRC = period + deadband</code>, <code>TCBRA = period</code></td><td><a href="../../../../LXM18H_IAR960/src/hwl_entry/src_rzt2m/hwl_PWM.c#L603-L608">hwl_PWM.c</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>6. EtherCAT Sync0 Mechanism</h2>
+    <pre>ESC distributed clock Sync0
+  -> ELC_EVENT_ESC_SYNC0
+  -> ELC_PERIPHERAL_NONSAFTYGPT_A
+  -> GPT8 Capture A
+  -> captureEcatSync0Callback()
+  -> g_u32Sync0CapturedVal + g_bSync0EventFlag
+  -> hwlSyncStrategies.cpp state machine
+  -> FillSyncMotionDss(timestamp)
+  -> hwlSyncMotion.cpp period adjustment</pre>
+    <p>这个设计避免 Sync0 直接重启 PWM/ISR 计数器，而是通过硬件时间戳 + 软件相位调整实现本地时间基准锁定。这样可以降低 EtherCAT 边沿抖动对 PWM 周期、ADC/DSMIF 采样点和电流环确定性的影响。</p>
+    <table>
+      <thead><tr><th>Step</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>ELC links ESC Sync0 to GPT path</td><td><a href="../../../../LXM18H_IAR960/rzt_gen/elc_data.c#L16">elc_data.c</a></td></tr>
+        <tr><td>GPT8 callback stores captured timestamp</td><td><a href="../../../../LXM18H_IAR960/src/hwl_entry/src_rzt2m/hwl_PWM.c#L674-L681">hwl_PWM.c</a></td></tr>
+        <tr><td>Strategy consumes Sync0 flag/timestamp</td><td><a href="../../../../src/LXM16D_PLUS/core/HWL/FUNC/hwlSyncStrategies.cpp#L603-L607">hwlSyncStrategies.cpp</a></td></tr>
+        <tr><td>Period trim writes MTU6/7 + MTU3/4</td><td><a href="../../../../src/LXM16D_PLUS/core/HWL/FUNC/hwlSyncMotion.cpp#L316-L317">hwlSyncMotion.cpp</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>7. Sigma-Delta Current and VBus Synchronization</h2>
+    <p>RZ/T2M DSMIF 支持 current data capture trigger 与 decimation counter initialization trigger。工程中把二者绑定到 MTU7：</p>
+    <pre>MTU7.TGRB -> TGIB7 -> ELC -> DSMIF*_CDCNT0 -> decimation counter init
+MTU7.TGRC -> TGIC7 -> ELC -> DSMIF*_CAP0   -> current/VBus capture</pre>
+    <table>
+      <thead><tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>HOS_MTU67_PERIOD</code></td><td><code>0x30D4</code> = 12500 ticks</td><td>62.5 us at 200 MHz</td></tr>
+        <tr><td><code>SDFM_CLK_SAMPLE_TIME</code></td><td>1920 ticks</td><td>9.6 us window</td></tr>
+        <tr><td><code>SDFM_CLK_TRIG_TIME</code></td><td>12500 - 1920 = 10580 ticks</td><td>Counter-init before boundary</td></tr>
+        <tr><td>DSMIF trigger</td><td><code>DSMIF_CAPTURE_TRIGGER_0</code> / <code>DSMIF_COUNTER_INIT_TRIGGER_0</code></td><td>Generated config uses trigger 0</td></tr>
+      </tbody>
+    </table>
+    <p>Direct DSMIF reads:</p>
+    <pre>SDFM_IU   -> sigmaDeltaCurrent_ctrl.p_reg->CH[1].DSCDR
+SDFM_IW   -> sigmaDeltaCurrent_ctrl.p_reg->CH[2].DSCDR
+SDFM_VBUS -> sigmaDeltaVBus_ctrl.p_reg->CH[0].DSCDR</pre>
+    <p class="risk">Naming caution: 上层把 <code>SDFM_IW</code> 赋给 <code>uAdcRaw.Mot_iv1</code>。需要结合板级连线和校准参数确认物理相位命名。</p>
+    <p>若直接测量的是 U/W 两相，则第三相可按三相无中线约束重构：</p>
+    <pre>i_u + i_v + i_w = 0
+=> i_v = -(i_u + i_w)</pre>
+  </section>
+
+  <section>
+    <h2>8. ADC12 Slow Analog Synchronization</h2>
+    <p>ADC12 与 DSMIF 分工不同。ADC0/ADC1 用 MTU6 <code>TGIA6</code> 经 ELC 触发，服务 P5M、SMPS_VBUS、IGBT 温度等慢速模拟量；DSMIF 则服务高速电流/VBus。</p>
+    <table>
+      <thead><tr><th>Signal</th><th>Source</th><th>Trigger</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>uAdcRaw.uiVDC</code></td><td>DSMIF <code>SDFM_VBUS</code></td><td>MTU7 DSMIF capture</td><td>Fast VBus feedback/protection candidate</td></tr>
+        <tr><td><code>uAdcRaw.SMPS_VBUS</code></td><td>ADC0 <code>ADDR[5]</code></td><td>MTU6 <code>TGIA6</code> via ELC</td><td>Slow supply/state monitoring</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>9. Startup Order</h2>
+    <ol>
+      <li>SPI/external ADC support init.</li>
+      <li>Brake PWM init.</li>
+      <li>Three-phase PWM init and disabled-safe state.</li>
+      <li>MTU6/MTU7 scheduler init.</li>
+      <li>GPT SDFM master clock init.</li>
+      <li>DSMIF Sigma-Delta init.</li>
+      <li>ADC init.</li>
+      <li>DAC reference filter PWM init.</li>
+      <li>PWM protection config.</li>
+    </ol>
+    <p>Evidence: <a href="../../../../src/LXM16D_PLUS/core/BAS/basMain.cpp#L112-L150">basMain.cpp</a>. This order ensures timer trigger sources exist before ADC/DSMIF expect ELC-triggered operation.</p>
+  </section>
+
+  <section>
+    <h2>10. Risks and Follow-up Checks</h2>
+    <table>
+      <thead><tr><th>#</th><th>Area</th><th>Finding</th><th>Severity</th><th>Follow-up</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Timebase documentation</td><td>GPT8 tick comments should be confirmed against clock tree / source_div.</td><td>SHOULD</td><td>Measure or derive GPT8 tick and align comments.</td></tr>
+        <tr><td>2</td><td>Current channel naming</td><td><code>SDFM_IW</code> maps to upper <code>Mot_iv1</code>.</td><td>SHOULD</td><td>Trace board pin -> DSMIF channel -> calibration -> algorithm variable.</td></tr>
+        <tr><td>3</td><td>ADC trigger compare</td><td><code>R_MTU3_AdcTriggerSet(..., 6250)</code> coexists with ELC <code>TGIA6</code> route.</td><td>Advisory</td><td>Confirm whether compare value affects actual trigger path.</td></tr>
+        <tr><td>4</td><td>DSMIF timing observability</td><td>9.6 us init/capture relation is code-confirmed but should be bench-confirmed.</td><td>SHOULD</td><td>Probe Sync0, MTU6 ISR GPIO, MTU7 trigger, PWM center.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>11. Final Interpretation</h2>
+    <p>The implementation is architecturally coherent: EtherCAT Sync0 is treated as an external timing reference, not a hard real-time reset source. GPT8 captures Sync0 deterministically; sync software computes the phase relationship; MTU6/MTU7 and MTU3/4 are adjusted together so the scheduler, three-phase PWM, and Sigma-Delta sampling remain phase-related. DSMIF capture is deliberately placed relative to MTU7 timing, while ADC12 is used for slower analog supervision. This separation protects current-loop determinism from fieldbus edge jitter while still allowing distributed-clock synchronization.</p>
+  </section>
+
+  <p class="note">Source Markdown: <a href="RZT2M_GPT_PWM_EtherCAT_SigmaDelta_Sync_Analysis.md">RZT2M_GPT_PWM_EtherCAT_SigmaDelta_Sync_Analysis.md</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+</body>
+</html>

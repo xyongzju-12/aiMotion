@@ -1,0 +1,574 @@
+A
+A
+B
+B
+C
+C
+D
+D
+E
+E
+F
+F
+G
+G
+H
+H
+4
+4
+3
+3
+2
+2
+1
+1
+00
+Power
+11.9/29.75A
+Gu
+9.3A/10.7A
+Gz
+Gv
+9.3A/10.7A
+11.9/29.75A
+Gw
+11.39A/13.1A
+Gb
+9.3A/10.7A
+Gx
+T2
+11.39A/13.1A
+Gy
+T1
+11.39A/13.1A
+11.9/29.75A
+11.39A/13.1A
+N端端额端端额端
+3kw  3mΩ(并并并)  YLRY12-3-6F(YEZHAN); HoJLR2512-3W-6mR-1%(Milliohm); 
+2kw  4.5mΩ(并并并)  YLRY12-3-9F(YEZHAN); HoJLR2512-3W-9mR-1%(Milliohm); 
+刹刹IGBT外外外外外外
+N0/N1/-IGBT/0VF四四‘地’的的的
+Snubber Cap
+10nF/1kV/1812
+FV43X103K102EFG(PSA)
+CC1812KKX7RCBB103(YAGEO)
+1812B103K102NT(FENGHUA)
+1812B103K102CT(Walsin)
+US1M/SMA/1kV/1A
+11.39A/13.1A
+11.39A/13.1A
+11.39A/13.1A
+2脚脚脚额脚
+薄薄额脚薄薄：
+CB24104J3A92QA00(ZHONGXING); C323A104J91C000(FARA)
+直直直直：c_269x74_164_225_v4
+躺躺直直：c_269x164_74_225_x_v4
+PE1为为为为地，此此此此此此此此，原原原原原原原
+均均额端薄薄：：耐均耐耐500V及及及）
+RV2512FK-07390KL(YAGEO); HV121WF3903T4E(UNI-ROYAL)
+如如如为220V的系，
+RA7、R153、R144空空
+R155、R136如空0R额定定定脚
+0R额端薄薄：Ccu-6.4*3*2-X1(YEZHAN); B0-6.3-0-2512(YEZHAN)
+HoT2512-0R(Milliohm); 
+备为：WSL25120000ZT0(VISTONG)
+临临端临为及为HOCGX2512-3W-0R-1%(Milliohm)   此此此此此直
+额额端端额端
+3kw  4mΩ(并并并)  YLRY12-3-8F(YEZHAN); HoJLR2512-3W-8mR-1%(Milliohm); 
+2kw  6mΩ(并并并)  YLRY12-3-12F(YEZHAN); HoJLR2512-3W-12mR-1%(Milliohm); 
+Y额脚薄薄：
+CT7-Y12Y5U0E472MSE(FENGHUA)
+YU1AH472M120DAMD0T(Walsin)
+备为：
+CT7-Y12Y5U0E472MSEAT0(FENGHUA)
+YU1AH472M130DAMD0H(Walsin)
+备为薄薄：tme02022_v4
+3KW脚脚额脚薄薄：  35*60
+DHD2G102MLBC60(RUC); CD29HD (ECS2GQF102MN4P23560)(JIANGHAI)
+2KW脚脚额脚薄薄：    35*55
+DHD2G821MLBC55(RUC); CD29HD (ECS2GQF821MN4P23555)(JIANGHAI)
+均压薄薄：FNR10K102BACN1NN(FENGHUA); 102KD10(YAGEO/Brightking); TVR10102KSY(TKS)
+如如如220V，均压压压FNR-10K621(风风)
+2512端端额端为薄：
+业业：YLR是是是是的是是，类类Vishay的WSL的系，压压此为及使的定端使；
+YLRY是是是是是的，属属属定端使是是，价价是价价价价，主主YLRY的系。
+YLRP是是是是的系，目目主主15ppm的是是。
+YLRY在0.2及以，YLR在0.3及以，YLRP-25ppm 0.5，YLRP-15ppm 1.5。
+毫毫：HoLR和HoJLR的系主耐压在是业；
+HoLLR和HoYLR的系主耐压在系系，是是温温温，生是是是此生生；
+主推压压HoJLR的系，如如耐如价如压压CG2512D的系(25ppm)，压属耐如如的是用和用刹。
+JLR此价0.16左左，CG2512D此价0.28左左。
+额额端端额端(如端薄薄25ppm)
+3kw  4mΩ(并并并)  YLRP12-3-8F-N(YEZHAN); HoCG2512D-3W-8mR-1%(Milliohm); 
+三外外为薄
+BC817-40,215      45V 500mA
+MMBT4401          40V  600mA
+MMBT2222A        40V  600mA   
+00
+08MAY2026
+P00618028
+Creation for ES Phase
+PB2
+GATE_UH
+GATE_VH
+GATE_WH
+IU_1
+IU_2
+L3
+U
+V
+L2
+W
+L1
+IW_1
+IW_2
+GATE_BRK
+GATE_WL
+GATE_UL
+GATE_VL
+-IGBT
+N0
+P0
+CTL_Precharge
+CTL_Dynamic_Brake
+N1
+IGBT_TEMP
+P0
+P0
+0VH 0VI
+0VJ
+PE1
+P16F
+-IGBT
+0VF
+P16F
+N8F
+PE
+PE3
+0VM
+PE2
+P0
+-IGBT
+N0
+P16F
+P16F
+-IGBT
+PE1
+N0 N0
+N1
+N8F
+PE1
+0VM
+P5M
+P5M
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+2
+LXM18H
+PDM
+Silas LIU
+P00618028
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+2
+LXM18H
+PDM
+Silas LIU
+P00618028
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+2
+LXM18H
+PDM
+Silas LIU
+P00618028
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+RA1
+0,006
+1%
+3W
+1
+2
+R144
+390K
+1W
+1%
+500V
+C157
+100nF
+50V
+Q4
+bc817-40
+45V
+0,5A
+1
+2
+3
+R38
+5% 7W
+C155
+1nF
+50V
+10%
+NC
+C22
+100nF
+10%
+1000V
+R28
+4,7K 1%
+0,1W
+C46
+4,7nF
+20%
+400VAC
+C158
+100nF
+10%50V
+C43
+4,7nF
+20%
+400VAC
+D25
+us1m 1,000V
+1
+2
+RA2
+0,006
+1%
+3W
+1
+2
+VAR4
+FNR-10K102
+R180
+620 1%
+0,1W
+C78
+100nF
+10%
+50V
+VAR3
+FNR-10K102
+R196
+4,7K
+1%
+0,1W
+R195
+620 1%
+0,1W
+PC12
+EL817S1(C)(TU)-F
+A
+1
+K
+2
+C
+4
+E
+3
+Q3
+bc817-40
+45V 0,5A
+1
+2
+3
++
+C37
+1000uF
+400VDC
+C44
+4,7nF
+20%
+400VAC
+RA5
+0,008 1% 3W
+1
+2
+D24
+us1m 1,000V
+1
+2
+RA6
+0,008 1% 3W
+1
+2
+R170 15K
+1%
+0,25W
+R177
+15K 1% 0,25W
+C82
+10nF
+10%
+1kV
+NC
+PC19
+EL817S1(C)(TU)-F
+A
+1
+K
+2
+C
+4
+E
+3
+R155
+390K
+1W
+1%
+500V
+R136
+390K
+1W
+1%
+500V
+D31
+BAW56LT1G
+70V
+C18
+10nF
+10%
+1kV
+NC
+D30
+BAW56LT1G 70V
+TER2
+4.0mm PTH
+R172
+1K
+1%
+0,1W
+RA7
+0
+C153
+100nF
+50V
+C42
+4,7nF
+20%
+400VAC
+RA3
+0,008 1% 3W
+1
+2
+TER3
+4.0mm PTH
+RY2
+HF175F/24-2ZTF
+24V
+16A
+1
+1
+8
+8
+2
+2
+3
+3
+4
+4
+6
+6
+7
+7
+5
+5
+C169
+100nF
+10%50V
+TER4
+4.0mm PTH
+RY1A
+24V
+16A
+T2
+6
+C1
+3
+T1
+4
+C2
+5
+C47
+4,7nF
+20%
+400VAC
+R162
+1K
+1%
+0,1W
+R153
+390K
+1W
+1%
+500V
+IGBT1
+FP50R12W2T7
+1200V 50A
+2
+4
+6
+8
+35
+32
+33
+27
+24
+29
+25
+31
+9
+11
+12
+13
+14
+22
+20
+19
+15
+16
+23
+26
+28
+30
+21
+18
+17
+5
+3
+1
+7
+34
+10
+RY1B
+24V
+16A
+POS
+2
+NEG
+1
+VAR2
+FNR-10K102
+C152
+1nF
+50V
+10%
+NC
++
+C45
+1000uF
+400VDC
+R35
+5%
+7W
+RA4
+0,008 1% 3W
+1
+2
+R179
+4,7K
+1%
+0,1W
+PB2
+BRA
+H
+I
+J
+D
+C
+H
+V
+B
+J
+J
+A
+F
+F
+F
+F
+F
+FR
+F
+F
+F
+F
+X
+F
+F
+F1
+F
+FR
+F
+F
+F
+F
+M
+F
+D
+G
+G
+D
+H
+U
+H
+W
+G
+M
+M

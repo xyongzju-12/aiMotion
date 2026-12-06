@@ -1,0 +1,41 @@
+{
+  "slides": 1,
+  "regions": 4,
+  "editable_nodes": 6,
+  "editable_connector_segments": 9,
+  "source_content_notes_consistency": "pass",
+  "local_links_checked": 22,
+  "powerpoint_text_overflow_findings": 0,
+  "independent_visual_review": "pass after two wording/label fixes",
+  "source_pptx_hashes_preserved": [
+    "reference\\AI Tuning for Servo Drive.pptx",
+    "reference\\LXM18H_Technical Update_20251105.pptx",
+    "reference\\LXM_ServoDrive_Roadmap_20260920.pptx",
+    "reference\\NextGen_LXM18H_Servo_Platform_FPGA_20260629.pptx",
+    "reference\\NextGen_Servo_Platform_Architecture_v4.1_20260428.pptx",
+    "work\\Tecno Card Motion_partX.pptx"
+  ],
+  "card1_preserved_against_recorded_baseline": true,
+  "card2": {
+    "action": "not modified in this task",
+    "current_sha256": "61a5d099905967ed646b356b8cd63da937d74774417d3a3d6aadb6f96ae0c9f0",
+    "matches_previous_delivery": false,
+    "note": "Existing file differs from prior delivery; preserved as found, not regenerated."
+  },
+  "skill_metadata_validation": "pass",
+  "hardware_or_algorithm_benchmarks": "not run; planning deliverable",
+  "artifacts": {
+    "Card3_AI_Tuning.pptx": {
+      "bytes": 38188,
+      "sha256": "5cdb39456e5b565bf2398c183b6bc285eaf32e50d4f0d7750e35b1604815d597"
+    },
+    "rendered\\cards.pdf": {
+      "bytes": 145541,
+      "sha256": "0a2fedd65dc90a091e9822f3992e9e030842d0b439290f7b8ae276f792c15a82"
+    },
+    "rendered\\slide-01.png": {
+      "bytes": 162483,
+      "sha256": "13599e5529631415b887076272582972265fa98e601b06a2ebbb2d412c71b26b"
+    }
+  }
+}

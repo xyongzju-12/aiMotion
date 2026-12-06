@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "functional-test-plan.schema.json",
+  "title": "Functional Test Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["feature", "sha", "environment", "contract", "cases", "pass_criteria"],
+  "properties": {
+    "feature": { "type": "string", "minLength": 1 },
+    "eval_id": { "type": "string" },
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "toolchain"],
+      "properties": {
+        "level": { "enum": ["host", "sil", "hil"] },
+        "toolchain": { "type": "string" },
+        "board": { "type": "string" },
+        "bench": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputs", "outputs", "error_behavior"],
+      "properties": {
+        "inputs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "outputs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "error_behavior": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "call_sites": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "level", "expected", "trace", "mandatory"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["white-box", "black-box", "regression", "fault-injection"] },
+          "level": { "enum": ["host", "sil", "hil"] },
+          "precondition": { "type": "string" },
+          "input": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "expected": { "type": "string" },
+          "trace": { "type": "string" },
+          "mandatory": { "type": "boolean" },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "pass_criteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "frozen_by": { "type": "string" },
+    "frozen_at": { "type": "string", "format": "date-time" }
+  }
+}

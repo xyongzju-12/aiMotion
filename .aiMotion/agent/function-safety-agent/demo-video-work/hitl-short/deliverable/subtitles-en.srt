@@ -1,0 +1,119 @@
+1
+00:00:00,100 --> 00:00:02,970
+One fresh functional safety task.
+
+2
+00:00:02,970 --> 00:00:06,970
+The engineer defines scope, reviews evidence, and remains accountable for
+
+3
+00:00:06,970 --> 00:00:09,130
+decisions and outcomes.
+
+4
+00:00:11,000 --> 00:00:15,570
+One main agent routes four direct Skills: hardware analysis, design,
+
+5
+00:00:15,570 --> 00:00:18,030
+assessment, and standards.
+
+6
+00:00:18,030 --> 00:00:20,395
+Design is reused for revision.
+
+7
+00:00:22,300 --> 00:00:26,955
+Planning fixes scope, inputs, assumptions, and deliverables.
+
+8
+00:00:26,955 --> 00:00:29,785
+Missing evidence remains a quality gate.
+
+9
+00:00:31,700 --> 00:00:36,070
+The hardware Skill parses netlists before checking PDFs.
+
+10
+00:00:36,070 --> 00:00:40,245
+It traces STO, diagnostics, and shared resources.
+
+11
+00:00:40,245 --> 00:00:43,735
+Connectivity alone proves no safety integrity.
+
+12
+00:00:45,633 --> 00:00:48,853
+Safety Concept precedes SRS.
+
+13
+00:00:48,853 --> 00:00:54,423
+The STM32 uses the owner-confirmed software capability two allocation.
+
+14
+00:00:54,423 --> 00:00:57,533
+SIL three and PL e remain targets.
+
+15
+00:00:57,533 --> 00:01:00,973
+Forty-one requirements link twenty-four concepts to evidence and
+
+16
+00:01:00,973 --> 00:01:02,673
+verification.
+
+17
+00:01:02,673 --> 00:01:07,073
+Trace checks pass; safety tests remain unexecuted.
+
+18
+00:01:09,033 --> 00:01:13,813
+The assessor role raises six findings without editing frozen version one.
+
+19
+00:01:13,813 --> 00:01:17,888
+This same-AI role review is not independent human assessment.
+
+20
+00:01:19,767 --> 00:01:23,802
+Version two preserves forty-one requirements and adds three.
+
+21
+00:01:23,802 --> 00:01:26,462
+All six findings remain open.
+
+22
+00:01:26,462 --> 00:01:29,057
+Missing evidence blocks release.
+
+23
+00:01:29,057 --> 00:01:32,147
+Proposed owners await human confirmation.
+
+24
+00:01:34,067 --> 00:01:37,017
+Human-in-the-Loop is the design principle.
+
+25
+00:01:37,017 --> 00:01:40,807
+Humans remain accountable for decisions and outcomes.
+
+26
+00:01:40,807 --> 00:01:45,212
+AI-assisted activities remain understandable, traceable, and explainable by
+
+27
+00:01:45,212 --> 00:01:46,657
+humans.
+
+28
+00:01:46,657 --> 00:01:50,762
+People review inputs, actions, evidence, and unresolved issues before
+
+29
+00:01:50,762 --> 00:01:52,787
+accepting changes.
+
+30
+00:01:52,787 --> 00:01:56,352
+Generated drafts are not approval or certification.

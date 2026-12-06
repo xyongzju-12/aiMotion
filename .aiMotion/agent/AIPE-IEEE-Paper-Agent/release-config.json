@@ -1,0 +1,21 @@
+{
+  "plugin_name": "aipe-ieee-paper-agent",
+  "skill_name": "ieee-paper-latex-writing",
+  "display_name": "AIPE IEEE Paper Agent",
+  "description": "Plan, draft, and audit IEEE papers with venue-specific LaTeX templates and optional domain knowledge.",
+  "developer_name": "AIPE IEEE Paper Agent Maintainers",
+  "category": "Productivity",
+  "license": "MIT",
+  "keywords": [
+    "IEEE",
+    "LaTeX",
+    "research writing",
+    "power electronics",
+    "citations"
+  ],
+  "default_prompts": [
+    "Turn my paper plan into an IEEE manuscript workspace.",
+    "Audit this IEEE paper for evidence, citations, and LaTeX readiness.",
+    "Create a paper plan from this power electronics idea."
+  ]
+}

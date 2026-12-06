@@ -1,0 +1,66 @@
+{
+  "parser": ".aiMotion/agent/function-safety-agent/skills/safety-sch-analyzer/scripts/parse_orcad_pst_netlist.py",
+  "parser_sha256": "4ad8887be0e461a7365677c8cd93e73c7eb392ef0535939cb462960be6d949e8",
+  "sources": [
+    {
+      "board": "control",
+      "path": ".aiMotion/reference_base/Control_board/v3.0_0729/netlist/netlist.log",
+      "bytes": 11969,
+      "sha256": "4e3f0dc2eb8cc6f47522b5038b3c0f9033503e4f420bdf84838a139e0c6f461f"
+    },
+    {
+      "board": "control",
+      "path": ".aiMotion/reference_base/Control_board/v3.0_0729/netlist/pstchip.dat",
+      "bytes": 109143,
+      "sha256": "d2da785ee5b5f065de735dd5a32a966b8a3b3d161d7f2f22e15528d324a93217"
+    },
+    {
+      "board": "control",
+      "path": ".aiMotion/reference_base/Control_board/v3.0_0729/netlist/pstxnet.dat",
+      "bytes": 522527,
+      "sha256": "be7f0de2447da7a4a3ea6048156a0176877e153e2486ebee2a2658fb13b3d487"
+    },
+    {
+      "board": "control",
+      "path": ".aiMotion/reference_base/Control_board/v3.0_0729/netlist/pstxprt.dat",
+      "bytes": 559273,
+      "sha256": "a11e19c6dbf129bc44ca6ba76d64a66520ed3f90426a9495cc284b618bf06798"
+    },
+    {
+      "board": "control",
+      "path": ".aiMotion/reference_base/Control_board/v3.0_0729/TME85332_A60_01_2026.0729.pdf",
+      "bytes": 678079,
+      "sha256": "7f8e8a57b8594e03c9b477112993977196fbe6f784d7a3ba5ab13b2b3ef02e66"
+    },
+    {
+      "board": "power",
+      "path": ".aiMotion/reference_base/Power_board/S3/3kw_Netlist/netlist.log",
+      "bytes": 1536,
+      "sha256": "298753b5f6dc41b61e0ea0154c8fd6e2710e99f14e57eb338d690eb56d11c17c"
+    },
+    {
+      "board": "power",
+      "path": ".aiMotion/reference_base/Power_board/S3/3kw_Netlist/pstchip.dat",
+      "bytes": 47306,
+      "sha256": "c9bba8f67e14dfed80ca3fb789dc458baa3992d411a9fd7c471141ee5f90dc64"
+    },
+    {
+      "board": "power",
+      "path": ".aiMotion/reference_base/Power_board/S3/3kw_Netlist/pstxnet.dat",
+      "bytes": 182245,
+      "sha256": "a5b1917d8f17bcabcc4f1b4ee303063443146447c8ef52495a02426ad02ee569"
+    },
+    {
+      "board": "power",
+      "path": ".aiMotion/reference_base/Power_board/S3/3kw_Netlist/pstxprt.dat",
+      "bytes": 244058,
+      "sha256": "6ea76043cbe409315454cc66337f3986e5bdb717b3aaeee083e81d35289474a2"
+    },
+    {
+      "board": "power",
+      "path": ".aiMotion/reference_base/Power_board/S3/LXM18HP-3KW_2026.06.16.pdf",
+      "bytes": 414222,
+      "sha256": "5f5fb9b5b577d8b026940ac43d6390b58b582bf018d965bea2842bb1a93c8ed8"
+    }
+  ]
+}

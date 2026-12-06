@@ -1,0 +1,12 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,PingFang SC,37,&H00FFFFFF,&H00FFFFFF,&H850D2418,&H850D2418,0,0,0,0,100,100,0,0,3,9,0,2,95,95,30,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.20,0:00:04.52,Default,,0,0,0,,这次演示从一项全新的功能安全任务开始。
+Dialogue: 0,0:00:04.52,0:00:10.20,Default,,0,0,0,,工程师确定范围、审阅证据，并始终对决策和结果负责。

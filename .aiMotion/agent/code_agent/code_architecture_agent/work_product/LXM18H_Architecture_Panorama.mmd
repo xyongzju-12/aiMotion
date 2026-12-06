@@ -1,0 +1,85 @@
+%% LXM18H 伺服驱动 —— 贯穿五层的模块级架构全景图
+%% 生成: Code Architecture Agent (read-only 结构分析, 证据锚定 src/)
+%% 图例: ==> 主链路(下行) / --> 层内次序 / -.-> 反馈·辅助注入
+flowchart TD
+    %% ================= L1 现场总线 =================
+    subgraph L1["① Fieldbus 现场总线"]
+      FB["CiA402 对象字典 / 报文<br/>(EtherCAT · CANopen · Profinet)"]
+    end
+
+    %% ================= L2 AXF 轴功能 =================
+    subgraph L2["② AXF 轴功能层  theAxf (CAxf)"]
+      direction TB
+      OPM["活动运行模式 m_opmActInt (CAxfUmode 多态)<br/>CSP/CSV/CST · IP · PosPrf · Gear · Home · ManPos · Profile* (250µs/MainLoop)"]
+      SHP["轨迹整形: Jerk滤波 CAxfFIR · S曲线 CSCurve · 插补 CAxfInterpolation"]
+      GEO["几何修正: 齿隙 CAxfBackLashComp · 偏置 CAxfOffsPos · 距离停止 CAxfDistStop"]
+      SCAL["标度换算 theAxfScaling (用户↔内部单位)"]
+      OPM --> SHP --> GEO --> SCAL
+    end
+
+    IF_DN(["ToDrvCtrl 设定值/模式请求 (下行)"])
+    IF_UP(["FromDrvCtrl.lPosAct 实际位置 (上行)"])
+
+    %% ================= L3 DRV 控制核心 =================
+    subgraph L3["③ DRV 驱动控制核心  theDrive (CDrive)"]
+      direction TB
+      POS["位置环 PosCtrl (CPositionCtrl) +ATG前馈  (250µs)"]
+      SPD["速度环 SpdCtrl (CSpeedCtrl) +抑振 AntiResSup1/2/3  (62.5µs / 250µs)"]
+      CUR["电流环 CurrCtrl (CCurrentCtrl) +Notch/ANotch/CurrPT1  (62.5µs / 250µs / 1ms)"]
+      POS -->|速度设定| SPD -->|q电流设定 m_fIqRefCtrl| CUR
+
+      subgraph AUX["旁路模块"]
+        direction LR
+        OBS["观测器 theObserver (CObserver)<br/>+弱磁 Observer_FW  (62.5µs/250µs)"]
+        RTU["实时整定 Rtu (CRtu)  (62.5/125/250µs/1ms/Main)"]
+        STM["状态机 Statem (CStatem)  (1ms/Main)"]
+        WK["换向辨识 WakeShake (CDrvWakeShake)"]
+      end
+    end
+
+    %% ================= L4 执行/HWL =================
+    subgraph L4["④ 执行 / HWL"]
+      PWM["SVPWM  CurrCtrl.PWM (CPWM)"]
+      HW["ePWM 寄存器 / 功率级 / 死区"]
+      PWM --> HW
+    end
+
+    %% ================= L5 电机 =================
+    subgraph L5["⑤ Motor 电机"]
+      MOT["PMSM 电机"]
+    end
+
+    %% ================= 反馈/传感 =================
+    subgraph FBK["反馈 / 传感 (跨环闭合)"]
+      direction LR
+      ENC["编码器 theEncMgr (CEncMgr)"]
+      SEN["传感 theSensors (CSensors)<br/>电流/电压/位置/速度采集+dq变换  (62.5µs/250µs)"]
+      MON["监控 theMonitoring (CMonitoring)  (只读诊断)"]
+    end
+
+    %% ===== 主链路（下行，粗实线跨层）=====
+    FB ==> OPM
+    SCAL ==> IF_DN ==> POS
+    CUR ==>|电压矢量 Ud/Uq| PWM
+    HW ==>|三相电压| MOT
+
+    %% ===== 反馈上行 =====
+    MOT -.电流/位置.-> ENC
+    ENC -.位置/速度.-> SEN
+    MOT -.相电流采样.-> SEN
+    SEN -.dq电流.-> CUR
+    SEN -.速度反馈.-> SPD
+    ENC -.位置反馈.-> POS
+    POS ==> IF_UP ==> OPM
+
+    %% ===== 旁路注入（虚线）=====
+    OBS -.位置/速度/摩擦/DOB.-> SPD
+    OBS -.弱磁 Id 调节.-> CUR
+    CUR -.IqLim 饱和限幅.-> SPD
+    RTU -.在线调参.-> SPD
+    RTU -.在线调参.-> CUR
+    STM -.使能/模式门控.-> POS
+    STM -.模式仲裁 uiOpmRequest.-> OPM
+    WK -.初始换向角.-> CUR
+    SEN -.实际值.-> MON
+    MON -.保护/限幅.-> STM

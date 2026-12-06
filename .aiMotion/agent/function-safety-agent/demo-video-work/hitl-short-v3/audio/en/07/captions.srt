@@ -1,0 +1,15 @@
+1
+00:00:00,100 --> 00:00:04,135
+Version two preserves forty-one requirements and adds three.
+
+2
+00:00:04,135 --> 00:00:06,795
+All six findings remain open.
+
+3
+00:00:06,795 --> 00:00:09,390
+Missing evidence blocks release.
+
+4
+00:00:09,390 --> 00:00:12,480
+Proposed owners await human confirmation.

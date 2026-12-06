@@ -1,0 +1,176 @@
+#*******************************************************************************
+# Please do not modify this file by hand, contact Author
+#
+#  Module Name:
+#
+#    LXM18_220V_2A
+#
+#  Abstract:
+#
+#    LXM1X Device Parameter File
+#
+#  Author:
+#
+#    Yong Xu @ IOCC Created from Legacy LXM32 version
+#
+#*******************************************************************************
+#
+#  Description:
+#     Device parameter for 220V / 2A power-stage.
+#
+#  created 2023-03-24
+#       at 15:51
+#
+#  Revision Index 01
+#  Comment: created from LXM1X Version
+#
+#*******************************************************************************
+
+
+write 1 10 3                # Login: Inbetriebnahme
+write 1 11 0x54455354       # Level Test
+
+write 7107 6 0x1002   # uiPowerType,    see module.xls: 0x0001 = D31012.00 230V, 1A,
+write 7096 6 0x1002   # uiPowerTypeCfg, for Parameter Configuration Compatibility
+write 7108 6 0x0001   # uiPowerDataRev, revision of BLE file
+write 7174 6 0x0001   # uiPowerFeatures 
+#                       Bit0 = 1 -> Support of mains voltage maximum [Vpk]  
+
+#******************************************************************************************  
+# Parameter for peak current           [0,01A]  
+write 7024 6    834   # uiImaxPeak4;                 max peak current, Irms * sqrt(2) @ 4kHz @ 220V
+write 7025 6    255   # uiInomPeak4;                 nom peak current, Irms * sqrt(2) @ 4kHz @ 220V
+write 7062 6    834   # uiImaxPeak8;                 max peak current, Irms * sqrt(2) @ 8kHz@ 220V
+write 7063 6    255   # uiInomPeak8;                 nom peak current, Irms * sqrt(2) @ 8kHz@ 220V
+write 7105 6    100   # uiImaxPeak16;                max peak current, Irms * sqrt(2) @ 16kHz @ 220V
+write 7104 6    100   # uiInomPeak16;                nom peak current, Irms * sqrt(2) @ 16kHz@ 220V
+write 7129 6    834   # uiImaxPeak4Reduced;        max peak current, Irms * sqrt(2) @ 4kHz @ 110V
+write 7130 6    255   # uiInomPeak4Reduced;          nom peak current, Irms * sqrt(2) @ 4kHz @ 110V
+write 7131 6    834   # uiImaxPeak8Reduced;          max peak current, Irms * sqrt(2) @ 8kHz@ 110V
+write 7132 6    255   # uiInomPeak8Reduced;          nom peak current, Irms * sqrt(2) @ 8kHz@ 110V
+write 7133 6    100   # uiImaxPeak16Reduced;         max peak current, Irms * sqrt(2) @ 16kHz @ 110V
+write 7134 6    100   # uiInomPeak16Reduced;         nom peak current, Irms * sqrt(2) @ 16kHz@ 110V
+write 7029 6   5000   # uiI2tps_dt;                    max. allowed time for Imax in ms
+
+#******************************************************************************************  
+# Parameter for Power Stage  STGIB10CH60TS-LZ
+write 7031 6      8   # uiDefpwm;           default PWM frequency (4KHz = 4; 8kHz = 8)
+write 7058 6   1000   # uiDeadband;         dead band time IN UNITS OF 1ns
+write 7084 6    336   # uiThR12;            mK/W
+write 7085 6    879   # uiThR3;             mK/W	
+write 7086 6     43   # uiThTau3;           ms
+write 7087 6   1040   # uiThR4;             mK/W
+write 7088 6      6   # uiThTau4;           ms
+write 7179 6     83   # uiThPlos2;          0.01 W/A @ 2kHz
+write 7089 6     93   # uiThPlos4;          0.01 W/A @ 4kHz
+write 7090 6    112   # uiThPlos8;          0.01 W/A @ 8kHz
+write 7106 6    150   # uiThPlos16;         0.01 W/A @ 16kHz, value not correct
+write 7137 6     50   # uiChipTempMax     [K] max. allowed overtemperature
+write 7023 6   5417   # uiThRHsNTC;         mK/W
+
+#******************************************************************************************  
+# Parameter for Output Power  
+write 7091 6    500   # uiPnom;             W  nominal power @ 220V without mains choke
+write 7126 6   1000   # uiPnomChoke;        W  nominal power @ 220V with mains choke
+write 7127 6    300   # uiPnomReduced;      W  nominal power @ 110V without mains choke
+write 7128 6    300   # uiPnomReducedChoke; W  nominal power @ 110V with mains choke
+write 7092 6   5000   # uiDtPmax;           ms
+
+#******************************************************************************************  
+# Parameter for voltage limits  
+write 7037 6   1300   # uiUkzmin;           limit value for UKZ to disable drive
+write 7038 6   1400   # uiUkzmin_stop;      limit value for UKZ to quick stop drive @
+write 7124 6    550   # uiUkzminReduced;    limit value for UKZ to disable drive @ 11
+write 7125 6    600   # uiUkzmin_stopReduced     ;limit value for UKZ to quick stop drive
+write 7028 6   4200   # uiUkzmax;           Overvoltage limit
+
+#******************************************************************************************  
+# Parameter for Scaling  
+write 7032 6   2133   # uiIu_usr_sc;        scale current measurement phase u and v
+write 7034 6   6172   # uiUkz_usr_sc;       scale UKZ measurement (value gives 1023)
+
+#******************************************************************************************  
+# Parameter for brake resistor  
+write 7035 6   3900   # uiUkzbal_l;         limit value for brake chopper switch off
+write 7036 6   3901   # uiUkzbal_h;         limit value for brake chopper switch on
+write 7030 6    169   # uiI2tbal_dt;        max. allowed time for Ichopper in 0,25 ms
+write 7060 6      0   # uiBal_Pnom;         nominal power of brake resistor, unit = W
+write 7061 6      0   # uiBal_res;          brake resistance, unit 0,01Ohm
+write 7059 6    400   # uiBalExt_Pmax;   [W] max. possible power of external brake resistor
+write 7095 6   4000   # uiBalResMin;      min possible resistance of the external brake resistor [0.01 Ohm]   
+
+#******************************************************************************************  
+# Parameter for mains voltage monitoring  
+write 7057 6      1   # uiPhaseLine;        Number of Phase Lines of supply
+write 7093 6   1880   # uiUmainsL;          Mains voltage minimum
+write 7094 6   4590   # uiUmains_sc;          Scaling, mains voltage measurement
+write 7056 6   5000   # uiUmainsH;             Mmains voltage maximum [Vpk]
+
+#******************************************************************************************  
+# Parameter for Temperature Measurement  
+write 7026 6    363   # uiTHswarn;        warning temperature power stage [K]
+write 7027 6    368   # uiTHsmax;         max. temp power stage [K]
+write 7103 6    333   # uiTfan;             Temperatur, to switch on the fan
+write 7039 6      0   # uiT_ntc_hs;            ntc = 1, ptc = 0  temperature measurement
+
+# Temperature in K Refer to Tianlang\3-R&D\4-FW\02_Function Test\07_Thermal Test\Heatsink Temp Test Report_Final.docx  
+write 7040 6    316   # uiTab_ths[0];       30 C
+write 7041 6    326   # uiTab_ths[1];       50 C
+write 7042 6    346   # uiTab_ths[2];       70 C
+write 7043 6    356   # uiTab_ths[3];       80 C
+write 7044 6    366   # uiTab_ths[4];       90 C
+write 7045 6    376   # uiTab_ths[5];       100 C
+write 7046 6    386   # uiTab_ths[6];       110 C
+write 7047 6    396   # uiTab_ths[7];       120 C
+
+# Duty Ratio 0.1%  
+write 7048 6    335   # uiTab_uhs[0];       120 C
+write 7049 6    395   # uiTab_uhs[1];       110 C
+write 7050 6    515   # uiTab_uhs[2];       100 C
+write 7051 6    575   # uiTab_uhs[3];       90 C
+write 7052 6    635   # uiTab_uhs[4];       80 C
+write 7053 6    695   # uiTab_uhs[5];       70 C
+write 7054 6    755   # uiTab_uhs[6];       50 C
+write 7055 6    815   # uiTab_uhs[7];       30 C
+
+#******************************************************************************************  
+# PR913 Testsoftware Powerstage Parameter  
+#******************************************************************************************  
+write 7135 6    425   # uiLchoke;   [10 microH]   Inductance of the choke that is used for current measurement calibr
+write 7136 6     25   # uiRchoke;   [10mOhm] Resistance of the choke that is used for current measurement calibration
+write 7148 6   1100   # iIcalib [10mA] current used for phase I adjustment, manufacturing test
+write 7149 6   1000   # uiIuvOffsetLim; limit value for Iu, Iv offset calibration, manufacturing test
+write 7150 6   2026   # uiIuScaleMin; limit value minimum for Iu_usr_sc calibration, manufacturing test
+write 7151 6   2240   # uiIuScaleMax; limit value maximum for Iu_usr_sc calibration, manufacturing test   
+write 7170 6   1638   # uiIuvGainLim; limit value for Iu, Iv gain relation calibration, manufacturing test
+write 7171 6   5395   # uiBinIcheckFact; factor for limit of burnin Icheck = Isoll * Fact * 3.5355[%] bit15..8 = cont., bit7..0 peak.
+
+write 7111 6     18   # iBinIcont;   [100mA]  continious current burn in (0.1A), manufacturing test (peak value)
+write 7112 6     59   # iBinIpeak;   [100mA]  max current burn in (0.1A), manufacturing test, (peak value)
+write 7113 6    120   # uiBinIcontT; [s]      continious current time burn in (s), manufacturing test
+write 7114 6   1000   # uiBinIpeakT; [ms]     max current time burn in (ms), manufacturing test      
+write 7115 6     50   # uiBinIbreakT; [ms]     max current time brake phase burn in (ms), manufacturing test
+write 7116 6     85   # uiBinTLEmax; [ C]     max power stage temperature during burn in ( C), manufacturing test
+write 7117 6     85   # uiBinCPUmax; [ C]     max cpu temperature during burn in ( C), manufacturing test
+write 7099 6      3   # iBinIoff;   [100mA]  off current burn in (0.1A), manufacturing test, (peak value)
+write 7120 6    667   # iBinFreq;   [0.1 Hz]  Burn in frequency for choke load 
+
+# synchronous speed of induction motor  750
+write 7118 6    375   # iBinSpeedMin; [1/min]  min speed burn in (U/min), manufacturing test
+write 7119 6    938   # iBinSpeedMax; [1/min]  max speed burn in (U/min), manufacturing test
+
+# ******************************************************************************************    
+# Encoder type  
+write 7180 6      8   # uiEncoderType; ENC_BISS_ROT(8)/ENC_A_B_I_ROT(9)
+
+#******************************************************************************************  
+
+#*******************************************************************************************
+# factory settings
+write 4 2 1                  # do factory settings
+
+# Parameter speichern
+write 4 3 1                  # store in EEPROM
+#write 1 11 0                 # Level Normal
+
+#-end-

@@ -1,0 +1,13 @@
+flowchart LR
+    IN["STO demand<br/>CN5"] --> A["Channel A<br/>opto → enable → buffer primary OE"]
+    IN --> B["Channel B<br/>opto → enable → buffer primary OE"]
+    A --> OUT["Torque removed<br/>gate drive blocked at CN8"]
+    B --> OUT
+    D["Safety-MCU diagnostics<br/>reveals DU faults · does not actuate"]
+    D -. "observes A" .-> A
+    D -. "observes B" .-> B
+    D -. "additive inhibit only<br/>via secondary OE" .-> OUT
+    classDef s fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef d fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    class IN,A,B,OUT s;
+    class D d;

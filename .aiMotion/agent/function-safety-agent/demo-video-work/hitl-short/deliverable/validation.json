@@ -1,0 +1,14 @@
+{
+  "frozen_hashes_unchanged": {
+    "v0.1": 38,
+    "v0.2": 41
+  },
+  "requirements": 44,
+  "findings_open": 6,
+  "findings_closed": 0,
+  "human_approvals": 0,
+  "Chinese_audio": "Caption-only, silent timing carrier",
+  "English_audio": "Offline Microsoft Zira narration, native word timings",
+  "full_decode": "Passed for both MP4s",
+  "browser_tests": "Pending"
+}

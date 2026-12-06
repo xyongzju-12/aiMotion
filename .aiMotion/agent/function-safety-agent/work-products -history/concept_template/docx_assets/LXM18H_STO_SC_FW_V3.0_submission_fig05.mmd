@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant SM as Buffer test engine
+    participant WIN as Non-interrupting window
+    participant BUF as Output-buffer package
+    participant FB as Buffer-test return
+    SM->>WIN: request a validated window
+    alt window available
+        SM->>BUF: apply test pulse (narrower than the bridge minimum dead time)
+        SM->>FB: sample the expected echo after settling
+        FB-->>SM: echo present / absent
+        SM->>BUF: release pulse
+        SM->>SM: PASS only if echo and return-to-baseline are valid
+    else window unavailable
+        SM->>SM: defer and count a skipped execution
+        SM->>SM: continue to compare t_since_last_success against its bound
+    end
+    SM->>SM: latch buffer fault on mismatch OR when the stale-execution bound is exceeded

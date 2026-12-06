@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant SM as Diagnostic engine
+    participant HW as Opto input path
+    participant FB as Channel observation
+    SM->>HW: assert dark pulse (approx. 200 us)
+    Note over SM,FB: settling time — no sampling
+    SM->>FB: sample inside the validity window
+    FB-->>SM: expected response level
+    SM->>HW: release pulse
+    Note over SM,FB: return time — observation must return to baseline
+    SM->>SM: PASS only if response AND return-to-baseline are both valid
+    Note over SM: a qualified demand arriving here aborts the test<br/>result is INVALID, never FAIL — and the abort is counted

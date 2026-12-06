@@ -1,0 +1,82 @@
+[
+  {
+    "shot": "03",
+    "language": "zh",
+    "recording": "_obs_drill\\videos\\2026-10-08 15-00-27.mp4",
+    "in": 88,
+    "out": 90.4,
+    "speed": 1
+  },
+  {
+    "shot": "04",
+    "language": "zh",
+    "recording": "_obs_drill\\videos\\2026-10-08 15-04-17.mp4",
+    "in": 440,
+    "out": 442.4,
+    "speed": 1
+  },
+  {
+    "shot": "05",
+    "language": "zh",
+    "recording": "_obs_drill\\videos\\2026-10-08 15-20-56.mp4",
+    "in": 1260,
+    "out": 1262.4,
+    "speed": 1
+  },
+  {
+    "shot": "06",
+    "language": "zh",
+    "recording": "_obs_drill\\videos\\2026-10-08 16-45-59.mp4",
+    "in": 365,
+    "out": 367.4,
+    "speed": 1
+  },
+  {
+    "shot": "07",
+    "language": "zh",
+    "recording": "_obs_drill\\videos\\2026-10-08 16-55-13.mp4",
+    "in": 1270,
+    "out": 1272.4,
+    "speed": 1
+  },
+  {
+    "shot": "03",
+    "language": "en",
+    "recording": "_obs_drill\\videos\\2026-10-08 15-00-27.mp4",
+    "in": 88,
+    "out": 90.4,
+    "speed": 1
+  },
+  {
+    "shot": "04",
+    "language": "en",
+    "recording": "_obs_drill\\videos\\2026-10-08 15-04-17.mp4",
+    "in": 440,
+    "out": 442.4,
+    "speed": 1
+  },
+  {
+    "shot": "05",
+    "language": "en",
+    "recording": "_obs_drill\\videos\\2026-10-08 15-20-56.mp4",
+    "in": 1260,
+    "out": 1262.4,
+    "speed": 1
+  },
+  {
+    "shot": "06",
+    "language": "en",
+    "recording": "_obs_drill\\videos\\2026-10-08 16-45-59.mp4",
+    "in": 365,
+    "out": 367.4,
+    "speed": 1
+  },
+  {
+    "shot": "07",
+    "language": "en",
+    "recording": "_obs_drill\\videos\\2026-10-08 16-55-13.mp4",
+    "in": 1270,
+    "out": 1272.4,
+    "speed": 1
+  }
+]

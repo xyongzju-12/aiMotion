@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "review_dimension": "requirements",
+  "specialist": "Requirements Reviewer",
+  "evidence_manifest": "",
+  "repository": "",
+  "before_sha": "0000000000000000000000000000000000000000",
+  "after_sha": "0000000000000000000000000000000000000000",
+  "status": "COMPLETE",
+  "findings": [],
+  "assessments": [],
+  "checks": [
+    {
+      "check_id": "B01",
+      "status": "GAP",
+      "summary": "Begin detailed description: what was actually verified, not just that the check was performed.",
+      "evidence": [
+        {
+          "source": "jira-requirements/JIRA-KEY.md",
+          "detail": "Specific evidence detail referencing exact section/citation.",
+          "authority": "ISSUE_FIELD",
+          "jira_citation": {
+            "key": "JIRA-KEY",
+            "markdown": "jira-requirements/JIRA-KEY.md",
+            "section": "## Requirements"
+          }
+        }
+      ],
+      "finding_ids": [],
+      "impact": "Impact of this gap on the review outcome.",
+      "closure": "What is needed to close this gap."
+    },
+    {
+      "check_id": "B02",
+      "status": "GAP",
+      "summary": "Begin detailed description: what was actually verified, not just that the check was performed.",
+      "evidence": [
+        {
+          "source": "jira-requirements/JIRA-KEY.md",
+          "detail": "Specific evidence detail referencing exact section/citation.",
+          "authority": "ISSUE_FIELD",
+          "jira_citation": {
+            "key": "JIRA-KEY",
+            "markdown": "jira-requirements/JIRA-KEY.md",
+            "section": "## Requirements"
+          }
+        }
+      ],
+      "finding_ids": [],
+      "impact": "Impact of this gap on the review outcome.",
+      "closure": "What is needed to close this gap."
+    },
+    {
+      "check_id": "B03",
+      "status": "GAP",
+      "summary": "Begin detailed description: what was actually verified, not just that the check was performed.",
+      "evidence": [
+        {
+          "source": "jira-requirements/JIRA-KEY.md",
+          "detail": "Specific evidence detail referencing exact section/citation.",
+          "authority": "ISSUE_FIELD",
+          "jira_citation": {
+            "key": "JIRA-KEY",
+            "markdown": "jira-requirements/JIRA-KEY.md",
+            "section": "## Requirements"
+          }
+        }
+      ],
+      "finding_ids": [],
+      "impact": "Impact of this gap on the review outcome.",
+      "closure": "What is needed to close this gap."
+    }
+  ]
+}

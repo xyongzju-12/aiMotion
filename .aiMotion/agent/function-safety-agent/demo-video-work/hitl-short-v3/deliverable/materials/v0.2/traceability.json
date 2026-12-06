@@ -1,0 +1,2591 @@
+{
+  "version": "v0.2",
+  "SC_to_SRS": {
+    "STO-SC_FW-001": [
+      "STO-SRS_FW-S-001",
+      "STO-SRS_FW-S-002",
+      "STO-SRS_FW-FFI-005",
+      "STO-SRS_FW-NS-003",
+      "STO-SRS_FW-NS-004",
+      "STO-SRS_FW-S-017"
+    ],
+    "STO-SC_FW-002": [
+      "STO-SRS_FW-S-008",
+      "STO-SRS_FW-S-015",
+      "STO-SRS_FW-NS-001"
+    ],
+    "STO-SC_FW-003": [
+      "STO-SRS_FW-S-016",
+      "STO-SRS_FW-DIAG-014",
+      "STO-SRS_FW-DIAG-015",
+      "STO-SRS_FW-NS-003"
+    ],
+    "STO-SC_FW-004": [
+      "STO-SRS_FW-S-009",
+      "STO-SRS_FW-S-010",
+      "STO-SRS_FW-DIAG-008",
+      "STO-SRS_FW-FFI-004"
+    ],
+    "STO-SC_FW-005": [
+      "STO-SRS_FW-DIAG-006",
+      "STO-SRS_FW-DIAG-007",
+      "STO-SRS_FW-DIAG-008",
+      "STO-SRS_FW-DIAG-013",
+      "STO-SRS_FW-DIAG-015"
+    ],
+    "STO-SC_FW-006": [
+      "STO-SRS_FW-DIAG-009"
+    ],
+    "STO-SC_FW-007": [
+      "STO-SRS_FW-S-002",
+      "STO-SRS_FW-S-010",
+      "STO-SRS_FW-DIAG-001",
+      "STO-SRS_FW-DIAG-002",
+      "STO-SRS_FW-DIAG-003",
+      "STO-SRS_FW-DIAG-004",
+      "STO-SRS_FW-DIAG-005",
+      "STO-SRS_FW-DIAG-016"
+    ],
+    "STO-SC_FW-008": [
+      "STO-SRS_FW-DIAG-010"
+    ],
+    "STO-SC_FW-009": [
+      "STO-SRS_FW-FFI-005",
+      "STO-SRS_FW-NS-004"
+    ],
+    "STO-SC_FW-010": [
+      "STO-SRS_FW-S-016",
+      "STO-SRS_FW-DIAG-005",
+      "STO-SRS_FW-DIAG-014"
+    ],
+    "STO-SC_FW-011": [
+      "STO-SRS_FW-S-005",
+      "STO-SRS_FW-S-006",
+      "STO-SRS_FW-S-007",
+      "STO-SRS_FW-DIAG-017"
+    ],
+    "STO-SC_FW-012": [
+      "STO-SRS_FW-S-011",
+      "STO-SRS_FW-DIAG-013",
+      "STO-SRS_FW-FFI-001",
+      "STO-SRS_FW-FFI-002"
+    ],
+    "STO-SC_FW-013": [
+      "STO-SRS_FW-DIAG-009",
+      "STO-SRS_FW-DIAG-010",
+      "STO-SRS_FW-DIAG-011",
+      "STO-SRS_FW-FFI-003"
+    ],
+    "STO-SC_FW-014": [
+      "STO-SRS_FW-S-005",
+      "STO-SRS_FW-S-013",
+      "STO-SRS_FW-S-014",
+      "STO-SRS_FW-DIAG-012"
+    ],
+    "STO-SC_FW-015": [
+      "STO-SRS_FW-DIAG-001",
+      "STO-SRS_FW-DIAG-002",
+      "STO-SRS_FW-DIAG-003",
+      "STO-SRS_FW-DIAG-004",
+      "STO-SRS_FW-DIAG-005",
+      "STO-SRS_FW-DIAG-013",
+      "STO-SRS_FW-DIAG-014",
+      "STO-SRS_FW-DIAG-017"
+    ],
+    "STO-SC_FW-016": [
+      "STO-SRS_FW-S-003",
+      "STO-SRS_FW-S-004",
+      "STO-SRS_FW-S-011",
+      "STO-SRS_FW-DIAG-011",
+      "STO-SRS_FW-FFI-003",
+      "STO-SRS_FW-DIAG-017"
+    ],
+    "STO-SC_FW-017": [
+      "STO-SRS_FW-S-004",
+      "STO-SRS_FW-S-005",
+      "STO-SRS_FW-S-006",
+      "STO-SRS_FW-DIAG-010",
+      "STO-SRS_FW-DIAG-016"
+    ],
+    "STO-SC_FW-018": [
+      "STO-SRS_FW-S-012",
+      "STO-SRS_FW-DIAG-012"
+    ],
+    "STO-SC_FW-019": [
+      "STO-SRS_FW-S-009",
+      "STO-SRS_FW-S-014",
+      "STO-SRS_FW-DIAG-012"
+    ],
+    "STO-SC_FW-020": [
+      "STO-SRS_FW-S-009",
+      "STO-SRS_FW-S-013",
+      "STO-SRS_FW-DIAG-012",
+      "STO-SRS_FW-FFI-004"
+    ],
+    "STO-SC_FW-021": [
+      "STO-SRS_FW-S-010",
+      "STO-SRS_FW-DIAG-011",
+      "STO-SRS_FW-FFI-001",
+      "STO-SRS_FW-FFI-002",
+      "STO-SRS_FW-FFI-003",
+      "STO-SRS_FW-FFI-004",
+      "STO-SRS_FW-FFI-005"
+    ],
+    "STO-SC_FW-022": [
+      "STO-SRS_FW-S-008",
+      "STO-SRS_FW-S-012",
+      "STO-SRS_FW-S-015",
+      "STO-SRS_FW-NS-001",
+      "STO-SRS_FW-NS-004",
+      "STO-SRS_FW-NS-005"
+    ],
+    "STO-SC_FW-023": [
+      "STO-SRS_FW-S-003",
+      "STO-SRS_FW-S-004",
+      "STO-SRS_FW-S-016",
+      "STO-SRS_FW-DIAG-001",
+      "STO-SRS_FW-DIAG-002",
+      "STO-SRS_FW-DIAG-005",
+      "STO-SRS_FW-DIAG-006",
+      "STO-SRS_FW-DIAG-007",
+      "STO-SRS_FW-DIAG-008",
+      "STO-SRS_FW-DIAG-015",
+      "STO-SRS_FW-DIAG-016",
+      "STO-SRS_FW-NS-002",
+      "STO-SRS_FW-NS-005"
+    ],
+    "STO-SC_FW-024": [
+      "STO-SRS_FW-S-001",
+      "STO-SRS_FW-S-007",
+      "STO-SRS_FW-S-011",
+      "STO-SRS_FW-NS-001",
+      "STO-SRS_FW-NS-002",
+      "STO-SRS_FW-NS-003",
+      "STO-SRS_FW-NS-004",
+      "STO-SRS_FW-S-017"
+    ]
+  },
+  "SRS_to_SC": {
+    "STO-SRS_FW-S-001": [
+      "STO-SC_FW-001",
+      "STO-SC_FW-024"
+    ],
+    "STO-SRS_FW-S-002": [
+      "STO-SC_FW-001",
+      "STO-SC_FW-007"
+    ],
+    "STO-SRS_FW-S-003": [
+      "STO-SC_FW-016",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-S-004": [
+      "STO-SC_FW-016",
+      "STO-SC_FW-017",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-S-005": [
+      "STO-SC_FW-011",
+      "STO-SC_FW-014",
+      "STO-SC_FW-017"
+    ],
+    "STO-SRS_FW-S-006": [
+      "STO-SC_FW-011",
+      "STO-SC_FW-017"
+    ],
+    "STO-SRS_FW-S-007": [
+      "STO-SC_FW-011",
+      "STO-SC_FW-024"
+    ],
+    "STO-SRS_FW-S-008": [
+      "STO-SC_FW-002",
+      "STO-SC_FW-022"
+    ],
+    "STO-SRS_FW-S-009": [
+      "STO-SC_FW-004",
+      "STO-SC_FW-019",
+      "STO-SC_FW-020"
+    ],
+    "STO-SRS_FW-S-010": [
+      "STO-SC_FW-004",
+      "STO-SC_FW-007",
+      "STO-SC_FW-021"
+    ],
+    "STO-SRS_FW-S-011": [
+      "STO-SC_FW-012",
+      "STO-SC_FW-016",
+      "STO-SC_FW-024"
+    ],
+    "STO-SRS_FW-S-012": [
+      "STO-SC_FW-018",
+      "STO-SC_FW-022"
+    ],
+    "STO-SRS_FW-S-013": [
+      "STO-SC_FW-020",
+      "STO-SC_FW-014"
+    ],
+    "STO-SRS_FW-S-014": [
+      "STO-SC_FW-019",
+      "STO-SC_FW-014"
+    ],
+    "STO-SRS_FW-S-015": [
+      "STO-SC_FW-022",
+      "STO-SC_FW-002"
+    ],
+    "STO-SRS_FW-S-016": [
+      "STO-SC_FW-003",
+      "STO-SC_FW-010",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-001": [
+      "STO-SC_FW-007",
+      "STO-SC_FW-015",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-002": [
+      "STO-SC_FW-007",
+      "STO-SC_FW-015",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-003": [
+      "STO-SC_FW-007",
+      "STO-SC_FW-015"
+    ],
+    "STO-SRS_FW-DIAG-004": [
+      "STO-SC_FW-007",
+      "STO-SC_FW-015"
+    ],
+    "STO-SRS_FW-DIAG-005": [
+      "STO-SC_FW-007",
+      "STO-SC_FW-010",
+      "STO-SC_FW-015",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-006": [
+      "STO-SC_FW-005",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-007": [
+      "STO-SC_FW-005",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-008": [
+      "STO-SC_FW-005",
+      "STO-SC_FW-004",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-009": [
+      "STO-SC_FW-006",
+      "STO-SC_FW-013"
+    ],
+    "STO-SRS_FW-DIAG-010": [
+      "STO-SC_FW-008",
+      "STO-SC_FW-013",
+      "STO-SC_FW-017"
+    ],
+    "STO-SRS_FW-DIAG-011": [
+      "STO-SC_FW-013",
+      "STO-SC_FW-016",
+      "STO-SC_FW-021"
+    ],
+    "STO-SRS_FW-DIAG-012": [
+      "STO-SC_FW-014",
+      "STO-SC_FW-018",
+      "STO-SC_FW-019",
+      "STO-SC_FW-020"
+    ],
+    "STO-SRS_FW-DIAG-013": [
+      "STO-SC_FW-012",
+      "STO-SC_FW-015",
+      "STO-SC_FW-005"
+    ],
+    "STO-SRS_FW-DIAG-014": [
+      "STO-SC_FW-003",
+      "STO-SC_FW-010",
+      "STO-SC_FW-015"
+    ],
+    "STO-SRS_FW-DIAG-015": [
+      "STO-SC_FW-003",
+      "STO-SC_FW-005",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-DIAG-016": [
+      "STO-SC_FW-007",
+      "STO-SC_FW-017",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-FFI-001": [
+      "STO-SC_FW-012",
+      "STO-SC_FW-021"
+    ],
+    "STO-SRS_FW-FFI-002": [
+      "STO-SC_FW-012",
+      "STO-SC_FW-021"
+    ],
+    "STO-SRS_FW-FFI-003": [
+      "STO-SC_FW-013",
+      "STO-SC_FW-016",
+      "STO-SC_FW-021"
+    ],
+    "STO-SRS_FW-FFI-004": [
+      "STO-SC_FW-004",
+      "STO-SC_FW-021",
+      "STO-SC_FW-020"
+    ],
+    "STO-SRS_FW-FFI-005": [
+      "STO-SC_FW-009",
+      "STO-SC_FW-021",
+      "STO-SC_FW-001"
+    ],
+    "STO-SRS_FW-NS-001": [
+      "STO-SC_FW-002",
+      "STO-SC_FW-022",
+      "STO-SC_FW-024"
+    ],
+    "STO-SRS_FW-NS-002": [
+      "STO-SC_FW-024",
+      "STO-SC_FW-023"
+    ],
+    "STO-SRS_FW-NS-003": [
+      "STO-SC_FW-003",
+      "STO-SC_FW-024",
+      "STO-SC_FW-001"
+    ],
+    "STO-SRS_FW-NS-004": [
+      "STO-SC_FW-001",
+      "STO-SC_FW-009",
+      "STO-SC_FW-024",
+      "STO-SC_FW-022"
+    ],
+    "STO-SRS_FW-S-017": [
+      "STO-SC_FW-001",
+      "STO-SC_FW-024"
+    ],
+    "STO-SRS_FW-DIAG-017": [
+      "STO-SC_FW-011",
+      "STO-SC_FW-015",
+      "STO-SC_FW-016"
+    ],
+    "STO-SRS_FW-NS-005": [
+      "STO-SC_FW-022",
+      "STO-SC_FW-023"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "STO-SRS_FW-S-001",
+      "name": "Safe state and STO limits",
+      "section": "2.2",
+      "concepts": [
+        "001",
+        "024"
+      ],
+      "sources": [
+        "OWN-03",
+        "STD-STO",
+        "SCH-STO-A-001",
+        "SCH-STO-B-001",
+        "SCH-DRV-001"
+      ],
+      "statement": "The drive safety design shall define and validate its STO safe state as prevention of torque-producing actuation, without equating buffer high impedance to instant zero motor speed, mechanical holding, controlled stopping or electrical isolation.",
+      "rationale": "An electrical inhibit intermediate state is not proof of the final safety function or removal of residual mechanical hazards.",
+      "acceptance": "The approved safe-state specification identifies motor gate endpoints and residual-motion limits; normal and fault demand tests show no torque-producing gate actuation within T_STO_MAX, with documented measurement uncertainty. Documentation contains all stated STO exclusions.",
+      "verification": "Specification inspection, fitted-driver analysis and drive-level bench fault/demand tests.",
+      "blockers": [
+        "HW-G03",
+        "HW-G04",
+        "T_STO_MAX",
+        "VARIANT",
+        "FSA-STO-001",
+        "EVD-INPUT",
+        "STO_INPUT_CONTRACT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "System / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-001",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-INPUT",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-001",
+        "STO-SC_FW-024"
+      ],
+      "verification_case": "VV-S-001",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-002",
+      "name": "Separate hardware demand paths",
+      "section": "2.2",
+      "concepts": [
+        "001",
+        "007"
+      ],
+      "sources": [
+        "SCH-STO-A-001",
+        "SCH-STO-B-001",
+        "SCH-PWM-001",
+        "STD-STO"
+      ],
+      "statement": "Each external STO channel shall retain its separate hardware OE1 inhibition path through IC10 or IC11, without requiring an ordinary SPI message or execution of the main motor-control software to respond to that demand.",
+      "rationale": "The two observed inhibition opportunities operate on a common cascaded PWM stream and require fault validation, not an assumed independent-output architecture.",
+      "acceptance": "Demand each channel separately with main-MCU reset, halted software and stuck PWM patterns; every six-channel gate path is inhibited within T_STO_MAX for the approved hardware fault assumptions. No credited demand response depends on SPI status.",
+      "verification": "Schematic/implementation review and drive-level channel-demand/fault injection.",
+      "blockers": [
+        "HW-G01",
+        "HW-G03",
+        "HW-G04",
+        "T_STO_MAX",
+        "VARIANT",
+        "FSA-STO-001",
+        "EVD-INPUT",
+        "STO_INPUT_CONTRACT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Hardware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-001",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-INPUT",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-001",
+        "STO-SC_FW-007"
+      ],
+      "verification_case": "VV-S-002",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-003",
+      "name": "External demand reaction budget",
+      "section": "2.2",
+      "concepts": [
+        "016",
+        "023"
+      ],
+      "sources": [
+        "STD-STO",
+        "SCH-STO-A-001",
+        "SCH-STO-B-001"
+      ],
+      "statement": "The safety owner shall approve T_STO_MAX, demand and safe-state measurement endpoints, environmental envelope and uncertainty before STO reaction-time acceptance or product release.",
+      "rationale": "No 20 ms or other legacy timing allocation is established by this run.",
+      "acceptance": "A signed timing allocation is present and all prescribed demand/fault measurements plus uncertainty are less than or equal to T_STO_MAX. Missing or unapproved values yield BLOCKED, not PASS.",
+      "verification": "Allocation inspection, propagation analysis and instrumented worst-case timing tests.",
+      "blockers": [
+        "HW-G03",
+        "HW-G04",
+        "T_STO_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "System / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-016",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-S-003",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-004",
+      "name": "Fault occurrence to safe reaction",
+      "section": "2.2",
+      "concepts": [
+        "016",
+        "017",
+        "023"
+      ],
+      "sources": [
+        "STD-IEC2",
+        "STD-IEC3",
+        "SCH-MCU-001"
+      ],
+      "statement": "For every credited diagnostic fault, the design shall allocate and demonstrate worst-case detection wait plus execution/preemption plus inhibit propagation within T_FAULT_MAX, using the approved fault-specific DTI_i.",
+      "rationale": "A detection-to-command measurement alone omits latent detection delay and final actuator propagation.",
+      "acceptance": "Every credited FMEDA fault has a complete timing chain and worst-case injection at the least favorable scheduler phase; the total including uncertainty meets T_FAULT_MAX. Unmapped faults or missing bounds are not credited.",
+      "verification": "Fault/timing matrix review, WCET analysis and instrumented worst-case injection.",
+      "blockers": [
+        "HW-G05",
+        "HW-G13",
+        "T_FAULT_MAX",
+        "DTI_i",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FMEDA / Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-016",
+        "STO-SC_FW-017",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-S-004",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-005",
+      "name": "Inhibited boot and initialization",
+      "section": "4.1",
+      "concepts": [
+        "011",
+        "014",
+        "017"
+      ],
+      "sources": [
+        "SCH-MCU-001",
+        "SCH-CARD-001",
+        "DEV-GPIO",
+        "DEV-WDG"
+      ],
+      "statement": "The approved hardware/firmware design shall maintain torque inhibition throughout IC24 power-up, reset, boot, invalid configuration and POST until all release guards pass; firmware shall not assume it can command safe outputs while unpowered or held in reset.",
+      "rationale": "Safe startup requires validated default hardware behavior and cannot rely on a routine that has not executed.",
+      "acceptance": "Scope captures and gate observations show continuous inhibition for reset, brownout, boot/debug states and each failed POST/configuration check; a missing or failed guard never enables operation.",
+      "verification": "Default-state/variant analysis, code review and target/drive startup fault tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G04",
+        "HW-G10",
+        "VARIANT",
+        "T_POST_MAX",
+        "FSA-STO-003",
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-003",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-011",
+        "STO-SC_FW-014",
+        "STO-SC_FW-017"
+      ],
+      "verification_case": "VV-S-005",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-006",
+      "name": "Latched fault and inhibit authority",
+      "section": "4.3",
+      "concepts": [
+        "011",
+        "017"
+      ],
+      "sources": [
+        "SCH-MCU-001",
+        "SCH-CARD-001",
+        "STD-IEC3"
+      ],
+      "statement": "On a detected safety fault, IC24 firmware shall request both validated OE2 inhibition paths, enter FAULT_LATCHED, retain the cause and prohibit release; GPIO command readback shall not be treated as proof of final gate inhibition.",
+      "rationale": "PB6/PB7 can actuate inhibit through OR/select logic, whose fitted behavior needs verification.",
+      "acceptance": "Every implemented safety-fault trigger causes both configured inhibit commands and a latched state; release attempts through all interfaces are rejected. Actual gate inhibition meets T_FAULT_MAX; failure to achieve it is recorded as a design/test failure.",
+      "verification": "State/authority code review, unit tests and target/drive fault-injection tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G04",
+        "HW-G10",
+        "T_FAULT_MAX",
+        "VARIANT",
+        "FSA-STO-003",
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-003",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-011",
+        "STO-SC_FW-017"
+      ],
+      "verification_case": "VV-S-006",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-007",
+      "name": "Controlled reset and no automatic restart",
+      "section": "4.3",
+      "concepts": [
+        "011",
+        "024"
+      ],
+      "sources": [
+        "STD-STO",
+        "STD-ISO",
+        "SCH-CARD-001"
+      ],
+      "statement": "STO demand removal, communication recovery and watchdog reset shall not alone authorize automatic restart; fault reset shall require the approved RESET_AUTHORITY and preserve inhibition through reinitialization and POST.",
+      "rationale": "Fault recovery and release are separate safety decisions; no safety-certified reset input is established by the schematics.",
+      "acceptance": "Tests of demand removal, stale/replayed SPI requests, power cycling and watchdog reset show no unauthorized release; reset with any active demand/fault or failed guard is rejected, and authorized recovery follows the reviewed state transitions.",
+      "verification": "State-machine review, unit/property tests and integration recovery tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G10",
+        "RESET_AUTHORITY",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-011",
+        "STO-SC_FW-024"
+      ],
+      "verification_case": "VV-S-007",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-008",
+      "name": "SC 2 allocation and separate integrity claims",
+      "section": "2.1",
+      "concepts": [
+        "002",
+        "022"
+      ],
+      "sources": [
+        "OWN-03",
+        "OWN-04",
+        "OWN-05",
+        "STD-IEC3",
+        "STD-ISO"
+      ],
+      "statement": "The software lifecycle shall apply the owner-provided external-assessor-confirmed SC 2 allocation and retain its scope/restrictions; the system argument shall separately substantiate SIL 3 and PL e targets without treating SC 2 as a system SIL or asserting achieved certification.",
+      "rationale": "The allocation is accepted as owner input; its decision record and system-level compatibility argument are not inspected in this run.",
+      "acceptance": "The referenced external allocation record and scope match the implemented credited software roles; IEC and EN ISO evidence matrices are complete and reviewed. Missing allocation records or unsupported system claims block baseline acceptance.",
+      "verification": "Allocation and lifecycle-matrix inspection; human safety-owner review.",
+      "blockers": [
+        "HW-G02",
+        "HW-G13",
+        "FSA-STO-004",
+        "EVD-ALLOCATION",
+        "EVD-STANDARDS",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM / System",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-004",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-ALLOCATION",
+        "EVD-STANDARDS",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-002",
+        "STO-SC_FW-022"
+      ],
+      "verification_case": "VV-S-008",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-009",
+      "name": "Correct Safety-MCU capacity and platform",
+      "section": "3.1",
+      "concepts": [
+        "004",
+        "019",
+        "020"
+      ],
+      "sources": [
+        "OWN-02",
+        "DEV-CORE",
+        "DEV-MEM",
+        "DEV-ORDER"
+      ],
+      "statement": "The safety firmware shall target IC24 STM32C031K4U6 with a Cortex-M0+ implementation, a maximum 48 MHz device clock, 16 KB Flash and 12 KB SRAM; it shall not import Cortex-R52 privilege levels or rely on the x6 32 KB Flash capacity.",
+      "rationale": "Device capacity is variant-specific and changes image, RAM and scheduler feasibility.",
+      "acceptance": "Released BOM/target identity matches K4U6; build/map/stack evidence fits 16384 Flash bytes and 12288 SRAM bytes including reserved regions, live data, test scratch and worst-case stack; configured clock and environmental limits meet verified device/board limits.",
+      "verification": "BOM inspection, target configuration review, linker-map/static analysis and target stack/clock measurements.",
+      "blockers": [
+        "HW-G01",
+        "HW-G08",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / Hardware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-004",
+        "STO-SC_FW-019",
+        "STO-SC_FW-020"
+      ],
+      "verification_case": "VV-S-009",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-010",
+      "name": "Pin map and assembly variant verification",
+      "section": "3.2",
+      "concepts": [
+        "004",
+        "007",
+        "021"
+      ],
+      "sources": [
+        "DEV-GPIO",
+        "DEV-ADC",
+        "SCH-MCU-001",
+        "SCH-CARD-001",
+        "SCH-SUP-A01"
+      ],
+      "statement": "Before release, firmware shall validate the approved VARIANT and read back GPIO, alternate-function, remap, ADC and interrupt-routing configuration against the physical IC24 pin map; default PA11/PA12 feedback mapping and ADC_IN17/18/19 on PB0/PB1/PB2 shall be explicitly accounted for.",
+      "rationale": "Schematic pin labels do not prove firmware configuration, and unsafe remapping can change feedback/test behavior.",
+      "acceptance": "Reviewed pin/configuration table agrees with physical pins and device documentation; deliberate wrong remap/channel/variant/configuration faults are detected before release and cause inhibition. PB4/PB5 digital acquisition routing is demonstrated for the selected mode.",
+      "verification": "Datasheet/reference-manual mapping inspection, register readback tests and pin-level target injection.",
+      "blockers": [
+        "HW-G08",
+        "HW-G10",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / Hardware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-004",
+        "STO-SC_FW-007",
+        "STO-SC_FW-021"
+      ],
+      "verification_case": "VV-S-010",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-011",
+      "name": "Safety parameter acceptance gate",
+      "section": "6",
+      "concepts": [
+        "012",
+        "016",
+        "024"
+      ],
+      "sources": [
+        "STD-IEC3",
+        "STD-ISO",
+        "OWN-06"
+      ],
+      "statement": "Safety timing, supply limits, diagnostic test envelopes, variant and reset/mission assumptions shall be versioned, approved and integrity-checked; no missing, unapproved or out-of-range value shall enable operation or produce an acceptance PASS.",
+      "rationale": "Explicit open parameters are blockers, not permissive defaults or implicit legacy values.",
+      "acceptance": "Every required parameter has an approved identifier/value/range/owner; absent, corrupt and boundary-invalid parameter tests preserve inhibition and report BLOCKED or failure. Configuration changes require impact review and revalidation.",
+      "verification": "Parameter-baseline inspection, static/code review and configuration fault tests.",
+      "blockers": [
+        "T_STO_MAX",
+        "T_FAULT_MAX",
+        "DTI_i",
+        "T_POST_MAX",
+        "T_WDG_MAX",
+        "T_SAMPLE_MAX",
+        "T_COMM_MAX",
+        "SUPPLY_LIMITS",
+        "TEST_ENVELOPE",
+        "VARIANT",
+        "RESET_AUTHORITY",
+        "MISSION_PTI",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-012",
+        "STO-SC_FW-016",
+        "STO-SC_FW-024"
+      ],
+      "verification_case": "VV-S-011",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-012",
+      "name": "Qualified self-test measures",
+      "section": "6",
+      "concepts": [
+        "018",
+        "022"
+      ],
+      "sources": [
+        "STD-IEC3",
+        "DEV-CORE",
+        "DEV-MEM"
+      ],
+      "statement": "CPU/program-flow/register and other software self-tests shall have an explicit fault model, integration constraints and qualification rationale consistent with the SC 2 allocation; no library shall be described as certified without applicable product/version/device evidence.",
+      "rationale": "Hardware features or template library wording do not establish software fault coverage.",
+      "acceptance": "Selected test measures have reviewed fault/coverage limits, source/version/tool evidence and target integration results; every claimed certification is backed by its exact scope, and unsupported certification wording is absent.",
+      "verification": "Qualification-evidence inspection, design/code review and prescribed target fault tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G05",
+        "HW-G13",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-018",
+        "STO-SC_FW-022"
+      ],
+      "verification_case": "VV-S-012",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-013",
+      "name": "Executable and constant integrity",
+      "section": "6",
+      "concepts": [
+        "020",
+        "014"
+      ],
+      "sources": [
+        "DEV-MEM",
+        "STD-IEC3"
+      ],
+      "statement": "Firmware shall verify the identified executable image and safety-critical constants/parameters using a reviewed integrity scheme with specified coverage and expected values; a mismatch shall inhibit release and latch a fault when detected during operation.",
+      "rationale": "CRC availability does not automatically cover all relevant regions or establish authenticity.",
+      "acceptance": "Every included region and exclusion is enumerated and justified; corruption injection in each covered region is detected by the approved schedule and safe reaction; expected values and image identity are reproducible and controlled.",
+      "verification": "Image/CRC coverage inspection, code/unit tests and target corruption injection.",
+      "blockers": [
+        "HW-G05",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-020",
+        "STO-SC_FW-014"
+      ],
+      "verification_case": "VV-S-013",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-014",
+      "name": "RAM parity, tests and stack bounds",
+      "section": "6",
+      "concepts": [
+        "019",
+        "014"
+      ],
+      "sources": [
+        "DEV-MEM",
+        "STD-IEC3"
+      ],
+      "statement": "The RAM/stack integrity design shall specify parity-error handling, startup/runtime test regions, live-data preservation, stack bounds and safe reaction without exceeding the K4U6 memory/timing budget.",
+      "rationale": "SRAM parity and destructive tests can only be credited with verified handling and interference control.",
+      "acceptance": "Fault tests demonstrate the specified parity/test/overflow detection and inhibit reaction; destructive operations never corrupt active stack/live data; measured maximum stack and test overhead fit reviewed capacity and deadlines.",
+      "verification": "Memory-map/test design inspection, static analysis and target memory/stack fault tests.",
+      "blockers": [
+        "HW-G05",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "T_POST_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-019",
+        "STO-SC_FW-014"
+      ],
+      "verification_case": "VV-S-014",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-015",
+      "name": "Software lifecycle and reproducible baseline",
+      "section": "6",
+      "concepts": [
+        "022",
+        "002"
+      ],
+      "sources": [
+        "OWN-04",
+        "STD-IEC3",
+        "STD-ISO"
+      ],
+      "statement": "The project shall maintain controlled requirements/design/code/test traceability, coding/static-analysis rules, tool/version suitability, reviews, reproducible build configuration and change-impact evidence for the credited safety software.",
+      "rationale": "Systematic capability is supported by lifecycle evidence, not document generation alone.",
+      "acceptance": "Each implemented requirement traces to reviewed design/code and actual verification records; controlled build inputs reproduce the released image or have a reviewed reproducibility rationale; unresolved safety-impacting changes block release.",
+      "verification": "Lifecycle/configuration audit and build/tool evidence inspection.",
+      "blockers": [
+        "HW-G02",
+        "HW-G13",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM / Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-022",
+        "STO-SC_FW-002"
+      ],
+      "verification_case": "VV-S-015",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-016",
+      "name": "Hardware integrity and PL validation evidence",
+      "section": "6",
+      "concepts": [
+        "003",
+        "010",
+        "023"
+      ],
+      "sources": [
+        "OWN-03",
+        "OWN-05",
+        "STD-IEC2",
+        "STD-ISO",
+        "SCH-CCF-001",
+        "SCH-CCF-002",
+        "SCH-CCF-003"
+      ],
+      "statement": "Before safety-credit baseline, the project shall substantiate DC/SFF and related IEC hardware integrity evidence and separately substantiate PL e architecture/software/validation evidence, including shared-resource, single-fault and fault-accumulation behavior.",
+      "rationale": "Two inputs and document completeness do not establish SIL 3 or PL e.",
+      "acceptance": "Reviewed calculations identify failure-rate/mission assumptions and validated diagnostic mappings; EN ISO evidence includes PLr, Category rationale, MTTFd/DCavg/CCF and validation; all safety-credit gaps are closed with actual evidence or remain release blockers.",
+      "verification": "FMEDA/FTA/DFA and quantitative review; independent design review and drive fault/environmental validation.",
+      "blockers": [
+        "HW-G05",
+        "HW-G06",
+        "HW-G07",
+        "HW-G13",
+        "MISSION_PTI",
+        "FSA-STO-005",
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FMEDA / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-005",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-003",
+        "STO-SC_FW-010",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-S-016",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-001",
+      "name": "Channel A injection and feedback loop",
+      "section": "4.2",
+      "concepts": [
+        "007",
+        "015",
+        "023"
+      ],
+      "sources": [
+        "SCH-DIAG-A-001",
+        "DEV-GPIO"
+      ],
+      "statement": "The Channel A diagnostic shall exercise IC24.19 through R81/Q1, STO1_TEST and PC2 into the PC1 input node, then evaluate PC1/R64/IC13/R444 feedback at IC24.22 against a defined stimulus-response sequence.",
+      "rationale": "Test injection and observation must remain one traceable loop, not unrelated successful GPIO checks.",
+      "acceptance": "Approved positive/negative test vectors and stuck/open/short/feedback fault injections produce the expected observations or latched fault within the approved DTI_i/T_FAULT_MAX. Active injection outside TEST_ENVELOPE is rejected; no successful test is inferred from an unread/stale input.",
+      "verification": "Circuit/pin-map review, unit vectors and instrumented target loop fault tests.",
+      "blockers": [
+        "HW-G03",
+        "HW-G05",
+        "HW-G08",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "TEST_ENVELOPE",
+        "FSA-STO-002",
+        "EVD-DTI",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-002",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-DTI",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-007",
+        "STO-SC_FW-015",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-001",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-002",
+      "name": "Channel B injection and feedback loop",
+      "section": "4.2",
+      "concepts": [
+        "007",
+        "015",
+        "023"
+      ],
+      "sources": [
+        "SCH-DIAG-B-001",
+        "DEV-GPIO"
+      ],
+      "statement": "The Channel B diagnostic shall exercise IC24.21 through R412/Q2, STO2_TEST and PC4 into the PC3 input node, then evaluate PC3/R103/IC13/R445 feedback at IC24.23 against its own defined stimulus-response sequence.",
+      "rationale": "Channel B has separate injection but shares the feedback package with A.",
+      "acceptance": "Approved vectors and loop faults are independently detected within DTI_i/T_FAULT_MAX; channel swaps, stuck observation and shared IC13 faults are not reported as two independent passes; TEST_ENVELOPE restrictions are enforced.",
+      "verification": "Circuit/pin-map review, unit vectors and target Channel B/shared-feedback injection.",
+      "blockers": [
+        "HW-G03",
+        "HW-G05",
+        "HW-G06",
+        "HW-G08",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "TEST_ENVELOPE",
+        "FSA-STO-002",
+        "EVD-DTI",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-002",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-DTI",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-007",
+        "STO-SC_FW-015",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-002",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-003",
+      "name": "First buffer test-bit path",
+      "section": "4.2",
+      "concepts": [
+        "007",
+        "015"
+      ],
+      "sources": [
+        "SCH-BUF-A-001",
+        "DEV-GPIO"
+      ],
+      "statement": "The first-stage test diagnostic shall drive PA3/STM_BUF_TEST_1 through R480 and IC10.A7/Y7, acquire PA0/STM_BUF_TEST_FB_1 through R119, and evaluate its documented enable/test conditions.",
+      "rationale": "This observes a test bit and cannot automatically cover the six PWM bits.",
+      "acceptance": "Approved test/enable vectors and test-path/OE faults produce expected feedback or fault within DTI_i/T_FAULT_MAX; the coverage record excludes untested A1-A6/Y1-Y6 fault modes.",
+      "verification": "Pin/code review and target buffer-test/OE injection.",
+      "blockers": [
+        "HW-G04",
+        "HW-G05",
+        "HW-G11",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "TEST_ENVELOPE",
+        "VARIANT",
+        "FSA-STO-002",
+        "EVD-DTI",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-002",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-DTI",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-007",
+        "STO-SC_FW-015"
+      ],
+      "verification_case": "VV-DIAG-003",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-004",
+      "name": "Second buffer test-bit path",
+      "section": "4.2",
+      "concepts": [
+        "007",
+        "015"
+      ],
+      "sources": [
+        "SCH-BUF-B-001",
+        "DEV-GPIO"
+      ],
+      "statement": "The second-stage test diagnostic shall drive PA7/STM_BUF_TEST_2 through IC11.A7/Y7 and acquire PA5/STM_BUF_TEST_FB_2 through R98 under separately defined conditions.",
+      "rationale": "A second-stage test-bit result does not establish independence or complete functional-channel coverage.",
+      "acceptance": "Approved vectors and test-path/OE faults produce expected feedback or fault within DTI_i/T_FAULT_MAX; tests resolve relevant ignored no-connect export warnings and retain untested PWM fault modes as uncredited.",
+      "verification": "Pin/export-warning review and target second-buffer injection.",
+      "blockers": [
+        "HW-G04",
+        "HW-G05",
+        "HW-G11",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "TEST_ENVELOPE",
+        "VARIANT",
+        "FSA-STO-002",
+        "EVD-DTI",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-002",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-DTI",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-007",
+        "STO-SC_FW-015"
+      ],
+      "verification_case": "VV-DIAG-004",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-005",
+      "name": "Fault-specific diagnostic credit",
+      "section": "4.2",
+      "concepts": [
+        "007",
+        "010",
+        "015",
+        "023"
+      ],
+      "sources": [
+        "STD-IEC2",
+        "STD-ISO",
+        "SCH-PWM-001",
+        "SCH-DIAG-A-001",
+        "SCH-DIAG-B-001"
+      ],
+      "statement": "Every credited diagnostic shall map to specific failure modes, detection/reaction bounds, operating restrictions and actual validation results; A7/Y7 test bits shall not be credited as blanket coverage of all six PWM outputs.",
+      "rationale": "Connectivity and proposed tests are not measured DC/SFF/DCavg evidence.",
+      "acceptance": "Each credited FMEDA row has a reviewed diagnostic/test link and passing fault result under all credited operating states; untested, infeasible or ambiguous cases remain dangerous-undetected/uncredited as appropriate, with justified classification.",
+      "verification": "FMEDA/test coverage review and fault-injection record inspection.",
+      "blockers": [
+        "HW-G05",
+        "HW-G13",
+        "DTI_i",
+        "TEST_ENVELOPE",
+        "FSA-STO-002",
+        "EVD-DTI",
+        "FSA-STO-005",
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-002",
+        "FSA-STO-005",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-DTI",
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-007",
+        "STO-SC_FW-010",
+        "STO-SC_FW-015",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-005",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-006",
+      "name": "P5M_STO digital window monitor",
+      "section": "3.3",
+      "concepts": [
+        "005",
+        "023"
+      ],
+      "sources": [
+        "SCH-SUP-D01",
+        "DEV-GPIO"
+      ],
+      "statement": "Firmware shall acquire IC55's P5M_STO_DET at PB4 using verified GPIO/interrupt routing and fitted-monitor polarity/window, accounting for IC55 being powered by P5M.",
+      "rationale": "Digital window observation is distinct from ADC range acquisition and depends on another rail.",
+      "acceptance": "Normal, lower/upper threshold, stuck output and P5M-loss injections yield the specified diagnostic/fault response within approved bounds; mode, polarity, pull-ups and threshold tolerances agree with the fitted circuit.",
+      "verification": "Fitted-datasheet/configuration review and swept-rail/monitor fault tests.",
+      "blockers": [
+        "HW-G08",
+        "HW-G09",
+        "SUPPLY_LIMITS",
+        "T_SAMPLE_MAX",
+        "T_FAULT_MAX",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-005",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-006",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-007",
+      "name": "P5M digital window monitor",
+      "section": "3.3",
+      "concepts": [
+        "005",
+        "023"
+      ],
+      "sources": [
+        "SCH-SUP-D02",
+        "DEV-GPIO"
+      ],
+      "statement": "Firmware shall acquire IC52's P5M_DET at PB5 with verified digital routing and monitor characteristics, accounting for IC52 being powered by P5M_STO.",
+      "rationale": "Loss of the opposite rail may invalidate the monitor even if its observed supply is healthy.",
+      "acceptance": "Rail/window/stuck-output and P5M_STO-loss tests establish correct digital interpretation and safe reaction within approved bounds; software does not report a monitor-power-loss state as a verified healthy rail without validated justification.",
+      "verification": "Fitted-circuit/configuration review and opposite-rail/window injection.",
+      "blockers": [
+        "HW-G08",
+        "HW-G09",
+        "SUPPLY_LIMITS",
+        "T_SAMPLE_MAX",
+        "T_FAULT_MAX",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-005",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-007",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-008",
+      "name": "Three-rail analog range acquisition",
+      "section": "3.3",
+      "concepts": [
+        "005",
+        "004",
+        "023"
+      ],
+      "sources": [
+        "SCH-SUP-A01",
+        "DEV-ADC"
+      ],
+      "statement": "Firmware shall acquire P5M_STO_DET2, P3.3M_DET2 and P5M_DET2 through PB0/ADC_IN17, PB1/ADC_IN18 and PB2/ADC_IN19 using validated scaling, reference, filtering, freshness and SUPPLY_LIMITS.",
+      "rationale": "Measuring VDD-derived signals against a VDD-dependent reference can mask faults unless the reference model is validated.",
+      "acceptance": "Independent voltage sweeps and divider/reference/ADC/stale-sample injections validate each approved window and reaction, including VDDA/VDD variation, tolerances and reference dependence; any condition that cannot be detected is not credited.",
+      "verification": "Pin/ADC/reference and tolerance analysis; calibrated rail/reference fault tests.",
+      "blockers": [
+        "HW-G08",
+        "HW-G09",
+        "SUPPLY_LIMITS",
+        "T_SAMPLE_MAX",
+        "T_FAULT_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-005",
+        "STO-SC_FW-004",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-008",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-009",
+      "name": "Clock configuration and failure detection",
+      "section": "3.4",
+      "concepts": [
+        "006",
+        "013"
+      ],
+      "sources": [
+        "DEV-CORE",
+        "DEV-WDG",
+        "STD-IEC3"
+      ],
+      "statement": "The clock-monitor design shall verify startup/runtime clock configuration and provide a justified independent detection/reaction path for each credited clock failure; a same-clock timeout shall not be counted as independent clock-failure detection.",
+      "rationale": "Available clock/CSS/watchdog facilities require actual source/domain/configuration evidence.",
+      "acceptance": "The approved clock-domain model and injected stop/slow/fast/source faults show detection and safe inhibition within T_FAULT_MAX for each credited case; uncovered common-clock failures remain explicit blockers or uncredited modes.",
+      "verification": "Reference-manual/domain analysis, configuration readback and target clock-fault injection.",
+      "blockers": [
+        "HW-G05",
+        "HW-G06",
+        "T_FAULT_MAX",
+        "T_WDG_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-006",
+        "STO-SC_FW-013"
+      ],
+      "verification_case": "VV-DIAG-009",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-010",
+      "name": "Completion-gated watchdog refresh",
+      "section": "3.4",
+      "concepts": [
+        "008",
+        "013",
+        "017"
+      ],
+      "sources": [
+        "DEV-WDG",
+        "SCH-MCU-001"
+      ],
+      "statement": "IWDG refresh shall occur only after the complete safety cycle passes its completion/freshness/deadline checks; the watchdog's reset/boot hardware behavior shall be validated to preserve inhibition, including debug/option-byte settings.",
+      "rationale": "An independently clocked watchdog is useful, but reset alone is not a safe-state demonstration.",
+      "acceptance": "Suppressed/incomplete/late cycles cannot refresh IWDG; CPU hang and refresh-window faults lead to the demonstrated inhibited state within T_WDG_MAX and the applicable T_FAULT_MAX. Status traffic cannot service or bypass the watchdog.",
+      "verification": "Watchdog configuration/code review and hang/late-cycle/reset injection.",
+      "blockers": [
+        "HW-G02",
+        "HW-G04",
+        "HW-G10",
+        "T_WDG_MAX",
+        "T_FAULT_MAX",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-008",
+        "STO-SC_FW-013",
+        "STO-SC_FW-017"
+      ],
+      "verification_case": "VV-DIAG-010",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-011",
+      "name": "Scheduler completion and worst-case timing",
+      "section": "4.2",
+      "concepts": [
+        "013",
+        "016",
+        "021"
+      ],
+      "sources": [
+        "DEV-CORE",
+        "STD-IEC3",
+        "STD-IEC2"
+      ],
+      "statement": "The STM32 scheduler shall bound safety-cycle work and interference, track diagnostic completion and enforce fault-specific DTI_i and observation ages; it shall not reuse an unverified RZ three-phase ISR or slice WCET claim.",
+      "rationale": "Cycle-period assertions must be backed by the actual target, code and interference model.",
+      "acceptance": "Worst-case build/clock/interrupt/status loading measurements plus justified analysis satisfy every approved DTI_i/T_SAMPLE_MAX and total fault budget; intentional overrun or missed completion inhibits operation and suppresses watchdog refresh.",
+      "verification": "Scheduler/code review, WCET/schedulability analysis and target overload measurements.",
+      "blockers": [
+        "HW-G05",
+        "DTI_i",
+        "T_SAMPLE_MAX",
+        "T_COMM_MAX",
+        "T_FAULT_MAX",
+        "FSA-STO-002",
+        "EVD-DTI",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-002",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-DTI",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-013",
+        "STO-SC_FW-016",
+        "STO-SC_FW-021"
+      ],
+      "verification_case": "VV-DIAG-011",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-012",
+      "name": "Inhibited POST coverage",
+      "section": "4.1",
+      "concepts": [
+        "014",
+        "018",
+        "019",
+        "020"
+      ],
+      "sources": [
+        "DEV-MEM",
+        "DEV-GPIO",
+        "SCH-MCU-001",
+        "STD-IEC3"
+      ],
+      "statement": "POST shall verify reset/configuration/variant identity, image and selected RAM/stack integrity, GPIO/remap/clock setup, supply validity and assigned diagnostic paths while maintaining inhibition; failed or incomplete POST shall not release operation.",
+      "rationale": "Startup test results must apply to the fitted hardware and current software baseline.",
+      "acceptance": "Each POST failure and timeout injection prevents release and identifies the fault; successful POST meets T_POST_MAX only with all required results fresh/valid; diagnostic stimuli do not create unwanted gate actuation.",
+      "verification": "POST design/code review, unit vectors and target startup/POST injection.",
+      "blockers": [
+        "HW-G04",
+        "HW-G05",
+        "T_POST_MAX",
+        "TEST_ENVELOPE",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-014",
+        "STO-SC_FW-018",
+        "STO-SC_FW-019",
+        "STO-SC_FW-020"
+      ],
+      "verification_case": "VV-DIAG-012",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-013",
+      "name": "Freshness and plausible feedback",
+      "section": "4.2",
+      "concepts": [
+        "012",
+        "015",
+        "005"
+      ],
+      "sources": [
+        "SCH-DIAG-A-001",
+        "SCH-DIAG-B-001",
+        "SCH-SUP-A01"
+      ],
+      "statement": "Safety observations shall carry valid acquisition/completion state and age; missing, stale, stuck or implausible feedback shall not be treated as a diagnostic pass or authorization to release inhibition.",
+      "rationale": "Repeated old samples or stuck feedback can mimic a healthy path.",
+      "acceptance": "Stale-buffer, missed-conversion, frozen feedback, channel-swap and invalid acquisition injections are rejected within T_SAMPLE_MAX and trigger the assigned safe reaction within T_FAULT_MAX; positive vectors prove recovery cannot bypass fault-latch guards.",
+      "verification": "Dataflow/code review, unit/state tests and target stale/implausible-signal injection.",
+      "blockers": [
+        "HW-G05",
+        "T_SAMPLE_MAX",
+        "T_FAULT_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-012",
+        "STO-SC_FW-015",
+        "STO-SC_FW-005"
+      ],
+      "verification_case": "VV-DIAG-013",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-014",
+      "name": "Shared diagnostic resource limits",
+      "section": "4.2",
+      "concepts": [
+        "003",
+        "010",
+        "015"
+      ],
+      "sources": [
+        "SCH-CCF-001",
+        "SCH-CCF-002",
+        "STD-IEC2",
+        "STD-ISO"
+      ],
+      "statement": "The fault/coverage model shall account for common IC13, IC24, software, supply and ground failures and shall not count two feedback readings from shared resources as independent diagnostic channels.",
+      "rationale": "A shared failure can defeat both apparent observations.",
+      "acceptance": "DFA/FMEDA and common-resource injection identify all credited/uncredited outcomes; each independence claim has an approved argument and evidence; unresolved shared dangerous modes remain safety-credit blockers.",
+      "verification": "DFA/FMEDA review and shared-resource fault tests.",
+      "blockers": [
+        "HW-G05",
+        "HW-G06",
+        "HW-G13",
+        "FSA-STO-005",
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Hardware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-005",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-003",
+        "STO-SC_FW-010",
+        "STO-SC_FW-015"
+      ],
+      "verification_case": "VV-DIAG-014",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-015",
+      "name": "Fan and STO-supply coupling validation",
+      "section": "4.2",
+      "concepts": [
+        "003",
+        "005",
+        "023"
+      ],
+      "sources": [
+        "SCH-CCF-003",
+        "STD-IEC2",
+        "STD-ISO"
+      ],
+      "statement": "The hardware/validation argument shall account for fan branch disturbances on the shared P24S STO-side supply and establish whether protection/diagnostics preserve STO under the approved fan faults.",
+      "rationale": "Fan control is not credited as safety, but its supply coupling can affect safety paths.",
+      "acceptance": "Approved fan short/stall/load/transient cases and protection analyses demonstrate the required STO outcome within the applicable budget; no unverified isolation or automatic firmware protection is credited.",
+      "verification": "Branch/protection/DFA analysis and instrumented fan/supply fault tests.",
+      "blockers": [
+        "HW-G06",
+        "HW-G07",
+        "T_STO_MAX",
+        "T_FAULT_MAX",
+        "VARIANT",
+        "FSA-STO-005",
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Hardware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-005",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-003",
+        "STO-SC_FW-005",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-015",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-016",
+      "name": "Final driver inhibition under supply faults",
+      "section": "4.2",
+      "concepts": [
+        "007",
+        "017",
+        "023"
+      ],
+      "sources": [
+        "SCH-DRV-001",
+        "SCH-PWM-001",
+        "SCH-CCF-002"
+      ],
+      "statement": "Validation shall establish final gate inhibition for fitted driver types under buffer high impedance, stuck outputs, resistor faults and powered/unpowered/partial-supply combinations; firmware GPIO or test-bit success shall not substitute for that evidence.",
+      "rationale": "Opposite-polarity driver inputs and output bias create a system-level dependency.",
+      "acceptance": "All approved six-PWM/driver input and supply-fault combinations have measured or justified safe outcomes meeting T_STO_MAX/T_FAULT_MAX; failing or untested dangerous cases block release and are retained in the fault model.",
+      "verification": "Fitted-driver truth-table/bias analysis and drive-level gate/supply fault injection.",
+      "blockers": [
+        "HW-G04",
+        "HW-G06",
+        "HW-G10",
+        "T_STO_MAX",
+        "T_FAULT_MAX",
+        "VARIANT",
+        "FSA-STO-003",
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Hardware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-003",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-007",
+        "STO-SC_FW-017",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-DIAG-016",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-FFI-001",
+      "name": "Safety state and output write confinement",
+      "section": "5",
+      "concepts": [
+        "012",
+        "021"
+      ],
+      "sources": [
+        "DEV-MPU",
+        "STD-IEC3",
+        "STD-ISO",
+        "SCH-MCU-001"
+      ],
+      "statement": "Safety-state and inhibit-release writes shall be confined to reviewed authority modules; the STM32 MPU/access policy and software/data controls shall be validated for their actual CPU/peripheral/DMA scope without importing EL2/master-MPU claims.",
+      "rationale": "Physical MCU separation and MPU presence alone do not prove FFI.",
+      "acceptance": "The approved access/threat model identifies every output/state writer and unprotected path; unauthorized writes and state corruption cause rejection or validated safe fault reaction, including accesses not covered by the MPU.",
+      "verification": "Reference-manual/access-policy/code review and target unauthorized-write fault tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G08",
+        "HW-G10",
+        "T_FAULT_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-012",
+        "STO-SC_FW-021"
+      ],
+      "verification_case": "VV-FFI-001",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-FFI-002",
+      "name": "Non-authoritative status communications",
+      "section": "5",
+      "concepts": [
+        "012",
+        "021"
+      ],
+      "sources": [
+        "SCH-CARD-001",
+        "STD-IEC3",
+        "STD-ISO"
+      ],
+      "statement": "Ordinary SPI/status traffic shall not bypass STO, mask safety faults, change active safety limits, authorize restart or directly refresh the safety watchdog; any configuration/reset service requires a separately approved authority and inhibited-state policy.",
+      "rationale": "A convenient communication path is not a certified safety protocol or reset authority.",
+      "acceptance": "Malformed, replayed, stale and maximum-rate traffic cannot alter restricted safety state/parameters/outputs or watchdog authority; any allowed configuration/reset service is tested against its explicit authorization guards.",
+      "verification": "Interface/access review, parser/unit tests and integration adversarial-traffic tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G10",
+        "RESET_AUTHORITY",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-012",
+        "STO-SC_FW-021"
+      ],
+      "verification_case": "VV-FFI-002",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-FFI-003",
+      "name": "Bounded communication and interrupt interference",
+      "section": "5",
+      "concepts": [
+        "013",
+        "016",
+        "021"
+      ],
+      "sources": [
+        "STD-IEC3",
+        "STD-ISO",
+        "DEV-CORE"
+      ],
+      "statement": "Status handling, interrupts and any DMA activity shall have bounded execution and loading consistent with T_COMM_MAX and all safety deadlines; lower-priority work shall not prevent diagnostic completion or safe reaction.",
+      "rationale": "An unbounded handler can defeat a correct diagnostic schedule.",
+      "acceptance": "Worst-case status/interrupt/DMA loading meets the approved schedulability model and T_COMM_MAX; overload injections are rejected or lead to the required inhibited state without unauthorized watchdog refresh.",
+      "verification": "Interference/WCET analysis and target maximum-load/overrun tests.",
+      "blockers": [
+        "T_COMM_MAX",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "HW-G05",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-013",
+        "STO-SC_FW-016",
+        "STO-SC_FW-021"
+      ],
+      "verification_case": "VV-FFI-003",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-FFI-004",
+      "name": "Reset, boot, debug and configuration interference",
+      "section": "5",
+      "concepts": [
+        "004",
+        "021",
+        "020"
+      ],
+      "sources": [
+        "DEV-GPIO",
+        "DEV-WDG",
+        "SCH-CARD-001"
+      ],
+      "statement": "The released design shall control reset/boot/debug and safety peripheral configuration authority and detect unauthorized configuration changes; interference from RZ or optional-card interfaces shall not produce an unvalidated release path.",
+      "rationale": "Reset/debug and remap controls can affect safety outputs before or outside ordinary task execution.",
+      "acceptance": "Approved production/debug/boot policies and all reset/configuration authority paths are documented; injected reset/boot/debug/configuration disturbances preserve safe inhibition or trigger the approved reaction and cannot silently alter safety limits.",
+      "verification": "Authority/option-byte/pin review and target reset/debug/configuration injection.",
+      "blockers": [
+        "HW-G08",
+        "HW-G10",
+        "VARIANT",
+        "T_FAULT_MAX",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-004",
+        "STO-SC_FW-021",
+        "STO-SC_FW-020"
+      ],
+      "verification_case": "VV-FFI-004",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-FFI-005",
+      "name": "Optional-card and non-safety coupling boundary",
+      "section": "5",
+      "concepts": [
+        "009",
+        "021",
+        "001"
+      ],
+      "sources": [
+        "SCH-CARD-001",
+        "SCH-MCU-001",
+        "SCH-CCF-002",
+        "STD-IEC3"
+      ],
+      "statement": "Each approved assembly variant shall define CN11/IC17/IC19/Q6/Q7 control priority and all non-safety electrical coupling; optional Safety-PCBA functions shall not receive safety credit or override required inhibition without explicit allocation and validation.",
+      "rationale": "Optional links, selectors and shared resources can change the apparent disable authority.",
+      "acceptance": "The variant truth table covers every relevant MCU/card/reset/supply combination and agrees with fitted links; tests demonstrate required inhibition priority. Undefined/unapproved variants cannot enable operation.",
+      "verification": "Variant BOM/truth-table/DFA review and target priority/selector fault tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G06",
+        "HW-G10",
+        "VARIANT",
+        "FSA-STO-003",
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Hardware / Firmware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-003",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-VARIANT",
+        "EVD-FINAL",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-009",
+        "STO-SC_FW-021",
+        "STO-SC_FW-001"
+      ],
+      "verification_case": "VV-FFI-005",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-NS-001",
+      "name": "Draft status and evidence classification",
+      "section": "7",
+      "concepts": [
+        "002",
+        "022",
+        "024"
+      ],
+      "sources": [
+        "OWN-01",
+        "OWN-03",
+        "OWN-04",
+        "OWN-06"
+      ],
+      "statement": "Generated documents and status reports shall distinguish source-backed facts, owner allocations, proposals, open evidence and actual verification results; v0.1 drafts shall not be presented as implemented, independently assessed or certified.",
+      "rationale": "An auditable draft must not convert generation or trace checks into safety validation.",
+      "acceptance": "SC/SRS metadata, evidence registry and handoff retain draft/pending status and all open blockers; no unsupported achievement, executed-test or assessor-approval claim is present.",
+      "verification": "Document and evidence-status inspection.",
+      "blockers": [
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-002",
+        "STO-SC_FW-022",
+        "STO-SC_FW-024"
+      ],
+      "verification_case": "VV-NS-001",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-NS-002",
+      "name": "Integration and maintenance assumptions",
+      "section": "7",
+      "concepts": [
+        "024",
+        "023"
+      ],
+      "sources": [
+        "STD-STO",
+        "STD-ISO",
+        "STD-IEC2"
+      ],
+      "statement": "The integration/safety documentation shall state external demand/reset, residual-motion/load, wiring/EMC/grounding, mission and proof/maintenance assumptions; it shall not imply STO provides isolation, controlled stopping or holding.",
+      "rationale": "Machine-level obligations and proof-test assumptions cannot be inherited from the template.",
+      "acceptance": "Reviewed information-for-use covers all approved assumptions and MISSION_PTI; prescribed maintenance/proof tests trace to failure modes and validation evidence, with no unsupported 20-year or maintenance-free claim.",
+      "verification": "Safety/integration manual inspection and procedure validation.",
+      "blockers": [
+        "HW-G03",
+        "HW-G13",
+        "MISSION_PTI",
+        "RESET_AUTHORITY",
+        "FSA-STO-001",
+        "EVD-INPUT",
+        "STO_INPUT_CONTRACT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM / Safety Manual",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-001",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-INPUT",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-024",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-NS-002",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-NS-003",
+      "name": "Source provenance and board-pair baseline",
+      "section": "7",
+      "concepts": [
+        "003",
+        "024",
+        "001"
+      ],
+      "sources": [
+        "OWN-01",
+        "SCH-LINK-001",
+        "SCH-CARD-001"
+      ],
+      "statement": "The project shall approve board-pair revisions, physical CN8/S2 mating, fitted parts/links and source provenance, retaining current source hashes and resolving netlist/PDF date differences and safety-relevant export warnings.",
+      "rationale": "Matching connector positions and filenames are not a released compatible assembly baseline.",
+      "acceptance": "Signed baseline, orientation/continuity and fitted-BOM records match the approved VARIANT; HW-G11/HW-G12 are resolved or formally remain blockers. Historical generated claims do not replace current evidence.",
+      "verification": "Source/BOM/revision inspection, log reconciliation and board continuity tests.",
+      "blockers": [
+        "HW-G01",
+        "HW-G10",
+        "HW-G11",
+        "HW-G12",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-003",
+        "STO-SC_FW-024",
+        "STO-SC_FW-001"
+      ],
+      "verification_case": "VV-NS-003",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-NS-004",
+      "name": "Non-credited functions and controlled changes",
+      "section": "7",
+      "concepts": [
+        "001",
+        "009",
+        "024",
+        "022"
+      ],
+      "sources": [
+        "OWN-01",
+        "STD-IEC3",
+        "SCH-CARD-001",
+        "SCH-CCF-003"
+      ],
+      "statement": "Ordinary reporting, motor control, overcurrent/brake/fan functions and optional extended safety functions shall remain outside credited STO firmware claims unless approved change impact, allocation, requirements and validation bring them into scope; firmware updates shall be controlled and performed under validated inhibited conditions.",
+      "rationale": "Boundary drift or an uncontrolled update can invalidate the accepted safety argument.",
+      "acceptance": "Boundary/change records explicitly identify credited and non-credited functions; update/interference tests show no unauthorized release; every scope expansion has approved impact and revalidation evidence before use.",
+      "verification": "Boundary/change/update procedure review and integration update/interference tests.",
+      "blockers": [
+        "HW-G02",
+        "HW-G10",
+        "VARIANT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-001",
+        "STO-SC_FW-009",
+        "STO-SC_FW-024",
+        "STO-SC_FW-022"
+      ],
+      "verification_case": "VV-NS-004",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-S-017",
+      "name": "Controlled external STO input contract",
+      "section": "3.2",
+      "concepts": [
+        "001",
+        "024"
+      ],
+      "sources": [
+        "FSA-STO-001",
+        "SCH-STO-A-001",
+        "SCH-STO-B-001",
+        "STD-STO"
+      ],
+      "statement": "The system safety owner shall approve and version the external STO input contract before interface validation or safety-credit release, defining each channel demand polarity, valid electrical levels and tolerances, invalid-level behavior, allowed controller test pulses, response-time measurement endpoints, wiring fault assumptions and any channel-discrepancy policy; any filtering or pulse policy shall preserve the independent hardware demand-response bound and shall not require IC24 or ordinary communication to execute.",
+      "rationale": "Physical pin assignments alone do not define what constitutes a valid demand or permitted external-controller stimulus.",
+      "acceptance": "A reviewed STO_INPUT_CONTRACT record references every listed field and approved value/policy; unsupported pulses, missing fields, unapproved limits or unsafe hardware filtering block acceptance. Test procedures cover each electrical boundary, de-energized/open/short/cross-channel demand, permitted and forbidden pulses and any approved discrepancy policy, with T_STO_MAX endpoints and uncertainty. Document inspection and actual interface validation are separate results.",
+      "verification": "System/interface specification and circuit review; calibrated input/pulse and wiring-fault drive tests.",
+      "blockers": [
+        "HW-G03",
+        "HW-G04",
+        "T_STO_MAX",
+        "STO_INPUT_CONTRACT",
+        "VARIANT",
+        "FSA-STO-001",
+        "EVD-INPUT",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "System / Hardware",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-001",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-INPUT",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-001",
+        "STO-SC_FW-024"
+      ],
+      "verification_case": "VV-S-017",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-DIAG-017",
+      "name": "Diagnostic mode feasibility and pre-expiry inhibition",
+      "section": "4.2",
+      "concepts": [
+        "011",
+        "015",
+        "016"
+      ],
+      "sources": [
+        "FSA-STO-002",
+        "STD-IEC2",
+        "STD-IEC3",
+        "STD-ISO"
+      ],
+      "statement": "For each potentially credited diagnostic, the design shall specify allowed states, stimulus, expected observations, worst-case duration, maximum DTI_i and safe reaction; if a required test cannot execute in READY, firmware shall prevent or terminate operation early enough to establish validated inhibition before the diagnostic freshness limit expires, including execution/preemption and inhibition propagation, and shall latch a fault when the required deadline or result is not met. Active RUN injection shall remain prohibited until its TEST_ENVELOPE and timing safety are approved and validated; diagnostic intervals shall not be extended merely to enable operation.",
+      "rationale": "Inhibited-only active tests do not by themselves demonstrate coverage during sustained READY. The restriction must not create an unlimited latent-fault interval.",
+      "acceptance": "The approved per-fault mode/timing matrix demonstrates each permitted READY duration and pre-expiry margin under worst-case interference. Prolonged READY, unavailable test windows, missed stimuli, stale results and failed inhibit propagation never produce an accepted diagnostic pass or unauthorized release. Missing DTI_i, margin or validated inhibition evidence blocks release and diagnostic credit; coverage remains pending until linked fault results pass.",
+      "verification": "Mode/fault and schedulability analysis, state/unit tests, worst-case prolonged-READY and deadline fault-injection traces.",
+      "blockers": [
+        "HW-G04",
+        "HW-G05",
+        "HW-G06",
+        "DTI_i",
+        "T_FAULT_MAX",
+        "T_SAMPLE_MAX",
+        "T_COMM_MAX",
+        "TEST_ENVELOPE",
+        "VARIANT",
+        "FSA-STO-002",
+        "EVD-DTI",
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "Firmware / V&V",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-002",
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-DTI",
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-011",
+        "STO-SC_FW-015",
+        "STO-SC_FW-016"
+      ],
+      "verification_case": "VV-DIAG-017",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    },
+    {
+      "id": "STO-SRS_FW-NS-005",
+      "name": "Requirement ownership and approval responsibility",
+      "section": "7",
+      "concepts": [
+        "022",
+        "023"
+      ],
+      "sources": [
+        "FSA-STO-006",
+        "STD-IEC3",
+        "STD-ISO"
+      ],
+      "statement": "Every safety requirement shall identify an accountable owner role, an approval-owner role and assignment status, retained consistently in the registry, SRS and traceability. Proposed AI assignments shall not be treated as human-confirmed ownership, verification independence or release approval.",
+      "rationale": "Parameter approval owners are not a substitute for requirement responsibility and evidence acceptance authority.",
+      "acceptance": "All requirement records have nonempty owner and approval-owner roles; an FSM-reviewed register confirms those assignments and records required independent verification responsibility. Unconfirmed assignments remain explicit ownership/release blockers, and changing owners cannot remove a technical safety obligation.",
+      "verification": "FSM ownership-register review and SRS/registry/trace consistency inspection.",
+      "blockers": [
+        "FSA-STO-006",
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM",
+      "approval_owner": "FSM / System safety owner",
+      "owner_assignment_status": "Proposed - human confirmation pending",
+      "finding_ids": [
+        "FSA-STO-006"
+      ],
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-022",
+        "STO-SC_FW-023"
+      ],
+      "verification_case": "VV-NS-005",
+      "implementation_status": "Not implemented in this task",
+      "verification_status": "Not executed"
+    }
+  ],
+  "hardware_gaps": [
+    "HW-G01",
+    "HW-G02",
+    "HW-G03",
+    "HW-G04",
+    "HW-G05",
+    "HW-G06",
+    "HW-G07",
+    "HW-G08",
+    "HW-G09",
+    "HW-G10",
+    "HW-G11",
+    "HW-G12",
+    "HW-G13"
+  ],
+  "parameters": {
+    "T_STO_MAX": {
+      "value": null,
+      "unit": "ms",
+      "owner": "System safety owner",
+      "meaning": "External demand to validated torque inhibition, endpoints and uncertainty included."
+    },
+    "T_FAULT_MAX": {
+      "value": null,
+      "unit": "ms",
+      "owner": "System safety owner",
+      "meaning": "Credited internal fault occurrence to validated safe inhibition."
+    },
+    "DTI_i": {
+      "value": null,
+      "unit": "ms",
+      "owner": "FMEDA and firmware owners",
+      "meaning": "Approved maximum diagnostic interval for each credited fault mode."
+    },
+    "T_POST_MAX": {
+      "value": null,
+      "unit": "ms",
+      "owner": "Firmware safety owner",
+      "meaning": "Maximum inhibited initialization and POST duration."
+    },
+    "T_WDG_MAX": {
+      "value": null,
+      "unit": "ms",
+      "owner": "Firmware and hardware owners",
+      "meaning": "Worst-case watchdog reaction budget with tolerance and reset-to-safe propagation."
+    },
+    "T_SAMPLE_MAX": {
+      "value": null,
+      "unit": "ms",
+      "owner": "Firmware safety owner",
+      "meaning": "Maximum permitted age of each safety observation."
+    },
+    "T_COMM_MAX": {
+      "value": null,
+      "unit": "ms",
+      "owner": "Firmware safety owner",
+      "meaning": "Maximum non-safety interface execution/interference budget."
+    },
+    "SUPPLY_LIMITS": {
+      "value": null,
+      "unit": "V with tolerances",
+      "owner": "Hardware safety owner",
+      "meaning": "Per-rail window and ADC thresholds, reference model, hysteresis and reaction policy."
+    },
+    "TEST_ENVELOPE": {
+      "value": null,
+      "unit": "approved operating/pulse limits",
+      "owner": "System and firmware safety owners",
+      "meaning": "Permitted states, stimulus patterns, pulse durations and diagnostic interval feasibility."
+    },
+    "VARIANT": {
+      "value": null,
+      "unit": "released configuration identifier",
+      "owner": "Hardware safety owner",
+      "meaning": "Fitted parts, NC/DNP links, Safety-PCBA selection and connector mating/orientation."
+    },
+    "RESET_AUTHORITY": {
+      "value": null,
+      "unit": "approved interface/policy",
+      "owner": "System safety owner",
+      "meaning": "Authorized reset/start sources, transition guards and interference controls."
+    },
+    "MISSION_PTI": {
+      "value": null,
+      "unit": "approved mission/proof-test assumptions",
+      "owner": "System safety owner",
+      "meaning": "Mission profile, environmental limits and proof/maintenance intervals."
+    },
+    "STO_INPUT_CONTRACT": {
+      "value": null,
+      "unit": "approved specification identifier",
+      "owner": "System / Hardware",
+      "meaning": "Demand polarity, levels/tolerances, invalid-input and test-pulse policy, endpoints, wiring/discrepancy assumptions."
+    }
+  },
+  "limitation": "Bidirectional document links are not executed validation evidence.",
+  "assessment_sources": {
+    "FSA-STO-001": "06 assessor-role finding snapshot: assessor_findings_v0.1.md; Incomplete STO Input Contract",
+    "FSA-STO-002": "06 assessor-role finding snapshot: assessor_findings_v0.1.md; Diagnostic Interval Feasibility Unresolved",
+    "FSA-STO-003": "06 assessor-role finding snapshot: assessor_findings_v0.1.md; Final Inhibition and Variant Evidence Missing",
+    "FSA-STO-004": "06 assessor-role finding snapshot: assessor_findings_v0.1.md; Allocation and Standards Records Outstanding",
+    "FSA-STO-005": "06 assessor-role finding snapshot: assessor_findings_v0.1.md; Integrity and Validation Evidence Outstanding",
+    "FSA-STO-006": "06 assessor-role finding snapshot: assessor_findings_v0.1.md; Requirement Ownership Missing"
+  },
+  "closure_evidence": {
+    "EVD-INPUT": {
+      "finding_id": "FSA-STO-001",
+      "owner": "System / Hardware",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Approved interface specification, requirement links and boundary/fault test procedures.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-DTI": {
+      "finding_id": "FSA-STO-002",
+      "owner": "Firmware / FMEDA / V&V",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Approved test envelope, fault-specific interval analysis, WCET and worst-case target traces.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-VARIANT": {
+      "finding_id": "FSA-STO-003",
+      "owner": "Hardware / System / V&V",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Released BOM, continuity records, authority truth tables and drive-level fault results.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-FINAL": {
+      "finding_id": "FSA-STO-003",
+      "owner": "Hardware / System / V&V",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Released BOM, continuity records, authority truth tables and drive-level fault results.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-ALLOCATION": {
+      "finding_id": "FSA-STO-004",
+      "owner": "FSM / System",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Allocation record, scope reconciliation, standards register and reviewed software/validation tailoring.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-STANDARDS": {
+      "finding_id": "FSA-STO-004",
+      "owner": "FSM / System",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Allocation record, scope reconciliation, standards register and reviewed software/validation tailoring.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-INTEGRITY": {
+      "finding_id": "FSA-STO-005",
+      "owner": "FMEDA / Hardware / V&V",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Reviewed calculations, mission assumptions, DFA/CCF evidence and trace-linked fault/timing/environmental results.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-VALIDATION": {
+      "finding_id": "FSA-STO-005",
+      "owner": "FMEDA / Hardware / V&V",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Reviewed calculations, mission assumptions, DFA/CCF evidence and trace-linked fault/timing/environmental results.",
+      "actual_evidence": [],
+      "approval": null
+    },
+    "EVD-OWNERS": {
+      "finding_id": "FSA-STO-006",
+      "owner": "FSM",
+      "status": "OPEN - required evidence not supplied",
+      "required_closure_evidence": "Reviewed ownership register reflected consistently in the SRS and registry.",
+      "actual_evidence": [],
+      "approval": null
+    }
+  }
+}

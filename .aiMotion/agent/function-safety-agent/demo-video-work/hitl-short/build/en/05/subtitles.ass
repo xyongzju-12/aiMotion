@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,PingFang SC,37,&H00FFFFFF,&H00FFFFFF,&H850D2418,&H850D2418,0,0,0,0,100,100,0,0,3,9,0,2,95,95,30,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.10,0:00:03.32,Default,,0,0,0,,Safety Concept precedes SRS.
+Dialogue: 0,0:00:03.32,0:00:08.89,Default,,0,0,0,,The STM32 uses the owner-confirmed software capability two allocation.
+Dialogue: 0,0:00:08.89,0:00:12.00,Default,,0,0,0,,SIL three and PL e remain targets.
+Dialogue: 0,0:00:12.00,0:00:15.44,Default,,0,0,0,,Forty-one requirements link twenty-four concepts to evidence and
+Dialogue: 0,0:00:15.44,0:00:17.14,Default,,0,0,0,,verification.
+Dialogue: 0,0:00:17.14,0:00:21.54,Default,,0,0,0,,Trace checks pass; safety tests remain unexecuted.

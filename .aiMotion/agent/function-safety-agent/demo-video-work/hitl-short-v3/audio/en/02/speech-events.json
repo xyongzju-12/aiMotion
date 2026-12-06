@@ -1,0 +1,110 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  3,
+        "Text":  "One"
+    },
+    {
+        "Char":  4,
+        "At":  0.315,
+        "Length":  4,
+        "Text":  "main"
+    },
+    {
+        "Char":  9,
+        "At":  0.54999999999999993,
+        "Length":  5,
+        "Text":  "agent"
+    },
+    {
+        "Char":  15,
+        "At":  0.93499999999999994,
+        "Length":  6,
+        "Text":  "routes"
+    },
+    {
+        "Char":  22,
+        "At":  1.175,
+        "Length":  4,
+        "Text":  "four"
+    },
+    {
+        "Char":  27,
+        "At":  1.4349999999999998,
+        "Length":  6,
+        "Text":  "direct"
+    },
+    {
+        "Char":  34,
+        "At":  1.835,
+        "Length":  6,
+        "Text":  "Skills"
+    },
+    {
+        "Char":  42,
+        "At":  2.7449999999999997,
+        "Length":  8,
+        "Text":  "hardware"
+    },
+    {
+        "Char":  51,
+        "At":  3.215,
+        "Length":  8,
+        "Text":  "analysis"
+    },
+    {
+        "Char":  61,
+        "At":  4.06,
+        "Length":  6,
+        "Text":  "design"
+    },
+    {
+        "Char":  69,
+        "At":  4.67,
+        "Length":  10,
+        "Text":  "assessment"
+    },
+    {
+        "Char":  81,
+        "At":  5.425,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  85,
+        "At":  5.555,
+        "Length":  9,
+        "Text":  "standards"
+    },
+    {
+        "Char":  96,
+        "At":  7.13,
+        "Length":  6,
+        "Text":  "Design"
+    },
+    {
+        "Char":  103,
+        "At":  7.5,
+        "Length":  2,
+        "Text":  "is"
+    },
+    {
+        "Char":  106,
+        "At":  7.645,
+        "Length":  6,
+        "Text":  "reused"
+    },
+    {
+        "Char":  113,
+        "At":  8.0499999999999989,
+        "Length":  3,
+        "Text":  "for"
+    },
+    {
+        "Char":  117,
+        "At":  8.235,
+        "Length":  8,
+        "Text":  "revision"
+    }
+]

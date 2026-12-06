@@ -1,0 +1,255 @@
+{
+  "control": {
+    "pdf": ".aiMotion/reference_base/Control_board/v3.0_0729/TME85332_A60_01_2026.0729.pdf",
+    "page_count": 22,
+    "pages": [
+      {
+        "page": 1,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nNext Gen_EtherCAT Control Board\nFront Page\nAN N?\nAN NUMBER\nSHEET\nREV\nAN DATE\nCD\nSTUDIO  DESIGN  NAME :\nISSUED BY\nREFERENCE\nSCALE\nFOLDER :\nMODIFICATION\nPROJECT :\nDATE\nREV\n60\nNext Gen_EtherCAT Control\n22\nBQT85332\n1\nAN N?\nAN NUMBER\nSHEET\nREV\nAN DATE\nCD\nSTUDIO  DESIGN  NAME :\nISSUED BY\nREFERENCE\nSCALE\nFOLDER :\nMODIFICATION\nPROJECT :\nDATE\nREV\n60\nNext Gen_"
+      },
+      {
+        "page": 2,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nMCU_POWER,RESET\nMCU Power\n01\nNet Spacing Type: M\nC15~C18,C37,C43~C46,C51~C59    (18pcs)\n\u66ff\u4ee3\u5e93: 0805X476M6R3CT  47uF \u00b120% 6.3V\n1\u3001L1,C2,C3\u9760\u8fd1VCC pin\u653e\u7f6e\uff0c\u6676\u632f\u7535\u8def\u4e0b\u65b9\u4e0d\u8981\u6709\u4efb\u4f55\u5176\u4ed6\u8d70\u7ebf\nMDV0~4: H\nPlaced near IC1\nIC1\u6ee4\u6ce2\u7535\u5bb9\u5c31\u8fd1\u653e\u7f6e\u4e0e\u76f8\u5e94Ball\u9644\u8fd1\u3002\n2\u3001\u6676\u632f\u4e0d\u8981\u9760\u8fd1\u677f\u8fb9\u653e\u7f6e\n3\u3001OSC1\u7535\u8def\u5c3d\u53ef\u80fd\u8fd1\u7684\u9760\u8fd1IC1\n4\u3001\u6ce8\u610f\u7535\u8def\uff0c\u4fe1\u53f7\u5305\u5730\uff0c\u4e0e\u5176\u4ed6\u7535\u8def\u9694\u79bb\u5f00\nPlaced near VCC pin\nJTAG\nHUB01642   TLV809EA29DBZR     0.53RMB @1000pcs\n           SGM809"
+      },
+      {
+        "page": 3,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nMCU  I/O\nSYMPHONY\nAQUILA\n01\nBQT48128_01_01\n03_RZT2M (IO)\nADC  (SPI2)\nPWM (MTU33/34)\nBISS/Endat\nMaster ENC--0\nSCI3\nMODE\nDAC(GPT0)\nQSPI(XSPI0)\nSPI_EEPROM\n(SCI1)\nCLK_T\u4f7f\u7528GPT5\nHMI (SPI3)\nPTO_EQEP(GPT4)\nPTO_PWM(GPT13)\nBISS/Endat\n2'nd ENC--2\nSCI5\nA/B/Z(GPT3/6)\nHall(GPT1/2)\nA/B/Z_FB(GPIO)\n I/O domain 0 ~ 4 : 11111\nH: 3.3V  / L: 1.8V\nOperating Modes :  000\n x",
+        "image": "control-page-03.png",
+        "text": "control-page-03.txt"
+      },
+      {
+        "page": 4,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nPlaced near IC1\nPlaced near IC1\n03_RZT2M (Analog)\nMCU Anolog\nP1.8M\nAVDD_1.8V\n0VM\nAVDD_1.8V\n0VM\nAVDD_1.8V\nP3.3M\n0VM\nVREF_1.8V\n0VM\n0VM\n0VM\nAVDD_1.8V\n0VM\nP5M\n0VM\nP3.3M\n0VM\nPower_PCB1\nAIN0_P\nAIN1_P\nSMPS_Vbus\nPower_PCB2\nIGBT_TEMP\nP5M_DET1\nIGBT_TEMP_1\nAIN0\nAIN1\nSMPS_Vbus1\nPower_PCB11\nPower_PCB21\nIGBT_TEMP_1\nAIN0\nAIN1\nSMPS_Vbus1\nPower_PCB11\nPower_PCB21\nP5M_"
+      },
+      {
+        "page": 5,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nSafety MCU\nSTM32C0 \u5168\u7cfb\u5217\uff08C031/C011 \u7b49\uff09\u4e00\u5f8b\u65e0 PLL\uff0c\u4e0d\u80fd\u500d\u9891\uff1a\n\u8981\u4e48\u7528\u5185\u90e8RC\uff1a48Mhz\n\u8981\u4e48\u5916\u630248MHz\u6676\u632f\nOSC2\u66ff\u4ee3\u5e93\nTME26259\n7U480000CC01MSE\nSTO \u8bca\u65ad\nBUFF \u8bca\u65ad\n\u7535\u6e90\u8bca\u65ad_\u6a21\u62df\u91cf\n\u7535\u6e90\u8bca\u65ad_\u6570\u5b57\u91cf\n\u5c01\u6ce2\nTME13548\nSTM32C031K4U3    125\u2103\nSTM32C031K4U6    85\u2103\nSafety_MCU\nP3.3M\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nP5M_STO\n0VM\nP3.3M\n0VM\nP5M\n0VM\n0VM 0VM 0VM\n0VM\nP3.3M\nP3.3M\nP3.3M\nP3.3M\n0VM\n0VM\nFUSA_RST\nSTO1_TEST_FB\nSTO2_TEST_FB\nST",
+        "image": "control-page-05.png",
+        "text": "control-page-05.txt"
+      },
+      {
+        "page": 6,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nSYMPHONY\nAQUILA\n01\nBQT48128_01_01\nQSPI Flash\nSPI Eeprom\nMemory\nMemory\nC748 Placed near VCC pin\nC19,C20 Placed near VCC pin\nC22 Placed near VCC pin\nECAT Eeprom\nP3.3M\nP3.3M\n0VM\n0VM\nP3.3M\n0VM\n0VM\n0VM\nP3.3M\n0VM\n0VM\nP3.3M\n0VM\nQSPI0_CLK\nQSPI0_CS0\nQSPI0_IO0\nQSPI0_IO1\nQSPI0_IO2\nQSPI0_IO3\nSPI_EEPROM_MISO\nSPI_EEPROM_CS0\nSPI_EEPROM_CLK\nSPI_EEPROM_MOSI\nECAT_EEPR"
+      },
+      {
+        "page": 7,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nKevin Yan\nSYMPHONY\nBQT48128_01_01\n01\nUSB2.0 & HMI\n02 Nov 2023\nAQUILA\nAN741706\nUSB2.0\nPCB: put TVS, 2 CAPs near to HMI connector!\nHMI CONN\nUSB, HMI\nTVS4 \u4f7f\u75286~7V\u5668\u4ef6\uff0c\u5c01\u88c5\u6539\u5c0f\uff1aSMA \u2192SOT23\nDifferential: 90 \u03a9 \u00b115%\nSingle ended:45 \u03a9 \u00b115%\nGPIO\nPlaced near IC1\nPRTR5V0U2X.215@\u5b89\u4e16/JEU05UCR@\u6377\u6377\u5fae\nOE\u9ed8\u8ba4L\uff0c\u8f93\u51fa\u9ad8\u963b\u3002\nSPI-CS\nR184/R187\u9760\u8fd1MCU\u653e\u7f6e\nC180\u9760\u8fd1MCU_pin\u811a\u653e\u7f6e\nR181/R182\u9760\u8fd1MCU\u653e\u7f6e\nP5M\n0V"
+      },
+      {
+        "page": 8,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nDC-DC ,PE\nSYMPHONY\nAQUILA\n01\nBQT48128_01_01\nDC-DC\nHOLE2: Lower end, near ENC\nHOLE1: Upper end, near HMI\nC128/C124/C127\n100nF/630V / 1210  _ 3pcs    \n  ---1210B104K631CT    (Walsin(\u534e\u65b0\u79d1))\nC130/C261\n10nF/1000V 1206  _ 5pcs\n  ---1206B103K102CT    (Walsin(\u534e\u65b0\u79d1)) \nC130,R180 \u9760\u8fd1CN2\u5de6\u4fa7\u653e\u7f6e\nC128\u9760\u8fd1Hole2 \u653e\u7f6e\nC124\u9760\u8fd1RJ45\u5de6\u540e\u4fa7\u653e\u7f6e\nC127,C129,R231\u9760\u8fd1Hole2\u4e0eCN6\u4e4b\u95f4\u653e\u7f6e\nP5M --> P3.3M",
+        "image": "control-page-08.png",
+        "text": "control-page-08.txt"
+      },
+      {
+        "page": 9,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nSYMPHONY\nAQUILA\n01\nBQT48128_01_01\nSAFETY\nSTO1,2\nIso spacing:2mm\n\u589e\u52a0D23\uff0cD24\u9632\u6b62\u5ba2\u6237\u53cd\u63a5<V02>\nKMC3S005RY30\n50mA/30V, trip 150mA,1206\nSF PCBA\u63a5\u4e0a\uff0cH--\u4e09\u6781\u7ba1ON---STM_EN\u62c9\u4f4e--STM\u4e0d\u5de5\u4f5c\nSF PCBA\u4e0d\u63a5\uff0cL--\u4e09\u6781\u7ba1OFF--STM_EN\u91ca\u653e--STM\u5de5\u4f5c\nP3.3M\n0VM\nP3.3M\nP3.3M\n0VM\n0VM\nP3.3M\nP3.3M\nP3.3M\nP3.3M\n0VM\n0VM\nP3.3M\nP3.3M\n0VM\n0VM\nP5M_STO\n0VM\n0VM\n0VM\n0VS\nP5M_STO\nP24S\n0VS\nP5M\n0VS\n0VM\n0VM\n0VM\n0VS\nP5M\n0V",
+        "image": "control-page-09.png",
+        "text": "control-page-09.txt"
+      },
+      {
+        "page": 10,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": true,
+        "leading_text": "Gate Drive\nGATE DRIVE\nC112,C113,C114 Placed near VCC pin\nC115,C116,C117 Placed near VCC pin\n\u589e\u52a0\u4e0b\u62c9\u7535\u963b\uff0c\u786e\u4fddbuffer\u5173\u95ed\u65f6\u7535\u5e73L <V02>\n\u66ff\u4ee3\u54c1\uff1aSGM882BAXN6G/TR\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nP5M_STO\nP5M\nP5M\nP5M\n0VM\n0VM\nP5M_STO\n0VM\n0VM\n0VM\n0VM\nP5M_STO\nP5M_STO\n0VM\nP5M\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nSTO1_EN\nGPIO_PWM_UH\nGPIO_PWM_VH\nGPIO_PWM_WH\nSTO2_EN\nGPIO_PWM_UL\nGPIO_PWM_VL\nGPIO_PWM_WL\nPWM_UH\nPWM_VH\nPWM_WH\nPWM",
+        "image": "control-page-10.png",
+        "text": "control-page-10.txt"
+      },
+      {
+        "page": 11,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nNet Spacing Type: M\nHUB01337  TLV9304IPWR    TI       R-R      0.09USD \nSGM8270N-4XTS14G/TR      SGM   R-R      \u65e0\u4ef7\u683c\nAnalog_IO\nAnalog_IO\n-10V ~ 10V\nADC\u66ff\u4ee3\u54c1\uff1aSGM51652HXTS16G/TR\nR423,R424,R425 Placed near IC1\nR446,C278 Placed near IC21\n1.8011V\n\u4f7f\u7528:\nTLV431AIDBZR  1%\nTLV431BQDBZR  0.5%\nSGM431VB  0.5%\nC859 Placed near IC18.\n0VM\n+15AN\n-15AN\n0VM\n0VM\n+15AN\n-15AN",
+        "image": "control-page-11.png",
+        "text": "control-page-11.txt"
+      },
+      {
+        "page": 12,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nDigital Input\nDin & IO-CONN\n02 Nov 2023\nAQUILA\nAN741706\nKevin Yan\nSYMPHONY\nBQT48128_01_01\n01\nI/O CONN\nTLC-NSMD020/30\n200mA/30V, trip 460mA,1206\nRC1206FR-7W4K7L     1206   0.5W\u9ad8\u529f\u7387     ----\u4f7f\u7528\nRC1206FR-074K7L     1206   0.25W\u666e\u901a\n\u8f93\u5165\u7535\u5bb9\u5148\u7528100V/0603\uff0c\u540e\u7eed\u53ef\u636250V/0402\nDS1-A21A261-NAZ1    SANJI\nIsolation spacing: 2mm\nPlaced near IC1\nP3.3M\n0VM\nP3.3M\n0VM\nP3.3M\n0VM\n0VM"
+      },
+      {
+        "page": 13,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nB\nC\nD\nE\nF\nG\nH\n4\n4\n3\n2\n1\nDigital Output\nLTV247TP1GB-V-G    CTR:100~400\nLTV247TP1-V-G      CTR:100~600\nDout\nLTV217TP1-V-G       CTR:50~600\nLTV217TP1C-V-G      CTR:200~400\n\u6307\u5b9a\u7ebf\u5bbd\uff1a0.3mm\nIsolation spacing: 2mm\nP3.3M\n0VM\n0VM\n0VM\nP3.3M\n0VM\n0VM\n0VM\n0VM\nGPIO_DO0\nGPIO_DO1\nGPIO_DO2\nTB_DO_P0\nTB_DO_P1\nTB_DO_P2\nTB_DO_N0\nTB_DO_N1\nTB_DO_N2\nAN N?\nAN NUMBER\nSHEET\nREV\nAN DATE\nCD\nSTUDIO  DESIGN  NAME :\nISSUED BY\nREFE"
+      },
+      {
+        "page": 14,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nPTO\nPTO\nTPT4031-TS3R      3PEAK\nDifferential: 100 \u03a9 \u00b120%\nSDT23C712L02 @\u541b\u8000\nJEB712M @\u6377\u6377\u5fae\nSM712-02HTG @LITTELFUSE\nP5M\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nTB_PTO_A_P\nTB_PTO_A_N\nTB_PTO_B_P\nTB_PTO_B_N\nTB_PTO_C_P\nTB_PTO_C_N\nPTO_EQEP_B\nPTO_EPWM_B\nPTO_EPWM_A\nPTO_EQEP_A\nPTO_EQEP_I\nAN N?\nAN NUMBER\nSHEET\nREV\nAN DATE\nCD\nSTUDIO  DESIGN  NAME :\nISSUED BY\nREFERENCE\nSCAL"
+      },
+      {
+        "page": 15,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nECAT_1\nEtherCAT_1\nECAT IN\nADDR0\nADDR1\nTXC output mode\nMII mode\nPHY0_CFG\nPHY1_CFG\nPHY0_addr:2B'01\nPHY1_addr:2B'10\nPHY0_MAC_IF:MII\nPHY1_MAC_IF:MII\nLED0/LED1:default\nLED0/LED1:default\nECAT OUT\nLED0 mode\nJL_UTP mode\nTXC output mode\nADDR0\nADDR1\nLED0 mode\nJL_UTP mode\nMII mode\nPHY1 address error\nADDR0 \u2192 L\nADDR1 \u2192 H\nP3.3M\nVDDIO_3.3V\nP3.3M\nP3.3M\nP3.3M\n0VM\n0VM"
+      },
+      {
+        "page": 16,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nECAT_2\nEtherCAT_2\nPORT 1: OUT\nA1 - A8:LEFT  (IN)\nB1 - B8:RIGHT (OUT)\nConfirm that the LED driving method matches the straping:\n- L/A_IN, L/A_OUT: S-PU (Pin17: LED_0)\nPORT 0: IN\nDiff: 100 \u03a9 \u00b115%\nDifferential: 100 \u03a9\n\u00b115%\nDifferential: 100 \u03a9\n\u00b115%\nDifferential: 100 \u03a9\n\u00b115%\nIsolation spacing: 2mm\nDifferentia: 100ohm  15%\nPE\n0VM\n0VM\n0VM\n0VM\nPE\nPE\n0VM\n0VM\n0V"
+      },
+      {
+        "page": 17,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "close to IC500\nCA-IF4850HS  50MHz   SOIC8    Chipanalog\nTHVD1550DR   50MHz   SOIC8    TI    1000+: \uffe52.5484\nclose to IC501\nTVS702, C844, C843 are placed close to CN5.\nENCODER\nMaster ENC\nR327,R328\u4e0eL16\u53e0\u653e\nDifferential: 100 \u03a9 \u00b120%\nDifferential: 100 \u03a9\n\u00b120%\nDifferential: 100 \u03a9\n\u00b120%\nSDCW2012-2-102TF\nP5M\nP5M\nP5M\n0VM\nPE\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nP3.3M\n0VM\n0VM\nP5M\nP5M\nP5M\nP5M\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nSE"
+      },
+      {
+        "page": 18,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "ENC2_ABZ,HALL\nC255, C256 are close to pin16.\nDisconnect Detection\nTPT4032-TS3R    3PEAK\nAM26C32IPWR     TI\nC684, C685 are close to pin16.\nDifferential: 100 \u03a9 \u00b120%\nDifferential: 100 \u03a9 \u00b120%\n2nd ENC_ABZ\n0VM\nP5M\nP5M\n0VM\nP5M\n0VM\n0VM\nPE\n0VM\n0VM\nP3.3M\n0VM\nP3.3M\n0VM\nP5M\n0VM\nP5M\n0VM\n0VM\n0VM\n0VM\nP3.3M\n0VM\nP3.3M\n0VM\nP3.3M\n0VM\n0VM\n0VM\nP11M\n0VM\nP5M\n0VM\nP5M\nENC_B\nENC_A\nENC_C\nA+_FB\nA-_FB\nB+_FB\nB-_FB\nHall_W\nHall_"
+      },
+      {
+        "page": 19,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "ENC2_BISS-C,ENDAT\nTPT481L1-SO1R   MSOP   20Mbps    3PEAK  \nTHVD1550DGKR    VSSOP  50Mbps    TI\n \n \n\u5ddd\u571f\u5faeCS48520AS   0.345133\nDifferential: 100 \u03a9\n\u00b120%\n2nd ENC_Biss/Endat\nSDCW2012-2-102TF\nSDCW2012-2-102TF\nDiff: 100 \u03a9 \u00b120%\nDifferential: 100 \u03a9\n\u00b120%\nDiff: 100 \u03a9 \u00b120%\n\u56e0\u4e3a\u4e0e\u5176\u4ed6\u4fe1\u53f7\u8f93\u51fa\u6709\u590d\u7528\uff0c\u9ed8\u8ba4\u4e3aL \u8f93\u5165\u3002\nP5M\nP5M\nP5M\n0VM\nP3.3M\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nP5M\nP5M\nP5M\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nSENC_Din_2\nSENC_EN_2"
+      },
+      {
+        "page": 20,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nAnalog chain for Hiperface\nA1=5.1/3.3=1.55\nHYS=1K/20K*3.3V=0.165V\nHYS=1K/20K*3.3V=0.165V\nENC2_HIIPERFACE\nSGM8968-2\nA1=5.1/3.3=1.56\n0VM\n0VM\n0VM\nP3.3M\nP3.3M\n0VM\n0VM\n0VM\nP3.3M\n0VM\n0VM\nAVDD_1.8V\nAVDD_1.8V\n0VM\n0VM\nP15M\n0VM\nP3.3M\nVREF_0.95V\nVREF_0.95V\nSIN_TTL\nSIN_M\nSIN_P\nCOS_M\nCOS_TTL\nVREF_0.95V\nVREF_0.95V\nCOS_P\nCOS_ANA\nSIN_ANA\nAN N?\nAN NUMBER\nSHEET\nREV\nAN"
+      },
+      {
+        "page": 21,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nBUFFER\n\u4f18\u5148\u8d70\u7ebf\uff0c\u5305\u5730\u9694\u79bb\n\u4e0a\u7535\u590d\u4f4d\u524d\u4e0b\u62c9\uff0c\u62b1\u95f8\nPlaced near IC40,IC41\nL_ON\nON_L\nL_ON\nON_L\nL_ON\nL_ON\nPlaced near IC43\nAdd P_OC <V02>\nPlaced near IC1\n\u4f18\u5148\u8d70\u7ebf\uff0c\u5305\u5730\u9694\u79bb\nL_ON\nOCP_L\nL_ON\nPlaced near IC1\nON_L\nBUFFER\n0VM\nP5M\n0VM\n0VM\nP5M\nP3.3M\n0VM\n0VM\nP3.3M\nP5M\nP3.3M\nP3.3M\nP3.3M\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\n0VM\nGPIO_Precharge\nCTL_Precharge\nGPIO_Dynamic_BRK\nCTL_Dynamic_Brake\nGPIO"
+      },
+      {
+        "page": 22,
+        "width": 1190.550048828125,
+        "height": 841.8900146484375,
+        "safety_candidate": true,
+        "leading_text": "B to B CONN\nB to B CONN\n\u9760\u8fd1CN8 \u8fde\u63a5\u5668\u653e\u7f6e\nAdd P_OC <V02>\nto Power PCBA\nto Safety PCBA\nR106\uff0cC70\u9760\u8fd1IC1\u653e\u7f6e\nP12C\nP15M\nP5M\n0VM\n0VM\nP5M\nN15M\nP5M\nP5M\nP24S\n0VS\nP5M\n0VM\nN15M\nP15M\n0VM\n0VM\n0VM\n0VM\nP5M\nP5M\nN15M\nP15M\nP5M\n0VM\n0VM\n0VM\nP3.3M\n0VM\nP3.3M\n0VM\nCTL_PWM_BRK\nPWM_UH\nPWM_VH\nPWM_WH\nPWM_UL\nPWM_VL\nPWM_WL\nCTL_Precharge\nCTL_Dynamic_Brake\nCTL_FAN_CDE\nIGBT_TEMP\nCTL_Phase_Loss\nCTL_DAT_IU\nCTL_CLK_R\nCTL_CLK_T\nCTL_DAT_IW\nCTL",
+        "image": "control-page-22.png",
+        "text": "control-page-22.txt"
+      }
+    ]
+  },
+  "power": {
+    "pdf": ".aiMotion/reference_base/Power_board/S3/LXM18HP-3KW_2026.06.16.pdf",
+    "page_count": 9,
+    "pages": [
+      {
+        "page": 1,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nROOT\nLXM18H S3  POWER BOARD PCBA\nPage03-Gate Driver\nR288 R221 R290 R232\n= HUA25694\nLXM18H Power PCB 3PH 380V S3 VU Sheet\nR288 R221 R290 R232\n= 311064370\nR292 R245 R294 R256\n= HUA25694\n3kW\nR292 R245 R294 R256\n= 311064370\nPage01-POWER\n2kW\nPage05_I MEAS\nDesign standards and specifications\nINPUT: \n3PH AC380V~440V, 8.0A, 50/60Hz\nOUTPUT:  \n3PH AC0~440V,",
+        "image": "power-page-01.png",
+        "text": "power-page-01.txt"
+      },
+      {
+        "page": 2,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nPower\n11.9/29.75A\nGu\n9.3A/10.7A\nGz\nGv\n9.3A/10.7A\n11.9/29.75A\nGw\n11.39A/13.1A\nGb\n9.3A/10.7A\nGx\nT2\n11.39A/13.1A\nGy\nT1\n11.39A/13.1A\n11.9/29.75A\n11.39A/13.1A\nN\u7aef\u7aef\u989d\u7aef\u7aef\u989d\u7aef\n3kw  3m\u03a9(\u5e76\u5e76\u5e76)  YLRY12-3-6F(YEZHAN); HoJLR2512-3W-6mR-1%(Milliohm); \n2kw  4.5m\u03a9(\u5e76\u5e76\u5e76)  YLRY12-3-9F(YEZHAN); HoJLR2512-3W-9mR-1%(Milliohm); \n\u5239\u5239IGBT\u5916\u5916\u5916\u5916\u5916\u5916\nN0/N1/-IGBT/0VF\u56db\u56db\u2018\u5730\u2019\u7684\u7684\u7684\nSnubber Cap",
+        "image": "power-page-02.png",
+        "text": "power-page-02.txt"
+      },
+      {
+        "page": 3,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\nP00618028\n01\nSilas LIU\nBQT48128_01_01\n08MAY2026\nSMPS\n5V\u6574\u989d\u5916\u5916\u5916\u7aef\u538bTO-277\u76f4\u76f4 100V\u8010\u5747\n\u4e3a\u538b\u6b64\u6b64\uff1aSB10100(GOODWORK)\n\u5907\u4e3a\u6b64\u6b64\uff1aSB10100L(MDD)\n\u6b64\u76ee\u4e3a\u538b\u6b64\u6b64\uff1a\u5747\u538b\u7aef\u662f\uff0c\u4e0d\u662f\u538b\u538b\nSS5U100(YANGJIE)\nPDS5100H-13(DIODES)\nSB10100L(GOODWORK)\nVFB \u526f\u526f\u989d\u5747\u526f\u526f\n5.2395V\n0.5A\n0.5A\n0.05A\n\u811a\u811a\u989d\u5747800Vdc\uff0c\u531d\u531d32\uff1a1\uff0c\u526f\u53cd\u989d\u5747U=25+5=30V\n\u5728\u5728\u7684\u5728\u572860k\u6761\u6761\u4ee5\uff0c\u5ffd\u5ffd\u5ffd\u5ffd\u5ffd\u5ffd\u7aef\u5ffd\uff0c\u8003\u80035\u500d\u500d\u500d\uff0c\n\u989d\u7aef\u7535\u5728\u7535\u7535\u4e3aP=f*2*0.5*C*U*U*5=0.2115W\nERJ1EM101E11OT(AISHI)\n\u662f\u54c1: AIS"
+      },
+      {
+        "page": 4,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nGate Driver\n0VF\u4e0e-IGBT\u590d\u538b\u590d\u56db\u590d\u590d\uff0c\u52a0\u6b64\u52a0\u4e3a\uff01\n\u53ca\u63a7\u4e0b\u542f\u989d\u7aef\uff1a\n3kw\u4e0b\u542f\u989d\u7aef\uff1a33R*2\nrf1331_v4\n2kw\u4e0b\u542f\u989d\u7aef\uff1a47R*2\nhua22503_v4\nUCC23525CDWYR\n\u53ca\u4e09\u5916\u4e0b\u542f\u76841uF/50V/0603\u662f\u4e3a\u5728SMPS\u5b58\u5728\u540c\u8584\u8584\uff0c\u4e14PCB\u548c\u5916\u6e29\u540c\uff0c\u6240\u53ca\u6b64\u6b64\u539f\u539f\nBAW56\u4e3a\u8584\uff1a70V 200mA\nBAW56LT1G(GOODWORK); BAW56,215(Nexperia); BAW56(MDD); LBAW56LT1G(LRC)\n\u5907\u4e3a\uff1aBAW56LT1G(ONSEMI)\nGOODWORK\u8010\u5747\u662f100V\uff0c\u5b89\u5b89\u662f80V/215mA\n\u4ee5\u63a7\u4e0b\u542f\u989d\u7aef\uff1a\n3kw\u4e0b\u542f\u989d\u7aef\uff1a20R*2\n1res002083_v4\n2kw\u4e0b\u542f\u989d\u7aef\uff1a47R*2\nhua22503",
+        "image": "power-page-04.png",
+        "text": "power-page-04.txt"
+      },
+      {
+        "page": 5,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nV Measure\nDC BUS VLOTAGE MEASUREMENT\nPHASE LOSS\n\u6d4b\u662f\u989d\u548c\u4e5f\u538b\u56e0P5F\u989d\u7535\n10nF\u9760\u9760\u5728\u9760\u9760\u5916\n100K/1210/0.5W\n\u7aef\u7aef\u989d\u7aef\u91c7\u91c7\u989d\u7aef296.029R\n\u8f93\u8f93\u91c7\u91c7\u7535\u5747\u989d\u7aef296.029R *22000/22366=291.185R\n\u989d\u7aef\u531d----1000.296029\uff1a291.185\n\u7535\u6e29\u811a\u811a800V----232.879mV\n100K/1210/0.5W\nIDD1=15.1mA\n33V\u7a33\u5747\u5916\u4e3a\u8584\uff1a\nBZX84C33(GOODWORK); BZX84-C33,215(CJ); BZX84C33LT1G(ON); LBZX84C33LT1G(LRC)\n\u539f\u539fON\u8fd9\u8fd9\u6b64\uff1b\nsz1dx2010_v4\nP00618028\n00\n08MAY2026"
+      },
+      {
+        "page": 6,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nI Measure\nIavdd=15mA\nIDD1=5mA\nN\u7aef\u7aef\u989d\u7aef\u7aef \nUW\u6e29\u989d\u989d\u7aef\u7aef    \n\u7aef\u989d\u8fc7\u5cf0:\n3kw  R1706\u4e3a200R\n2kw  R1706\u4e3a330R\n\u6b64\u4e34\u6b64\u6b64\u811a\u8010\u8010\u6b64\u6b64\u6b64\u6b64\u811a\uff0c\u7981\u7981\u538b\u538b\u7981\u5916\u52a0\u4e3a\n \u03a3-\u0394\u5728\u9760\u4e3a\u8584\uff1a\nAMC0306M25DWV(TI); NSI1306C25-DSWVR(NOVOSENSE); NSI1306M25-DSWVR(NOVOSENSE)\n\u5907\u4e3a\uff1a\nAMC1306E25DWVR(TI)\nCA-IS1306M25G(\u5ddd\u5ddd\u534e)\n\u526f\u6e29\u53cd\u4e3a\u8584\uff1a\nSN74AHCT14DR(TI), 74AHCT14D,118(Nexperia)\nP00618028\n00\n08MAY2026\nCreation for ES Phase\nP5M\nP16H\n0VM\n0VH\n"
+      },
+      {
+        "page": 7,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nT Measure\nFAN\u6563\u70ed\u98ce\u6563\u4e0b\u542f\uff0c\u548cSTO24V\u5171\u989d\u7535\n\u4e3b\u4e3a\nLH8050QLT1G(LRC); PBSS4350T,215(Nexperia); FMMT619(GOODWORK); FMMT619(CJ)\n\u5907\u4e3a\u6b64\u6b64\uff1a\nFMMT619TA\n\u662f\u54c1: DIODES(\u7f8e\u7f8e)   hua31474_v4\nP00618028\n00\n08MAY2026\nCreation for ES Phase\nCTL_FAN_CDE\nP24S\n0VS\n0VS\n-IGBT\n0VF\nP5M\nAN N?\nAN NUMBER\nSHEET\nREV\nAN DATE\nCD\nSTUDIO  DESIGN  NAME :\nISSUED BY\nREFERENCE\nSCALE\nFOLDER :\nMODIFICATION\nPROJ",
+        "image": "power-page-07.png",
+        "text": "power-page-07.txt"
+      },
+      {
+        "page": 8,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": true,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nPin Header\nPB2\n\u5916\u5916\u989d\u7aef \nPB2\n\u5185\u5916\u989d\u7aef \nPB1 P0\n\u6ce8\u6ce835/36\u5f15\u811a\u7684\u7535\u5747\u4e0d\u8010\u9ad8\u7aef1.8V\n\u77ed\u4e3a\u9760\n\u989d\u7535\u7aef\u4f7f\n\u989d\u7535\u7aef\u4f7f\n00\n08MAY2026\nCreation for ES Phase\nP00618028\n\u5185\u5916\u5239\u5239\u989d\u7aef\u7aef\u4f7f\nL1C\nL2C\nL1\nL2\nL3\nP0\nPB1\nPB2\nN1\nU\nV\nW\nP24S\n0VS\nP5M\n0VM\nN15M\n0VM\nP12C\n0VS\nP5M\n0VM\nP5M\nP5M\nP5M\nP15M\n0VM\nP5M\nN15M\n0VM\nP24S\nP12C\n0VM\nP5M\nP15M\n0VM\nP5M\nPE\n0VM\nCTL_BK_DN\nCTL_Motor_PTC\nCTL_PWM_UL\nCTL_PWM_VL\nCTL_PWM_WL\nBUF_DAT_IW\nBU",
+        "image": "power-page-08.png",
+        "text": "power-page-08.txt"
+      },
+      {
+        "page": 9,
+        "width": 842.0,
+        "height": 595.0,
+        "safety_candidate": false,
+        "leading_text": "A\nA\nB\nB\nC\nC\nD\nD\nE\nE\nF\nF\nG\nG\nH\nH\n4\n4\n3\n3\n2\n2\n1\n1\n00\nMotor BK & PTC\nIbrake max =1.29A\n\u62b1\u62b1\u7aef\u4f7f use TLPHDC-010R-06P-HT-K (Tian li)\n0159-3106 (dinkle)\n15EDGRHC-THR-3.5-06P (Degson)\nDMC-1-5-6-G1-3-5-P35 (Phoenix)\n\u62b1\u62b1MOS\u4e3a\u8584\uff1a\nNCE603S(NCE); YJS03NP10A(YANGJIE); DMC6040SSD-13(DIODES); FDS4559(ON)\n\u5907\u4e3a\uff1a\nIRF7343TRPBF(INFINEON)   55V\nSH8M31GZETB(ROHM)\n4.7k\u4ef7\u5149\u4e3a2\u56db10k 1206\nSSOP-4\u5149\u5149\u4e3a\u8584\uff1a\nEL3H7(C)(TA)-G(EVERLIGHT); LTV-217-C"
+      }
+    ]
+  }
+}

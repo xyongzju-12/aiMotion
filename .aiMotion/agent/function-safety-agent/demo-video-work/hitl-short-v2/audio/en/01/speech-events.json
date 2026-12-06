@@ -1,0 +1,110 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  3,
+        "Text":  "The"
+    },
+    {
+        "Char":  4,
+        "At":  0.18,
+        "Length":  11,
+        "Text":  "methodology"
+    },
+    {
+        "Char":  16,
+        "At":  0.90999999999999992,
+        "Length":  8,
+        "Text":  "combines"
+    },
+    {
+        "Char":  25,
+        "At":  1.41,
+        "Length":  1,
+        "Text":  "a"
+    },
+    {
+        "Char":  27,
+        "At":  1.4749999999999999,
+        "Length":  8,
+        "Text":  "workflow"
+    },
+    {
+        "Char":  36,
+        "At":  1.9549999999999998,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  40,
+        "At":  2.0949999999999998,
+        "Length":  9,
+        "Text":  "toolchain"
+    },
+    {
+        "Char":  51,
+        "At":  3.655,
+        "Length":  6,
+        "Text":  "People"
+    },
+    {
+        "Char":  58,
+        "At":  3.9699999999999998,
+        "Length":  5,
+        "Text":  "guide"
+    },
+    {
+        "Char":  64,
+        "At":  4.265,
+        "Length":  4,
+        "Text":  "each"
+    },
+    {
+        "Char":  69,
+        "At":  4.505,
+        "Length":  5,
+        "Text":  "stage"
+    },
+    {
+        "Char":  76,
+        "At":  5.435,
+        "Length":  2,
+        "Text":  "AI"
+    },
+    {
+        "Char":  79,
+        "At":  5.7749999999999995,
+        "Length":  8,
+        "Text":  "supports"
+    },
+    {
+        "Char":  88,
+        "At":  6.2749999999999995,
+        "Length":  14,
+        "Text":  "evidence-aware"
+    },
+    {
+        "Char":  103,
+        "At":  6.9799999999999995,
+        "Length":  4,
+        "Text":  "work"
+    },
+    {
+        "Char":  108,
+        "At":  7.26,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  112,
+        "At":  7.385,
+        "Length":  8,
+        "Text":  "reusable"
+    },
+    {
+        "Char":  121,
+        "At":  7.895,
+        "Length":  8,
+        "Text":  "learning"
+    }
+]

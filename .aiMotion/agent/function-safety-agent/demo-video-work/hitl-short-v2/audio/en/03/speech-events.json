@@ -1,0 +1,80 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  8,
+        "Text":  "Planning"
+    },
+    {
+        "Char":  9,
+        "At":  0.485,
+        "Length":  5,
+        "Text":  "fixes"
+    },
+    {
+        "Char":  15,
+        "At":  0.92999999999999994,
+        "Length":  5,
+        "Text":  "scope"
+    },
+    {
+        "Char":  22,
+        "At":  1.46,
+        "Length":  6,
+        "Text":  "inputs"
+    },
+    {
+        "Char":  30,
+        "At":  2.12,
+        "Length":  11,
+        "Text":  "assumptions"
+    },
+    {
+        "Char":  43,
+        "At":  2.9699999999999998,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  47,
+        "At":  3.08,
+        "Length":  12,
+        "Text":  "deliverables"
+    },
+    {
+        "Char":  61,
+        "At":  4.755,
+        "Length":  7,
+        "Text":  "Missing"
+    },
+    {
+        "Char":  69,
+        "At":  5.1149999999999993,
+        "Length":  8,
+        "Text":  "evidence"
+    },
+    {
+        "Char":  78,
+        "At":  5.5299999999999994,
+        "Length":  7,
+        "Text":  "remains"
+    },
+    {
+        "Char":  86,
+        "At":  5.9399999999999995,
+        "Length":  1,
+        "Text":  "a"
+    },
+    {
+        "Char":  88,
+        "At":  6,
+        "Length":  7,
+        "Text":  "quality"
+    },
+    {
+        "Char":  96,
+        "At":  6.46,
+        "Length":  4,
+        "Text":  "gate"
+    }
+]

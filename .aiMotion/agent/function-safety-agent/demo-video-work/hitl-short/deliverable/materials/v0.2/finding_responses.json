@@ -1,0 +1,267 @@
+{
+  "version": "v0.2",
+  "source_snapshot": "assessor_findings_v0.1.md",
+  "responses": [
+    {
+      "id": "FSA-STO-001",
+      "severity": "Major",
+      "title": "Incomplete STO Input Contract",
+      "sections": [
+        "SC 2.1",
+        "SRS 2.2/3.2/7"
+      ],
+      "concepts": [
+        "001",
+        "024"
+      ],
+      "requirements": [
+        "STO-SRS_FW-S-001",
+        "STO-SRS_FW-S-002",
+        "STO-SRS_FW-NS-002",
+        "STO-SRS_FW-S-017"
+      ],
+      "evidence_ids": [
+        "EVD-INPUT"
+      ],
+      "owner": "System / Hardware",
+      "action": "Add a controlled external STO input-contract requirement and an approval gate; do not place firmware filtering in the hardware demand-response path.",
+      "closure": "Approved interface specification, requirement links and boundary/fault test procedures.",
+      "impact": "Explicit external demand interface; safety manual and V&V boundary cases. No changed electrical behavior or invented voltage/timing values.",
+      "position": "Accepted",
+      "finding_status": "Open",
+      "document_correction_status": "Draft correction generated; review pending",
+      "closure_status": "Not closed",
+      "change_ids": [
+        "CHG-001"
+      ],
+      "actual_closure_evidence": [],
+      "reviewer_acceptance": null,
+      "normative_text": "Original 41 normative statements, acceptance criteria and verification methods unchanged; additive requirements and blockers only."
+    },
+    {
+      "id": "FSA-STO-002",
+      "severity": "Major",
+      "title": "Diagnostic Interval Feasibility Unresolved",
+      "sections": [
+        "SC 4.5/4.6",
+        "SRS 4.2"
+      ],
+      "concepts": [
+        "015",
+        "016",
+        "011"
+      ],
+      "requirements": [
+        "STO-SRS_FW-DIAG-001",
+        "STO-SRS_FW-DIAG-002",
+        "STO-SRS_FW-DIAG-003",
+        "STO-SRS_FW-DIAG-004",
+        "STO-SRS_FW-DIAG-005",
+        "STO-SRS_FW-DIAG-011",
+        "STO-SRS_FW-DIAG-017"
+      ],
+      "evidence_ids": [
+        "EVD-DTI"
+      ],
+      "owner": "Firmware / FMEDA / V&V",
+      "action": "Specify a per-fault state/test/deadline matrix and inhibited-before-expiry constraint. Keep RUN injection prohibited until approved and validated; do not substitute a longer DTI.",
+      "closure": "Approved test envelope, fault-specific interval analysis, WCET and worst-case target traces.",
+      "impact": "READY duration and state guards, scheduler/watchdog, fault accumulation, FMEDA diagnostic credit and timing V&V. No diagnostic credit gained.",
+      "position": "Accepted",
+      "finding_status": "Open",
+      "document_correction_status": "Draft correction generated; review pending",
+      "closure_status": "Not closed",
+      "change_ids": [
+        "CHG-002"
+      ],
+      "actual_closure_evidence": [],
+      "reviewer_acceptance": null,
+      "normative_text": "Original 41 normative statements, acceptance criteria and verification methods unchanged; additive requirements and blockers only."
+    },
+    {
+      "id": "FSA-STO-003",
+      "severity": "Major",
+      "title": "Final Inhibition and Variant Evidence Missing",
+      "sections": [
+        "SC 4.7",
+        "SRS 4.1/4.3/4.2/5"
+      ],
+      "concepts": [
+        "017",
+        "007",
+        "021"
+      ],
+      "requirements": [
+        "STO-SRS_FW-S-005",
+        "STO-SRS_FW-S-006",
+        "STO-SRS_FW-DIAG-016",
+        "STO-SRS_FW-FFI-005"
+      ],
+      "evidence_ids": [
+        "EVD-VARIANT",
+        "EVD-FINAL"
+      ],
+      "owner": "Hardware / System / V&V",
+      "action": "Link the approved assembly and final-gate evidence separately to inhibition requirements; retain unknown driver, bias, mating and card-authority states as blockers.",
+      "closure": "Released BOM, continuity records, authority truth tables and drive-level fault results.",
+      "impact": "Final shutoff, reset, optional-card authority, FTA/DFA and drive-level V&V. No fitted variant or safe torque result inferred.",
+      "position": "Accepted",
+      "finding_status": "Open",
+      "document_correction_status": "Draft correction generated; review pending",
+      "closure_status": "Not closed",
+      "change_ids": [
+        "CHG-003"
+      ],
+      "actual_closure_evidence": [],
+      "reviewer_acceptance": null,
+      "normative_text": "Original 41 normative statements, acceptance criteria and verification methods unchanged; additive requirements and blockers only."
+    },
+    {
+      "id": "FSA-STO-004",
+      "severity": "Major",
+      "title": "Allocation and Standards Records Outstanding",
+      "sections": [
+        "SC 1.2/2.2.2",
+        "SRS 2.1"
+      ],
+      "concepts": [
+        "002",
+        "022"
+      ],
+      "requirements": [
+        "STO-SRS_FW-S-008"
+      ],
+      "evidence_ids": [
+        "EVD-ALLOCATION",
+        "EVD-STANDARDS"
+      ],
+      "owner": "FSM / System",
+      "action": "Retain the owner-confirmed SC 2 allocation and identify missing allocation scope/restrictions, standards editions, EN adoption and software/validation tailoring records.",
+      "closure": "Allocation record, scope reconciliation, standards register and reviewed software/validation tailoring.",
+      "impact": "Lifecycle and safety-case applicability, not a reallocation to SC 3. SIL 3 / PL e remain targets; topic guidance is not exact-clause compliance.",
+      "position": "Accepted",
+      "finding_status": "Open",
+      "document_correction_status": "Draft correction generated; review pending",
+      "closure_status": "Not closed",
+      "change_ids": [
+        "CHG-004"
+      ],
+      "actual_closure_evidence": [],
+      "reviewer_acceptance": null,
+      "normative_text": "Original 41 normative statements, acceptance criteria and verification methods unchanged; additive requirements and blockers only."
+    },
+    {
+      "id": "FSA-STO-005",
+      "severity": "Major",
+      "title": "Integrity and Validation Evidence Outstanding",
+      "sections": [
+        "SC 3.7/6.3",
+        "SRS 6/4.2"
+      ],
+      "concepts": [
+        "010",
+        "023",
+        "003"
+      ],
+      "requirements": [
+        "STO-SRS_FW-S-016",
+        "STO-SRS_FW-DIAG-005",
+        "STO-SRS_FW-DIAG-014",
+        "STO-SRS_FW-DIAG-015"
+      ],
+      "evidence_ids": [
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION"
+      ],
+      "owner": "FMEDA / Hardware / V&V",
+      "action": "Separate planned verification cases from executed evidence; keep IEC DC/SFF/PFH and PL e calculations, shared-resource/fan DFA and fault/environmental validation as release gates.",
+      "closure": "Reviewed calculations, mission assumptions, DFA/CCF evidence and trace-linked fault/timing/environmental results.",
+      "impact": "FMEDA/PFH/DC, FTA/DFA, PL evidence and safety case. No quantitative safety value or test result introduced.",
+      "position": "Accepted",
+      "finding_status": "Open",
+      "document_correction_status": "Draft correction generated; review pending",
+      "closure_status": "Not closed",
+      "change_ids": [
+        "CHG-005"
+      ],
+      "actual_closure_evidence": [],
+      "reviewer_acceptance": null,
+      "normative_text": "Original 41 normative statements, acceptance criteria and verification methods unchanged; additive requirements and blockers only."
+    },
+    {
+      "id": "FSA-STO-006",
+      "severity": "Minor",
+      "title": "Requirement Ownership Missing",
+      "sections": [
+        "SC 6.2",
+        "All SRS records"
+      ],
+      "concepts": [
+        "022"
+      ],
+      "requirements": [
+        "STO-SRS_FW-S-001",
+        "STO-SRS_FW-S-002",
+        "STO-SRS_FW-S-003",
+        "STO-SRS_FW-S-004",
+        "STO-SRS_FW-S-005",
+        "STO-SRS_FW-S-006",
+        "STO-SRS_FW-S-007",
+        "STO-SRS_FW-S-008",
+        "STO-SRS_FW-S-009",
+        "STO-SRS_FW-S-010",
+        "STO-SRS_FW-S-011",
+        "STO-SRS_FW-S-012",
+        "STO-SRS_FW-S-013",
+        "STO-SRS_FW-S-014",
+        "STO-SRS_FW-S-015",
+        "STO-SRS_FW-S-016",
+        "STO-SRS_FW-DIAG-001",
+        "STO-SRS_FW-DIAG-002",
+        "STO-SRS_FW-DIAG-003",
+        "STO-SRS_FW-DIAG-004",
+        "STO-SRS_FW-DIAG-005",
+        "STO-SRS_FW-DIAG-006",
+        "STO-SRS_FW-DIAG-007",
+        "STO-SRS_FW-DIAG-008",
+        "STO-SRS_FW-DIAG-009",
+        "STO-SRS_FW-DIAG-010",
+        "STO-SRS_FW-DIAG-011",
+        "STO-SRS_FW-DIAG-012",
+        "STO-SRS_FW-DIAG-013",
+        "STO-SRS_FW-DIAG-014",
+        "STO-SRS_FW-DIAG-015",
+        "STO-SRS_FW-DIAG-016",
+        "STO-SRS_FW-FFI-001",
+        "STO-SRS_FW-FFI-002",
+        "STO-SRS_FW-FFI-003",
+        "STO-SRS_FW-FFI-004",
+        "STO-SRS_FW-FFI-005",
+        "STO-SRS_FW-NS-001",
+        "STO-SRS_FW-NS-002",
+        "STO-SRS_FW-NS-003",
+        "STO-SRS_FW-NS-004",
+        "STO-SRS_FW-S-017",
+        "STO-SRS_FW-DIAG-017",
+        "STO-SRS_FW-NS-005"
+      ],
+      "evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "owner": "FSM",
+      "action": "Assign proposed accountable owner and approval-owner roles to every requirement; require human review of ownership rather than declaring assignment approved.",
+      "closure": "Reviewed ownership register reflected consistently in the SRS and registry.",
+      "impact": "Lifecycle responsibility and verification ownership. Ownership fields are completed at draft level; finding closure awaits human confirmation.",
+      "position": "Accepted",
+      "finding_status": "Open",
+      "document_correction_status": "Draft correction generated; review pending",
+      "closure_status": "Not closed",
+      "change_ids": [
+        "CHG-006"
+      ],
+      "actual_closure_evidence": [],
+      "reviewer_acceptance": null,
+      "normative_text": "Original 41 normative statements, acceptance criteria and verification methods unchanged; additive requirements and blockers only."
+    }
+  ]
+}

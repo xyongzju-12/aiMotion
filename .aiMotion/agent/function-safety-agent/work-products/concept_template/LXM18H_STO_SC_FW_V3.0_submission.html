@@ -1,0 +1,5182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Firmware Safety Concept (SC) — Concept Design Submission</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root{--ink:#1b1f24; --muted:#57606a; --line:#d5dae0; --soft:#f6f8fa;--accent:#0b5c8a; --warn:#8a4b0b; --bad:#a4232a;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0; padding:0 0 6rem;font-family:"Segoe UI","Noto Sans",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-size:15px; line-height:1.62; color:var(--ink); background:#fff;}#wrap{max-width:1180px; margin:0 auto; padding:2.5rem 2.25rem}h1,h2,h3,h4,h5,h6{line-height:1.28; margin:2.1em 0 .7em; font-weight:650}h1{font-size:1.9rem; margin-top:0; padding-bottom:.4rem; border-bottom:3px solid var(--accent)}h2{font-size:1.45rem; padding-bottom:.3rem; border-bottom:1px solid var(--line)}h3{font-size:1.18rem; color:#123}h4{font-size:1.02rem; color:var(--accent)}h5,h6{font-size:.95rem; color:var(--muted)}p{margin:.75em 0}a{color:var(--accent); text-decoration:none}a:hover{text-decoration:underline}hr{border:0; border-top:1px solid var(--line); margin:2.4rem 0}ul,ol{padding-left:1.5rem}li{margin:.3em 0}strong{font-weight:650}del{color:var(--muted)}code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.875em; background:var(--soft); border:1px solid var(--line);border-radius:4px; padding:.08em .34em; white-space:nowrap;}pre{background:var(--soft); border:1px solid var(--line); border-radius:6px;padding:.9rem 1rem; overflow-x:auto}pre code{background:none; border:0; padding:0; white-space:pre}.tablewrap{overflow-x:auto; margin:1.1rem 0}table{border-collapse:collapse; width:max-content; min-width:100%; font-size:.9rem}th,td{border:1px solid var(--line); padding:.5rem .6rem; text-align:left;vertical-align:top}th{background:#eef3f7; font-weight:650; white-space:nowrap}tr:nth-child(even) td{background:#fbfcfd}blockquote{margin:1.2rem 0; padding:.85rem 1.1rem;background:#fff8ec; border:1px solid #f0dcb8; border-left:5px solid var(--warn);border-radius:0 6px 6px 0;}blockquote > :first-child{margin-top:0}blockquote > :last-child{margin-bottom:0}pre.mermaid{background:var(--soft); border:1px dashed var(--line); text-align:center;padding:1rem; margin:1.4rem 0; font-size:.82rem; color:var(--muted);white-space:pre; overflow-x:auto;}pre.mermaid[data-processed="true"]{background:#fff; border:1px solid var(--line); border-style:solid;color:inherit; white-space:normal; padding:1.2rem;}pre.mermaid svg{max-width:100%; height:auto}#toc{background:var(--soft); border:1px solid var(--line); border-radius:8px;padding:1rem 1.4rem; margin:2rem 0 2.5rem; font-size:.9rem;}#toc::before{content:"Contents"; display:block; font-weight:650; font-size:1rem;margin-bottom:.5rem; color:var(--accent)}#toc ul{list-style:none; padding-left:1.1rem; margin:.25rem 0}#toc > ul{padding-left:0}#toc li{margin:.15em 0}.docnote{font-size:.8rem; color:var(--muted); border-top:1px solid var(--line);margin-top:3rem; padding-top:.8rem;}@media print{@page{size:A4; margin:16mm 12mm}body{font-size:10.5pt}#wrap{max-width:none; padding:0}a{color:var(--ink); text-decoration:none}.tablewrap{overflow:visible}table{width:100%; min-width:0; font-size:8.6pt; table-layout:fixed}th{white-space:normal}td,th{word-wrap:break-word; overflow-wrap:anywhere}h2,h3,h4{break-after:avoid; page-break-after:avoid}table,pre,blockquote,pre.mermaid,.tablewrap{break-inside:avoid; page-break-inside:avoid}#toc{break-after:page; page-break-after:always}}</style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'neutral',
+      securityLevel: 'strict',
+      maxTextSize: 500000,
+      flowchart: { useMaxWidth: true },
+      sequence:  { useMaxWidth: true }
+    });
+  </script>
+</head>
+<body><div id="wrap">
+<header id="title-block-header">
+<h1 class="title">Firmware Safety Concept (SC) — Concept Design
+Submission</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#firmware-safety-concept-sc--concept-design-submission" id="toc-firmware-safety-concept-sc--concept-design-submission">Firmware
+Safety Concept (SC) — Concept Design Submission</a>
+<ul>
+<li><a href="#lxm18h-sto-sil-3--pl-e--firmware-safety-concept-safety-mcu" id="toc-lxm18h-sto-sil-3--pl-e--firmware-safety-concept-safety-mcu">LXM18H
+STO SIL 3 / PL e — Firmware Safety Concept (Safety-MCU)</a></li>
+<li><a href="#1-introduction" id="toc-1-introduction">1.
+Introduction</a>
+<ul>
+<li><a href="#11-purpose-and-scope" id="toc-11-purpose-and-scope">1.1
+Purpose and scope</a></li>
+<li><a href="#12-conventions" id="toc-12-conventions">1.2
+Conventions</a></li>
+<li><a href="#13-referenced-standards" id="toc-13-referenced-standards">1.3 Referenced standards</a></li>
+<li><a href="#14-referenced-project-documents" id="toc-14-referenced-project-documents">1.4 Referenced project
+documents</a></li>
+</ul></li>
+<li><a href="#2-safety-structure" id="toc-2-safety-structure">2. Safety
+Structure</a>
+<ul>
+<li><a href="#21-boundary-safety-function-and-the-three-invariants" id="toc-21-boundary-safety-function-and-the-three-invariants">2.1
+Boundary, safety function and the three invariants</a></li>
+<li><a href="#22-integrity-allocation-and-reliability-structure" id="toc-22-integrity-allocation-and-reliability-structure">2.2 Integrity
+allocation and reliability structure</a></li>
+<li><a href="#23-common-cause-failure-structure" id="toc-23-common-cause-failure-structure">2.3 Common-cause failure
+structure</a></li>
+<li><a href="#24-safety-mcu-hardware-safety-foundation" id="toc-24-safety-mcu-hardware-safety-foundation">2.4 Safety-MCU
+hardware safety foundation</a></li>
+</ul></li>
+<li><a href="#3-diagnosed-hardware-as-seen-by-the-firmware" id="toc-3-diagnosed-hardware-as-seen-by-the-firmware">3. Diagnosed
+Hardware as Seen by the Firmware</a>
+<ul>
+<li><a href="#31-diagnosed-hardware-observability-constraint-and-credited-signal-allocation" id="toc-31-diagnosed-hardware-observability-constraint-and-credited-signal-allocation">3.1
+Diagnosed hardware, observability constraint and credited signal
+allocation</a></li>
+<li><a href="#32-opto-input-path-diagnostic--dual-independent-test-loops" id="toc-32-opto-input-path-diagnostic--dual-independent-test-loops">3.2
+Opto input-path diagnostic — dual independent test loops</a></li>
+<li><a href="#33-enable-chain-diagnostic--dual-channel-consistency" id="toc-33-enable-chain-diagnostic--dual-channel-consistency">3.3
+Enable-chain diagnostic — dual-channel consistency</a></li>
+<li><a href="#34-output-buffer-stage-and-buffer-diagnostic" id="toc-34-output-buffer-stage-and-buffer-diagnostic">3.4 Output-buffer
+stage and buffer diagnostic</a></li>
+<li><a href="#35-supply-monitoring" id="toc-35-supply-monitoring">3.5
+Supply monitoring</a></li>
+<li><a href="#36-consolidated-du--dd-mapping--concept-level-input-to-the-fmeda" id="toc-36-consolidated-du--dd-mapping--concept-level-input-to-the-fmeda">3.6
+Consolidated DU → DD mapping — concept-level input to the FMEDA</a></li>
+</ul></li>
+<li><a href="#4-software-design" id="toc-4-software-design">4. Software
+Design</a>
+<ul>
+<li><a href="#41-diagnostic-state-machine" id="toc-41-diagnostic-state-machine">4.1 Diagnostic state
+machine</a></li>
+<li><a href="#42-software-architecture--three-layers-three-flows" id="toc-42-software-architecture--three-layers-three-flows">4.2 Software
+architecture — three layers, three flows</a></li>
+<li><a href="#43-clock-self-test-sequence-and-runtime-schedule" id="toc-43-clock-self-test-sequence-and-runtime-schedule">4.3 Clock,
+self-test sequence and runtime schedule</a></li>
+<li><a href="#44-timing-classes-a-b-c-and-the-separation-rules" id="toc-44-timing-classes-a-b-c-and-the-separation-rules">4.4 Timing
+classes A, B, C and the separation rules</a></li>
+<li><a href="#45-fault-reaction-safe-defaults-and-restart-limitation" id="toc-45-fault-reaction-safe-defaults-and-restart-limitation">4.5
+Fault reaction, safe defaults and restart limitation</a></li>
+<li><a href="#46-configuration-integrity-device-options-and-the-fixed-reaction-bound" id="toc-46-configuration-integrity-device-options-and-the-fixed-reaction-bound">4.6
+Configuration integrity, device options and the fixed reaction
+bound</a></li>
+<li><a href="#47-detection-to-torque-off-carrier-and-its-credit-status" id="toc-47-detection-to-torque-off-carrier-and-its-credit-status">4.7
+Detection-to-torque-off carrier and its credit status</a></li>
+<li><a href="#48-operating-scenarios-and-diagnostic-execution-assurance" id="toc-48-operating-scenarios-and-diagnostic-execution-assurance">4.8
+Operating scenarios and diagnostic execution assurance</a></li>
+<li><a href="#49-proof-test-support-and-the-not-covered-online-population" id="toc-49-proof-test-support-and-the-not-covered-online-population">4.9
+Proof-test support and the not-covered-online population</a></li>
+</ul></li>
+<li><a href="#5-freedom-from-interference-and-systematic-capability" id="toc-5-freedom-from-interference-and-systematic-capability">5.
+Freedom From Interference and Systematic Capability</a>
+<ul>
+<li><a href="#51-ffi-design--structural" id="toc-51-ffi-design--structural">5.1 FFI design — structural</a></li>
+<li><a href="#52-reset-domain-independence-and-diagnostic-layer-presence" id="toc-52-reset-domain-independence-and-diagnostic-layer-presence">5.2
+Reset-domain independence and diagnostic-layer presence</a></li>
+<li><a href="#53-systematic-capability" id="toc-53-systematic-capability">5.3 Systematic capability</a></li>
+</ul></li>
+<li><a href="#6-non-safety-status-reporting-link" id="toc-6-non-safety-status-reporting-link">6. Non-Safety
+Status-Reporting Link</a></li>
+<li><a href="#7-watchdog-program-flow-and-stuck-pass-defence" id="toc-7-watchdog-program-flow-and-stuck-pass-defence">7. Watchdog,
+Program Flow and Stuck-Pass Defence</a></li>
+<li><a href="#8-measures-to-control-systematic-faults" id="toc-8-measures-to-control-systematic-faults">8. Measures to Control
+Systematic Faults</a>
+<ul>
+<li><a href="#81-en-iec-61508-2-tables-a15--a16--a17" id="toc-81-en-iec-61508-2-tables-a15--a16--a17">8.1 EN IEC 61508-2
+Tables A.15 / A.16 / A.17</a></li>
+<li><a href="#82-en-iec-61508-3-annex-a-and-the-en-iso-13849-1-sresw-mapping" id="toc-82-en-iec-61508-3-annex-a-and-the-en-iso-13849-1-sresw-mapping">8.2
+EN IEC 61508-3 Annex A and the EN ISO 13849-1 SRESW mapping</a></li>
+<li><a href="#83-en-61800-5-2-product-standard-allocation" id="toc-83-en-61800-5-2-product-standard-allocation">8.3 EN 61800-5-2
+product-standard allocation</a></li>
+</ul></li>
+<li><a href="#9-evidence-plan" id="toc-9-evidence-plan">9. Evidence
+Plan</a></li>
+<li><a href="#10-open-items-and-closure-gates" id="toc-10-open-items-and-closure-gates">10. Open Items and Closure
+Gates</a>
+<ul>
+<li><a href="#101-single-authority-per-subject" id="toc-101-single-authority-per-subject">10.1 Single authority per
+subject</a></li>
+<li><a href="#102-system-inputs" id="toc-102-system-inputs">10.2 System
+inputs</a></li>
+<li><a href="#103-hardware-semantics" id="toc-103-hardware-semantics">10.3 Hardware semantics</a></li>
+<li><a href="#104-closure-gates" id="toc-104-closure-gates">10.4 Closure
+gates</a></li>
+</ul></li>
+<li><a href="#11-traceability--sc-to-srs" id="toc-11-traceability--sc-to-srs">11. Traceability — SC to
+SRS</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="firmware-safety-concept-sc--concept-design-submission">Firmware
+Safety Concept (SC) — Concept Design Submission</h1>
+<h2 id="lxm18h-sto-sil-3--pl-e--firmware-safety-concept-safety-mcu">LXM18H
+STO SIL 3 / PL e — Firmware Safety Concept (Safety-MCU)</h2>
+<p><strong>Document:</strong> LXM18H_STO_SC_FW — firmware safety concept
+<strong>Version:</strong> <strong>V3.0</strong> (consolidated concept
+design submission issue) <strong>Status:</strong> Concept design —
+<strong>not frozen</strong>. Open items and closure gates are
+consolidated in §10. <strong>Date:</strong> 2026-08-06
+<strong>Classification:</strong> Confidential — Schneider Electric</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Functional Safety Team — FW</td>
+<td>2026-08-06</td>
+</tr>
+<tr>
+<td>Internal review</td>
+<td>(to be recorded before issue)</td>
+<td></td>
+</tr>
+<tr>
+<td>Approval for concept submission</td>
+<td>(to be recorded before issue)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Reason / Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1.0</td>
+<td>2026-05-15</td>
+<td>Initial concept based on the former shared application-processor
+diagnostic architecture. Historical input only.</td>
+</tr>
+<tr>
+<td>V2.1</td>
+<td>2026-08-06</td>
+<td>Concept design submission issue for the changed safety architecture:
+the diagnostic layer is hosted on a dedicated Safety-MCU; the RZ/T2M is
+outside the safety boundary and credited with nothing.</td>
+</tr>
+<tr>
+<td><strong>V3.0</strong></td>
+<td><strong>2026-08-06</strong></td>
+<td><strong>Consolidated issue.</strong> The design-element set is
+consolidated from <strong>43 to 25</strong> elements and the supporting
+narrative is reduced to its normative content; six diagrams that
+restated information already carried by a table were removed. <strong>No
+design decision was changed, relaxed or dropped: every normative
+statement of V2.1 is carried into a surviving element.</strong>
+Surviving identifiers keep their V2.1 numbers, so gaps in the numbering
+are intentional and identifiers are not reused. V2.1 remains on file as
+the superseded full issue. <strong>No assessment finding is declared
+closed by this issue.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>No achieved safety value is asserted anywhere in this
+document — binding.</strong> No achieved <strong>DC, SFF, PFH, PTC, β,
+SIL or PL</strong> value is claimed. Every such value is an output of
+[D1] and [D2] and is gated by §10. Where a figure appears it is a
+<strong>target</strong>, an <strong>assumption</strong>, a
+<strong>condition of use</strong> or a <strong>declared value with a
+stated verification obligation</strong>, and is labelled as such.</p>
+</blockquote>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-purpose-and-scope">1.1 Purpose and scope</h3>
+<p>This document is the <strong>firmware safety concept</strong> for the
+diagnostic layer of the Safe Torque Off (STO) function of the LXM18H
+Wave-1 servo drive, executing on the <strong>dedicated
+Safety-MCU</strong> of control board <code>TME85332_A60_01</code>
+([S1]). It answers the firmware safety requirement specification
+<strong>[SRS]</strong> and is the design input for the detailed design,
+for the V&amp;V plan [D2], for the software safety manual [D3] and for
+the diagnostic-coverage input to the FMEDA [D1].</p>
+<p>The authoritative hardware design is [H1] / [H2] / [S1]. Circuit
+detail is reproduced here <strong>only</strong> where a firmware claim
+depends on it.</p>
+<h3 id="12-conventions">1.2 Conventions</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Element ID</td>
+<td><code>STO-SC_FW-nnn</code>. Each element carries an <strong>SRS
+link</strong>. Identifiers are <strong>never renumbered and never
+reused</strong>; gaps are intentional</td>
+</tr>
+<tr>
+<td>Diagram colour</td>
+<td><strong>Red</strong> = credited STO hardware (torque removal happens
+here); <strong>blue</strong> = Safety-MCU diagnostic firmware (this
+document, SC 2); <strong>grey</strong> = outside the safety boundary, no
+credit; <strong>dashed</strong> = not observable / not credited</td>
+</tr>
+<tr>
+<td>Signal state</td>
+<td>Channel observations are always described in the <strong>demand
+direction</strong> — «active» = STO-demanded, «inactive» = permit.
+Electrical levels are <strong>never</strong> used as a substitute</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-referenced-standards">1.3 Referenced standards</h3>
+<p>The edition, amendment and harmonised status of each entry is
+confirmed as a release action — open item <strong>S-9</strong>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Standard</th>
+<th>Role in the safety argument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[N1]</td>
+<td>EN IEC 61508 parts 1–4, 6, 7</td>
+<td>Supporting state of the art for the SIL and systematic-capability
+argument</td>
+</tr>
+<tr>
+<td>[N2]</td>
+<td>EN IEC 61508-3</td>
+<td>Software lifecycle and systematic capability of the diagnostic
+firmware</td>
+</tr>
+<tr>
+<td>[N3]</td>
+<td>EN 61800-5-2</td>
+<td><strong>Product standard — primary certification route</strong>;
+definition and requirements of STO</td>
+</tr>
+<tr>
+<td>[N4]</td>
+<td>EN ISO 13849-1 / -2</td>
+<td>PL e / Category 3 route, SRESW measures and validation</td>
+</tr>
+<tr>
+<td>[N6]</td>
+<td>EN ISO 13855</td>
+<td>Machine stopping performance — consumer of the declared response
+time</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>[N5] is retired and shall not be reissued.</strong> Reference
+identifiers are not renumbered and not reused, so the gap between [N4]
+and [N6] is intentional.</p>
+</blockquote>
+<h3 id="14-referenced-project-documents">1.4 Referenced project
+documents</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Document</th>
+<th>Control status</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[SRS]</strong></td>
+<td><code>LXM18H_STO_SRS_FW</code> <strong>V3.0</strong> — Firmware
+Safety Requirement Specification</td>
+<td><strong>Companion submission item; not frozen</strong></td>
+<td>Every <code>STO-SRS_FW-nnn</code> reference resolves there</td>
+</tr>
+<tr>
+<td>[H1]</td>
+<td><code>SMG-IACH-F-085_LXM18H_SRS_HW_V1.2</code> (2026-07-31)</td>
+<td>Controlled</td>
+<td>Requirement source</td>
+</tr>
+<tr>
+<td>[H2]</td>
+<td><code>SMG-IACH-F-084_LXM18H_SC_HW_V1.2</code> (2026-08-02)</td>
+<td>Controlled</td>
+<td>Requirement source</td>
+</tr>
+<tr>
+<td>[S1]</td>
+<td>Control-board netlist <code>TME85332_A60_01</code> (Rev A60)</td>
+<td>Controlled</td>
+<td>Authority for pin, net and polarity semantics</td>
+</tr>
+<tr>
+<td>[S2]</td>
+<td>Safety-MCU device documentation</td>
+<td>Controlled</td>
+<td>Device capability reference</td>
+</tr>
+<tr>
+<td>[A1]</td>
+<td>External safety-assessment file accepting the SC 2 allocation</td>
+<td><strong>Not identified</strong> — no ID, issue or date</td>
+<td>The SC 2 allocation and the PL e SRESW argument are
+<strong>asserted, not evidenced</strong> (§10 <strong>S-8</strong>)</td>
+</tr>
+<tr>
+<td>[D1]</td>
+<td>FMEDA — to be produced</td>
+<td>Future evidence</td>
+<td>Owner of every DC, SFF, PFH, PTC, β and architecture-metric
+value</td>
+</tr>
+<tr>
+<td>[D2]</td>
+<td>V&amp;V plan incl. fault-injection matrix — to be produced</td>
+<td>Future evidence</td>
+<td>Owner of all fault-injection, timing and coverage evidence</td>
+</tr>
+<tr>
+<td>[D3]</td>
+<td>Software safety manual — to be produced</td>
+<td>Future evidence</td>
+<td>Owner of every condition of use</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-safety-structure">2. Safety Structure</h2>
+<h3 id="21-boundary-safety-function-and-the-three-invariants">2.1
+Boundary, safety function and the three invariants</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-002</th>
+<th>Name</th>
+<th>Safety Boundary, Safety Function and Invariants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-001, S-003, S-005, S-006, S-029</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Safety function (per [N3]):</strong> on an STO demand,
+torque-producing energy to the motor is removed and prevented from being
+re-established, without the need to interrupt the supply to the
+drive.</p>
+<p>The design has three clearly separated domains. The boundary between
+them is the single most important statement in this concept.</p>
+<pre class="mermaid">flowchart TB
+    subgraph HW["Credited STO hardware — torque removal happens here"]
+        direction LR
+        DMD["STO demand&lt;br/&gt;CN5 · 24 V PELV&lt;br/&gt;two channels"] --&gt; OPT["Opto input stages&lt;br/&gt;channel A / channel B"]
+        OPT --&gt; ENA["Channel enable networks"]
+        ENA --&gt; BUF["Output buffers&lt;br/&gt;primary output-enable"]
+        BUF --&gt; GD["Gate drive removed&lt;br/&gt;CN8 — no torque"]
+    end
+    subgraph MCU["Safety-MCU — diagnostic layer (this document) · SC 2"]
+        direction LR
+        OBS["Observation&lt;br/&gt;channel feedback · buffer return · supply monitors"]
+        DIAG["Diagnostic engines&lt;br/&gt;consistency · supply · buffer · liveness"]
+        REACT["Latch · additive inhibit&lt;br/&gt;block re-enable"]
+        OBS --&gt; DIAG --&gt; REACT
+    end
+    subgraph QM["RZ/T2M main controller — outside the safety boundary · QM"]
+        RPT["Status display · fault history&lt;br/&gt;commissioning configuration"]
+    end
+    HW == "sense — credited DC input" ==&gt; MCU
+    MCU -. "additive inhibit only — NOT the credited actuation" .-&gt; BUF
+    MCU -- "status report — no credit" --&gt; QM
+    classDef s fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef d fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef n fill:#f4f6f8,stroke:#8a97a5,color:#333;
+    class DMD,OPT,ENA,BUF,GD s;
+    class OBS,DIAG,REACT d;
+    class RPT n;</pre>
+<p><strong>Positive architecture statement.</strong> STO is implemented
+as a <strong>dual-channel, hard-wired hardware path</strong> with
+<strong>HFT = 1</strong>, monitored by an <strong>independent
+Safety-MCU</strong> that is separate in silicon, supply rail and clock
+from the motion-control processor and that runs <strong>no other
+application</strong>. The Safety-MCU adds diagnostic coverage and blocks
+unsafe re-enable; it is not required for, and cannot prevent, torque
+removal.</p>
+<p><strong>Three invariants govern everything in this
+document:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Invariant</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I-1</strong></td>
+<td><strong>Torque removal is hardware-borne.</strong> An unpowered,
+halted, reset or misbehaving Safety-MCU cannot prevent torque removal on
+a valid demand</td>
+<td>The firmware is not an actuation channel and is excluded from the
+STO response time</td>
+</tr>
+<tr>
+<td><strong>I-2</strong></td>
+<td><strong>The firmware is credited for exactly two things</strong> —
+(a) diagnostic coverage, turning undetected dangerous failures into
+detected ones, and (b) blocking unsafe re-enable</td>
+<td>Nothing else may be claimed, in this document or downstream</td>
+</tr>
+<tr>
+<td><strong>I-3</strong></td>
+<td><strong>A firmware failure is a loss of diagnostic capability, not a
+dangerous failure of the actuation path</strong></td>
+<td>In [D1] a firmware failure increases the DU fraction and degrades
+PFH and SFF; it does not create a demand-mode dangerous failure</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Boundary contents.</strong> Inside: the diagnostic core (two
+opto test loops, channel consistency, supply monitoring, buffer
+diagnosis), program-flow and watchdog supervision, safe-default and
+fault-reaction logic including the additive inhibit outputs, and the
+credited configuration dataset. Outside: the RZ/T2M application,
+EtherCAT / HMI reporting, status payloads, and any firmware-driven
+<strong>enable</strong> function.</p>
+<hr />
+<h3 id="22-integrity-allocation-and-reliability-structure">2.2 Integrity
+allocation and reliability structure</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-004</th>
+<th>Name</th>
+<th>Integrity Allocation, Operation Mode and Reliability Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-009, S-010</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Status</th>
+<th>Evidence owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safety function</td>
+<td>STO per [N3]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Operation mode</td>
+<td><strong>High demand</strong> (&gt; 1 demand/year);
+<strong>PFH</strong> is the metric. <strong>Continuous mode is not
+claimed</strong></td>
+<td>Fixed</td>
+<td>SRS-HW-S-006</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td><strong>1oo2, HFT = 1, Type B.</strong> A diagnostic suffix is
+<strong>not</strong> used unless [D1] / [H2] establishes that the
+diagnostic path independently achieves the claimed safe effect</td>
+<td>Fixed notation rule</td>
+<td>[H2], [D1]</td>
+</tr>
+<tr>
+<td>SIL target</td>
+<td>SIL 3</td>
+<td><strong>Target</strong></td>
+<td>[D1]</td>
+</tr>
+<tr>
+<td>PL / Category target</td>
+<td>PL e / Cat 3</td>
+<td><strong>Target</strong></td>
+<td>[D1] + CCF scoring (§10 <strong>S-7</strong>)</td>
+</tr>
+<tr>
+<td>SFF / DC / PFH / MTTF_D</td>
+<td>≥ 90 % / ≥ 90 % / &lt; 1 × 10⁻⁷ /h / ≥ 30 a per channel</td>
+<td><strong>Targets</strong></td>
+<td>[D1]</td>
+</tr>
+<tr>
+<td>PTI / PTC</td>
+<td>5 years / <strong>PTC target ≥ 99 %</strong> — inherited from
+<code>SRS-HW-S-007</code>, <strong>not</strong> an achieved coverage
+claim</td>
+<td><strong>Target</strong></td>
+<td>[D1], [D3]</td>
+</tr>
+<tr>
+<td>Mission time / ambient</td>
+<td>20 years, 8760 h/a / 0…+55 °C</td>
+<td>Fixed</td>
+<td>SRS-HW-S-001</td>
+</tr>
+<tr>
+<td>Firmware systematic capability</td>
+<td><strong>SC 2</strong> per [N2]</td>
+<td><strong>Asserted, pending [A1]</strong></td>
+<td>[A1] (§10 <strong>S-8</strong>)</td>
+</tr>
+<tr>
+<td>RZ/T2M application</td>
+<td><strong>QM</strong> — credited with nothing</td>
+<td>Fixed</td>
+<td>SYS-SC-015</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>This concept asserts no achieved DC, SFF, PFH, PTC, β, SIL or
+PL value.</strong></p>
+<p><strong>Reliability block structure.</strong> The credited safe-state
+path is a <strong>parallel (1oo2)</strong> structure of two independent
+channels. The diagnostic layer sits <strong>outside</strong> the success
+path — it is not in series with either channel, because its failure
+cannot prevent torque removal (invariant I-1). It enters the model only
+through the DU → DD transition of the two channels.</p>
+<pre class="mermaid">flowchart LR
+    START(( )) --&gt; CA["Channel A&lt;br/&gt;opto A · enable A · buffer A"]
+    START --&gt; CB["Channel B&lt;br/&gt;opto B · enable B · buffer B"]
+    CA --&gt; END(( ))
+    CB --&gt; END
+    DIAGN["Safety-MCU diagnostic layer&lt;br/&gt;NOT in the success path —&lt;br/&gt;acts only on the DU → DD split of A and B"]
+    DIAGN -. "diagnoses" .-&gt; CA
+    DIAGN -. "diagnoses" .-&gt; CB
+    classDef s fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef d fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    class CA,CB s;
+    class DIAGN d;</pre>
+<blockquote>
+<p><strong>How to read this in [D1]:</strong> a firmware failure does
+<strong>not</strong> remove a block from the parallel structure. It
+moves failure rate from λ<sub>DD</sub> back to λ<sub>DU</sub> in the
+blocks it was diagnosing. The diagnostic layer therefore affects PFH and
+SFF, not the 1oo2 topology.</p>
+</blockquote>
+<hr />
+<h3 id="23-common-cause-failure-structure">2.3 Common-cause failure
+structure</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-043</th>
+<th>Name</th>
+<th>Common-Cause Failure Structure — Firmware-Visible Contributors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-009, DIAG-008, FFI-006</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A 1oo2 claim is only as good as its common-cause argument. <strong>β
+and the EN ISO 13849-1 Annex F checklist score are hardware-side
+obligations carried as open item S-7 and are not asserted here.</strong>
+What this concept contributes is the <strong>identification</strong> of
+the cut-sets the firmware can see, cannot see, or is itself part of, so
+that [D1] can score them rather than discover them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Contributor</th>
+<th>Effect on the two channels</th>
+<th>Firmware position</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CC1</strong></td>
+<td><strong>Shared feedback buffer and its supply rail</strong> — both
+channel observations return through one buffer supplied from
+<strong>channel A&#39;s</strong> 5 V rail</td>
+<td>Removes the <strong>observation</strong> of both channels; actuation
+unaffected</td>
+<td>Detects it only <strong>indirectly</strong> — both feedback legs
+implausible, or the rail out of range</td>
+<td>The DC of channel B is <strong>conditional on channel A&#39;s
+supply</strong>. [D1] shall book this rate against <strong>both</strong>
+channels&#39; diagnostics and shall <strong>not</strong> average two
+nominally independent DC figures</td>
+</tr>
+<tr>
+<td><strong>CC2</strong></td>
+<td><strong>Single diagnostic MCU for two channels</strong></td>
+<td>Removes <strong>all</strong> diagnostic coverage of both channels;
+actuation unaffected</td>
+<td>Cannot detect its own absence</td>
+<td>Category 3 single-fault detection is met by the
+<strong>hardware</strong> 1oo2 structure. Firmware diversity is not
+claimed (§8.2)</td>
+</tr>
+<tr>
+<td><strong>CC3</strong></td>
+<td><strong>Shared reset domain</strong> — the Safety-MCU reset net is
+shared with the QM domain and reachable externally</td>
+<td>Silently removes the entire diagnostic layer</td>
+<td><strong>Not detectable inside the boundary</strong></td>
+<td><code>STO-SC_FW-041</code>; open item <strong>H-10</strong>; a
+stated precondition of the DC in [D1]</td>
+</tr>
+<tr>
+<td><strong>CC4</strong></td>
+<td><strong>Safety-MCU supply rail</strong> — the same rail feeds the
+MCU, the additive-inhibit pull-ups and the OR gates</td>
+<td>Removes the diagnostic layer <strong>and</strong> the
+additive-inhibit path together</td>
+<td>Detected only on recovery</td>
+<td>Covered <strong>solely</strong> by the hardware demand path;
+<strong>no</strong> part of this case may be credited to the pull-up or
+the additive inhibit (HC5)</td>
+</tr>
+<tr>
+<td><strong>CC5</strong></td>
+<td><strong>Environmental / EMC and temperature</strong> acting on both
+channels</td>
+<td>Classic CCF contributor</td>
+<td>Firmware contributes confirmation filtering, not immunity</td>
+<td>Scored in the Annex F checklist (S-7); validated by the
+environmental and EMC tests of §8.1</td>
+</tr>
+<tr>
+<td><strong>CC6</strong></td>
+<td><strong>Systematic specification or design fault</strong> common to
+both channels</td>
+<td>Not covered by any hardware redundancy</td>
+<td>Answered by the SC 2 lifecycle and the SRESW measures of §8.2</td>
+<td>[A1] (S-8)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Diversity actually present, stated without
+overclaiming:</strong> the two 5 V rails have <strong>diverse
+observation</strong> (fast digital detector plus an independent analog
+range monitor — two different detection principles); the two opto test
+loops are independent in stimulus and in optical path and are scheduled
+with <strong>diverse phase</strong>; the timebase is cross-measured
+against a diverse oscillator. <strong>None of this is a β claim</strong>
+— it is the input to the checklist scoring of S-7.</p>
+<hr />
+<h3 id="24-safety-mcu-hardware-safety-foundation">2.4 Safety-MCU
+hardware safety foundation</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-005</th>
+<th>Name</th>
+<th>Safety-MCU Hardware Safety Foundation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-013, DIAG-012</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The Safety-MCU is a <strong>general-purpose microcontroller</strong>.
+The vendor publishes <strong>no safety manual, no FMEDA and no
+safety-analysis report</strong> for the device family. <strong>No
+MCU-internal hardware mechanism is therefore credited as a safe-state
+actuator.</strong> A device feature may be <strong>configured</strong>
+but not <strong>credited</strong>. The integrity of the credited
+firmware is built from the binding constraints below.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Constraint</th>
+<th>Realisation</th>
+<th>Credit position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HC1</strong></td>
+<td>RAM integrity</td>
+<td><strong>Parity enabled</strong> by device configuration; a parity
+error raises the device exception handled by the fault reaction of
+<code>STO-SC_FW-019</code>; if the CPU can no longer execute, HC3 / HC5
+apply</td>
+<td><strong>No credit</strong> for automatic routing of the exception to
+the output pins</td>
+</tr>
+<tr>
+<td><strong>HC2</strong></td>
+<td>Program-memory integrity</td>
+<td>CRC over the credited image, verified at startup and periodically.
+The device has <strong>no ECC</strong>, so the CRC is the only
+code-integrity measure</td>
+<td><strong>Limitation stated, not claimed away:</strong> the CRC is
+computed by the same CPU over the same bus that it protects, so a faulty
+address path or CRC unit can produce a <strong>false PASS</strong>. The
+startup self-diagnostic verifies the CRC unit against a known-answer
+vector; the residual uncovered fraction is carried explicitly in
+[D1]</td>
+</tr>
+<tr>
+<td><strong>HC3</strong></td>
+<td>Independent liveness</td>
+<td><strong>Windowed watchdog</strong> on an independent low-speed
+oscillator, <strong>hardware-started by device configuration</strong> so
+software cannot stop it</td>
+<td>Credited, bounded by the <strong>stated maximum detection
+time</strong></td>
+</tr>
+<tr>
+<td><strong>HC4</strong></td>
+<td>Clock integrity</td>
+<td>48 MHz crystal with <strong>clock security enabled</strong>;
+internal oscillator as fallback and as the diverse reference for
+timebase cross-measurement</td>
+<td>Credited as a diagnostic, not as an actuator</td>
+</tr>
+<tr>
+<td><strong>HC5</strong></td>
+<td>Output state on loss of CPU control</td>
+<td><strong>External</strong> pull-ups hold the additive-inhibit outputs
+at the inhibit level whenever the MCU is not driving <strong>and its
+supply rail is present</strong>; loss of CPU control is detected by HC3,
+whose reset returns the credited pins to inputs. A timer idle-state
+configuration is applied <strong>in addition</strong></td>
+<td>Pull-up credited <strong>only within the supply-present
+domain</strong>. <strong>Two binding limits:</strong> (1) a runaway CPU
+that <strong>actively drives</strong> a credited pin is not covered by
+the pull-up — only by the watchdog reset path, within its stated
+detection time; (2) on <strong>loss of the rail</strong> the pull-up
+reference collapses with the MCU and the OR gates lose their defined
+output — covered <strong>solely</strong> by the hardware demand path
+(CC4, §10 <strong>H-10</strong>). The timer path is
+<strong>uncredited</strong></td>
+</tr>
+<tr>
+<td><strong>HC6</strong></td>
+<td>Supply integrity</td>
+<td>Internal brown-out reset at the configured level; external
+supervisor as the hardware undervoltage backstop; firmware-side rail
+monitoring per <code>STO-SC_FW-015</code></td>
+<td>The supervisor is <strong>hardware</strong>, not a firmware
+diagnostic</td>
+</tr>
+<tr>
+<td><strong>HC7</strong></td>
+<td>Configuration integrity — device options</td>
+<td>Readout protection, fixed main-memory boot, locked debug,
+alternate-pin-mapping disabled — all read back at startup
+(<code>STO-SC_FW-029</code>)</td>
+<td>Credited via readback</td>
+</tr>
+<tr>
+<td><strong>HC8</strong></td>
+<td>Configuration integrity — pin configuration</td>
+<td><strong>Software readback only.</strong> The configuration registers
+of every credited pin are re-read on the diagnostic schedule and
+compared against the CRC-protected golden image; a mismatch is a
+<strong>confirmed fault</strong> → latch → safe state. <strong>No
+hardware configuration-lock register is used and no hardware-lock credit
+is taken</strong></td>
+<td>Coverage derived from the software readback alone; the check
+<strong>counts towards the diagnostic interval</strong></td>
+</tr>
+<tr>
+<td><strong>HC9</strong></td>
+<td>Analog integrity</td>
+<td>Internal absolute voltage reference + analog watchdog + signal-path
+plausibility on the ratiometric rail input</td>
+<td>Credited as a diagnostic</td>
+</tr>
+<tr>
+<td><strong>HC10</strong></td>
+<td>Determinism</td>
+<td>Single application, static allocation, no dynamic memory, no
+recursion, bounded worst-case execution time at 48 MHz</td>
+<td>Design constraint</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-diagnosed-hardware-as-seen-by-the-firmware">3. Diagnosed
+Hardware as Seen by the Firmware</h2>
+<h3 id="31-diagnosed-hardware-observability-constraint-and-credited-signal-allocation">3.1
+Diagnosed hardware, observability constraint and credited signal
+allocation</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-007</th>
+<th>Name</th>
+<th>Diagnosed Hardware, Observability Constraint and Credited Signal
+Allocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-015, S-019, DIAG-011</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">flowchart TB
+    subgraph CHA["Channel A"]
+        direction LR
+        A1["Opto input stage A"] --&gt; A2["Enable network A&lt;br/&gt;RC low-pass"] --&gt; A3["Output buffer A&lt;br/&gt;primary OE · secondary OE"]
+    end
+    subgraph CHB["Channel B"]
+        direction LR
+        B1["Opto input stage B"] --&gt; B2["Enable network B&lt;br/&gt;RC low-pass"] --&gt; B3["Output buffer B&lt;br/&gt;primary OE · secondary OE"]
+    end
+    subgraph OBS["What the Safety-MCU can observe"]
+        direction LR
+        O1["Channel observations A / B&lt;br/&gt;via a SHARED feedback buffer,&lt;br/&gt;tapped UPSTREAM of the RC"]
+        O2["Buffer-test returns A / B&lt;br/&gt;package high-impedance evidence"]
+        O3["Supply monitors&lt;br/&gt;digital detectors + analog range"]
+    end
+    BLIND["NOT observable:&lt;br/&gt;channel enable levels&lt;br/&gt;secondary-OE drive levels&lt;br/&gt;buffer output nets"]
+    A1 -. tap .-&gt; O1
+    B1 -. tap .-&gt; O1
+    A3 -. test return .-&gt; O2
+    B3 -. test return .-&gt; O2
+    A2 -.-&gt; BLIND
+    B2 -.-&gt; BLIND
+    classDef s fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef d fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef x fill:#f4f6f8,stroke:#8a97a5,color:#333,stroke-dasharray: 4 3;
+    class A1,A2,A3,B1,B2,B3 s;
+    class O1,O2,O3 d;
+    class BLIND x;</pre>
+<p><strong>Input-stage behaviour (from [H1]):</strong> the demand input
+is opto-isolated per channel, with defined guaranteed-on /
+guaranteed-off thresholds, reverse-polarity protection and a hardware
+debounce of nominally 1 ms. <strong>Open circuit, broken wire or loss of
+the external 24 V supply is an active STO demand by
+construction.</strong> Each channel is powered from a <strong>dedicated
+rail</strong>.</p>
+<blockquote>
+<p><strong>Observability constraint — the boundary of every claim in
+this document.</strong> <strong>(a) There is no enable
+readback.</strong> The Safety-MCU has <strong>no input</strong> on the
+channel enables or on the buffer output-enable nets, and the channel
+observations are tapped <strong>upstream</strong> of the enable filter.
+<strong>No diagnostic may be written or credited as if the buffer
+output-enable were read back</strong>, and no external device monitoring
+(EDM) function exists. <strong>(b) The secondary output-enable is not
+owned by the firmware alone.</strong> The OR gate&#39;s second input comes
+from the external Safety-PCBA connector, and that card can additionally
+clamp the firmware outputs. This does not affect the hardware demand
+path, but it means the additive inhibit is <strong>not a
+guaranteed-available mechanism</strong>.</p>
+</blockquote>
+<p><strong>Credited signal allocation.</strong> This is the single place
+where <strong>credit</strong>, <strong>direction</strong> and
+<strong>state when the firmware is not driving</strong> are fixed for
+every signal, so no other section restates them and no two sections can
+disagree. Pin numbers, port assignments, net names and electrical
+thresholds are <strong>configuration items</strong> held in the
+CRC-protected dataset (<code>STO-SC_FW-029</code>) and governed by
+[S1].</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Signal group</th>
+<th>Function</th>
+<th>Direction</th>
+<th>State when not driven</th>
+<th>Credited for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Additive inhibit A / B</strong></td>
+<td>Command <strong>only toward</strong> the no-torque state, into the
+secondary output-enable through an OR gate</td>
+<td>Output, inhibit-asserting only</td>
+<td><strong>Inhibit level, held by external pull-ups</strong> whenever
+the MCU is not driving and its rail is present</td>
+<td><strong>Nothing</strong> — explicitly uncredited as an actuator
+(<code>STO-SC_FW-040</code>)</td>
+</tr>
+<tr>
+<td><strong>Channel test stimulus A / B</strong></td>
+<td>Dark-pulse stimulus into the opto path of its own channel</td>
+<td>Output</td>
+<td>Inactive</td>
+<td>Coverage of the opto input path (<code>STO-SC_FW-009</code>)</td>
+</tr>
+<tr>
+<td><strong>Channel observation A / B</strong></td>
+<td>Carries <strong>both</strong> the test response <strong>and</strong>
+the real demand state of its channel</td>
+<td>Input</td>
+<td>—</td>
+<td>Coverage of the opto path <strong>and</strong>, indirectly, of the
+enable chain (<code>STO-SC_FW-009</code>, <code>-011</code>)</td>
+</tr>
+<tr>
+<td><strong>Buffer test stimulus / return A / B</strong></td>
+<td>Evidence that the output-buffer package is in high impedance</td>
+<td>Output / input</td>
+<td>Inactive</td>
+<td>Coverage of the output-buffer stage through the substitution
+argument (<code>STO-SC_FW-014</code>)</td>
+</tr>
+<tr>
+<td><strong>Supply digital detectors</strong></td>
+<td>Fast out-of-range flag per 5 V rail</td>
+<td>Input, interrupt-capable</td>
+<td>—</td>
+<td>Rail coverage — fast-edge principle
+(<code>STO-SC_FW-015</code>)</td>
+</tr>
+<tr>
+<td><strong>Supply analog range monitors</strong></td>
+<td>Independent range measurement of the two 5 V rails and the MCU
+rail</td>
+<td>Input, analog</td>
+<td>—</td>
+<td>Rail coverage — independent-range principle; the MCU-rail input is
+<strong>ratiometric</strong> and valid only with the internal
+reference</td>
+</tr>
+<tr>
+<td><strong>Arbitration inputs</strong></td>
+<td>Observability of the external Safety-PCBA arbitration state</td>
+<td><strong>Input only</strong></td>
+<td>—</td>
+<td><strong>Nothing</strong> — observability only; the firmware shall
+never drive this group</td>
+</tr>
+<tr>
+<td><strong>Status link to the RZ/T2M</strong></td>
+<td>Non-safety reporting and display</td>
+<td>Slave interface</td>
+<td>—</td>
+<td><strong>Nothing</strong> — outside the safety boundary
+(<code>STO-SC_FW-032</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three binding rules follow:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Every credited pin reverts to an input on reset</strong>,
+and the <strong>external</strong> pull-ups — not any MCU-internal
+feature — hold the inhibit level</td>
+<td>This is the credited chain of <code>STO-SC_FW-027</code> after a
+watchdog reset. It is valid only while the MCU rail is present, which is
+why §3.5 monitors that rail</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>The observation groups are inputs and shall never be
+driven</strong></td>
+<td>Driving an observation would defeat the test/demand discrimination
+of §3.2 and the independence of §3.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>The configuration of every signal above is read
+back</strong> against the CRC-protected golden image at startup and
+periodically (<strong>HC8</strong>)</td>
+<td>A corrupted pin configuration is a fault, not a silent loss of
+coverage</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verification:</strong> startup and periodic pin-configuration
+readback ([D2]); netlist review against [S1]; negative test proving the
+arbitration group cannot be driven.</p>
+<hr />
+<h3 id="32-opto-input-path-diagnostic--dual-independent-test-loops">3.2
+Opto input-path diagnostic — dual independent test loops</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-009</th>
+<th>Name</th>
+<th>Dual Independent Test Loops and Test/Demand Discrimination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-DIAG-008, DIAG-009</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two structurally independent dark-pulse test loops, one per channel,
+independent in stimulus device and in optical path, with
+<strong>separate engines, separate counters and separate result
+storage</strong> — per-channel results are stored <strong>before any
+combined decision</strong>, so a common decision path cannot mask a
+single-channel fault.</p>
+<pre class="mermaid">sequenceDiagram
+    autonumber
+    participant SM as Diagnostic engine
+    participant HW as Opto input path
+    participant FB as Channel observation
+    SM-&gt;&gt;HW: assert dark pulse (approx. 200 us)
+    Note over SM,FB: settling time — no sampling
+    SM-&gt;&gt;FB: sample inside the validity window
+    FB--&gt;&gt;SM: expected response level
+    SM-&gt;&gt;HW: release pulse
+    Note over SM,FB: return time — observation must return to baseline
+    SM-&gt;&gt;SM: PASS only if response AND return-to-baseline are both valid
+    Note over SM: a qualified demand arriving here aborts the test&lt;br/&gt;result is INVALID, never FAIL — and the abort is counted</pre>
+<p><strong>Declared diagnostic parameter set.</strong> The seven fields
+below are declared in the same order for every diagnostic timing diagram
+in this document, so they can be read across the three diagnostics
+without re-derivation.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Field</th>
+<th>Declared value / rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Diagnostic period</strong></td>
+<td><strong>DTI</strong>, configurable <strong>2…100 ms</strong>, held
+in the CRC-protected dataset. Worst case is the 100 ms setting; the
+resulting group bound is <strong>G2 ≤ 110 ms</strong> (§4.4). The two
+loops run at <strong>diverse phase</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>High and low pulse width</strong></td>
+<td><strong>Dark-pulse width — design candidate ≈ 200 µs</strong>, hard
+limit <strong>≤ 1 ms</strong>, set by <strong>two constraints that apply
+simultaneously — the stricter governs</strong>: (a) ≤ <strong>one
+tenth</strong> of the <code>≥ 10 ms</code> real-demand qualification
+filter, so the pulse can never be qualified as a demand <strong>at the
+limit</strong>, not merely at the candidate; (b) ≤ <strong>10 %</strong>
+of the enable-filter time constant (hardware analysis). <strong>The
+limit shall not be raised toward the qualification filter</strong>: a 10
+ms pulse would be qualified as a real demand unconditionally and would
+void non-interference argument 1. <strong>Low width = DTI − pulse
+width</strong>, i.e. ≥ 1.8 ms at the candidate and ≥ 1 ms at the hard
+limit at the fastest DTI — long enough for the observation to return to
+baseline</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Feedback observation window</strong></td>
+<td>Sampling is enabled only <strong>after the settling time</strong>
+and only <strong>inside the validity window</strong> of the same pulse.
+Samples outside the window are discarded, never counted as PASS or FAIL.
+<strong>Return to baseline after release is a second, mandatory
+observation.</strong> Values open — §10 <strong>S-10e</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Input filtering / qualification</strong></td>
+<td><strong>Real-demand qualification ≥ 10 ms</strong> of
+demand-direction level, on a path <strong>independent of the test-window
+logic</strong>. The pulse is bounded at <strong>≤ 1 ms</strong>, so
+<strong>at least one order of magnitude</strong> separates them at the
+hard limit and two orders at the candidate</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Expected response per scenario</strong></td>
+<td>§4.8 scenario table: <strong>S-A / S-B</strong> test runs, PASS
+expected; <strong>S-C</strong> demand qualifies, test aborts →
+<strong>INVALID</strong>; <strong>S-D / S-E</strong> deferred, counted,
+bounded by <code>Tdefer,max</code>; <strong>S-F</strong> FAIL → latch;
+<strong>S-G</strong> no response or no return-to-baseline → FAIL;
+<strong>S-H</strong> repeated INVALID → execution-assurance fault</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Timeout / mismatch criterion</strong></td>
+<td><strong>FAIL</strong> if the expected response is absent inside the
+window <strong>or</strong> the observation does not return to baseline.
+<strong>INVALID, never FAIL</strong>, if a qualified demand arrives
+inside the window — and the abort is counted</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Confirmed fault reaction and latency</strong></td>
+<td>Latch a per-channel opto-path fault, assert the additive inhibit
+within <strong><code>Treact,fw</code> ≤ 10 ms</strong> — fixed and
+non-configurable (§4.6) — persist, publish, <strong>block
+re-enable</strong>. Detection + reaction is group
+<strong>G2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Collision rule:</strong> a qualified demand inside a test
+window is processed as a demand; the running test is <strong>aborted and
+marked invalid — not FAIL</strong>, and the abort is bounded by
+<code>STO-SC_FW-042</code>.</p>
+<p><strong>Two independent non-interference arguments, both
+recorded:</strong></p>
+<ol type="1">
+<li><strong>Firmware:</strong> the pulse is bounded at <strong>≤ 1
+ms</strong> against a <code>≥ 10 ms</code> qualification filter, so
+<strong>at least one order of magnitude</strong> separates them
+<strong>at the hard limit</strong> — two orders at the 200 µs candidate
+— and a test pulse can never be qualified as a demand. <strong>The
+argument is made against the limit, not the candidate</strong>, so a
+later change of the candidate cannot invalidate it.</li>
+<li><strong>Hardware (structural):</strong> the enable network is a
+low-pass whose time constant is orders of magnitude longer than the
+pulse, so the excursion at the buffer output-enable stays far below its
+effective threshold. The pulse width stays below 10 % of the
+enable-filter time constant. The numeric attenuation lives in the
+hardware analysis evidence.</li>
+</ol>
+<p><strong>The firmware limit shall not be relaxed on the strength of
+the hardware argument.</strong></p>
+<blockquote>
+<p><strong>Independence has a hardware limit — stated, not
+hidden.</strong> Both feedback legs return through a
+<strong>single</strong> buffer supplied from <strong>channel
+A&#39;s</strong> rail — common-cause contributor <strong>CC1</strong>. It
+belongs to the hardware FMEDA and the DFA, not to the firmware DC claim.
+<strong>No per-channel independent-fault DC may be credited to the
+shared leg.</strong></p>
+</blockquote>
+<p><strong>Observation dual-role.</strong> The channel observations
+carry <strong>both</strong> the test response <strong>and</strong> the
+real demand state. The test/demand separation above is therefore
+<strong>load-bearing</strong>, not a convenience.</p>
+<hr />
+<h3 id="33-enable-chain-diagnostic--dual-channel-consistency">3.3
+Enable-chain diagnostic — dual-channel consistency</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-011</th>
+<th>Name</th>
+<th>Channel Consistency Diagnosis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-DIAG-002</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The channel enable levels are <strong>not directly
+observable</strong> (§3.1). Their <code>stuck-allow</code> failure mode
+is covered <strong>indirectly</strong> by comparing the two channel
+observations. The comparison is evaluated in the <strong>demand
+direction</strong>: «active» = the observation is in the
+<strong>STO-demanded</strong> direction, «inactive» = in the
+<strong>permit</strong> direction. Neither term shall ever be written as
+«high», «low», «1» or «0».</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Channel A</th>
+<th>Channel B</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inactive</td>
+<td>inactive</td>
+<td>Normal operation, <strong>no demand</strong></td>
+</tr>
+<tr>
+<td>active</td>
+<td>active</td>
+<td><strong>Valid STO demand</strong> — both channels agree;
+<strong>not</strong> a fault</td>
+</tr>
+<tr>
+<td>active</td>
+<td>inactive</td>
+<td><strong>Discrepancy</strong> — start the mismatch timer</td>
+</tr>
+<tr>
+<td>inactive</td>
+<td>active</td>
+<td><strong>Discrepancy</strong> — start the mismatch timer</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Declared diagnostic parameter set</strong> — same seven
+fields, same order.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Field</th>
+<th>Declared value / rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Diagnostic period</strong></td>
+<td><strong>Continuous.</strong> Both observations are sampled every
+credited task tick (base period <strong>62.5 µs</strong>); the
+consistency decision is taken at the confirmation cadence of §4.3. There
+is no scheduled test interval</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>High and low pulse width</strong></td>
+<td><strong>Not applicable — and deliberately so.</strong> This is a
+<strong>passive comparison</strong> with no stimulus. Introducing one
+would make the diagnostic capable of driving a channel and would break
+the observability constraint of §3.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Feedback observation window</strong></td>
+<td>The whole of operation. The <strong>mismatch timer</strong> runs
+continuously while the two observations disagree and is reset the moment
+they agree — a running window, not a sampled one</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Input filtering / qualification</strong></td>
+<td><strong>Each observation carries its own filter rule</strong> —
+window, minimum pulse, edge versus level; a single uniform debounce is
+prohibited. Two quantities enter the decision and are <strong>not yet
+valued</strong>: sampling granularity
+<strong><code>T_sample</code></strong> (§10 <strong>S-10b</strong>) and
+hardware channel skew <strong><code>Tskew,hw,max</code></strong> (§10
+<strong>S-5</strong>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Expected response per scenario</strong></td>
+<td>§4.8: <strong>S-A</strong> both inactive, timer idle; <strong>S-B /
+S-C</strong> both active within skew → valid demand, timer reset; a
+transient single-channel change within the skew allowance → <strong>no
+fault</strong>; sustained disagreement → timer runs; <strong>S-F /
+S-G</strong> timer exceeds <code>Tmismatch_max</code> → latch</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Timeout / mismatch criterion</strong></td>
+<td><strong><code>Tmismatch_max</code> = 1 s, fixed</strong> by
+<code>SRS-HW-DIAG-002</code>. Additionally, toggling of an observation
+beyond its <strong>bounded event rate</strong> is itself a confirmed
+fault</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Confirmed fault reaction and latency</strong></td>
+<td>Latch the discrepancy fault, additive inhibit within
+<strong><code>Treact,fw</code> ≤ 10 ms</strong>, block re-enable, report
+for display. <strong>Total ≈ 1.01 s — group G4, the longest online
+group</strong>, and therefore the value that §10 <strong>S-4</strong>
+carries to the machine integrator</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Skew constraint.</strong> <code>Tskew,hw,max</code> is
+<strong>not established</strong> (§10 <strong>S-5</strong>). The
+inequality <code>Tskew,hw,max &lt; Tmismatch_max</code> is therefore a
+<strong>V&amp;V acceptance criterion</strong>, not a design input.
+<strong>No analysis may reduce <code>Tmismatch_max</code> below 1
+s</strong> unless the skew is first established.</p>
+<blockquote>
+<p><strong>Polarity basis.</strong> <code>SYS-SC-006</code> is
+authoritative: the buffers forward PWM <strong>only while both channel
+enables are in the permit state</strong>; the output-enables are
+active-low. The table above is written in <strong>demand
+direction</strong> because the observations reach the MCU through the
+opto and level-shift stages. The <strong>electrical level corresponding
+to «active»</strong> is a distinct fact, set by the feedback buffer and
+the tap point; it is a <strong>configuration-dataset item</strong> read
+back at startup and carried as open item <strong>H-12</strong>.
+<strong>No document in this set shall paraphrase this table in
+electrical terms.</strong></p>
+</blockquote>
+<p><strong>Constraint:</strong> there is <strong>no enable
+readback</strong> and <strong>no EDM</strong>. The check is
+<strong>channel-A-against-channel-B</strong>, never
+enable-against-feedback.</p>
+<hr />
+<h3 id="34-output-buffer-stage-and-buffer-diagnostic">3.4 Output-buffer
+stage and buffer diagnostic</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-014</th>
+<th>Name</th>
+<th>Output Buffer Stage and Buffer Diagnosis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-DIAG-011, S-002</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The final shutoff element is a pair of independent buffers, one per
+channel, each with two <strong>active-low</strong> output-enables.
+Buffer outputs carry pull-downs so that a defined level exists while the
+package is in high impedance, and on supply loss the outputs go to a
+defined state.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Driven by</th>
+<th>Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary output-enable</td>
+<td>The hardware STO demand path</td>
+<td><strong>Credited actuation</strong></td>
+</tr>
+<tr>
+<td>Secondary output-enable</td>
+<td>OR of the firmware additive inhibit and the external Safety-PCBA
+signal</td>
+<td><strong>Additive inhibit only</strong></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">sequenceDiagram
+    autonumber
+    participant SM as Buffer test engine
+    participant WIN as Non-interrupting window
+    participant BUF as Output-buffer package
+    participant FB as Buffer-test return
+    SM-&gt;&gt;WIN: request a validated window
+    alt window available
+        SM-&gt;&gt;BUF: apply test pulse (narrower than the bridge minimum dead time)
+        SM-&gt;&gt;FB: sample the expected echo after settling
+        FB--&gt;&gt;SM: echo present / absent
+        SM-&gt;&gt;BUF: release pulse
+        SM-&gt;&gt;SM: PASS only if echo and return-to-baseline are valid
+    else window unavailable
+        SM-&gt;&gt;SM: defer and count a skipped execution
+        SM-&gt;&gt;SM: continue to compare t_since_last_success against its bound
+    end
+    SM-&gt;&gt;SM: latch buffer fault on mismatch OR when the stale-execution bound is exceeded</pre>
+<p><strong>Demand-time verification — the one place where Class A
+legitimately constrains Class B.</strong> Whenever STO is active the
+firmware verifies the <strong>absence of PWM activity at the buffer
+output side</strong>, so a stuck-enabled output-enable is detected
+<strong>at every demand</strong>. The verification is started by the
+<strong>qualified demand</strong>, but the hardware it observes may take
+up to <code>T_STO_resp,max</code> to reach the observed state, so the
+window is bounded from <strong>below</strong>:</p>
+<p><code>T_verify,demand ≥ T_STO_resp,max + T_skew,obs + T_sample</code></p>
+<p>with <code>T_STO_resp,max</code> = the declared <strong>100
+ms</strong>. <strong>Design value 150 ms</strong>, subject to
+confirmation of <code>T_skew,obs</code>. Set shorter, every legitimate
+demand on a perfectly healthy drive would be reported as a buffer fault.
+This is an <strong>explicit, single, documented exception</strong> to
+the class-separation rule of §4.4 and transfers <strong>no
+credit</strong> in either direction.</p>
+<blockquote>
+<p><strong>Substitution argument — how «no PWM at the buffer output» is
+actually observed.</strong> No Safety-MCU input reads the output-enable
+level or the buffer output nets. The observation is made through the
+buffer-test return: the test bit shares the <strong>same
+output-enable</strong> as the PWM bits of the same package, so driving
+the test input active while reading the return <strong>inactive</strong>
+proves the package is in high impedance, and the pull-downs guarantee a
+defined level while it is. <strong>Per-bit stuck-active failures are not
+covered by this observation</strong> — they are covered by the second
+series buffer in the hardware architecture. This argument shall be
+demonstrated by fault injection and shall <strong>never</strong> be
+paraphrased as «the firmware reads the buffer output».</p>
+</blockquote>
+<p><strong>Declared diagnostic parameter set</strong> — same seven
+fields; this diagnostic has <strong>two mechanisms with different
+periods</strong>, so each field distinguishes them.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Field</th>
+<th>Mechanism 1 — online buffer test</th>
+<th>Mechanism 2 — demand-time no-PWM verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Diagnostic period</strong></td>
+<td><strong>≥ 1 execution per 24 h</strong>, only inside a validated
+non-interrupting window; plus once per startup. Group <strong>G6 = 24 h
++ 10 ms</strong></td>
+<td><strong>Every qualified STO demand</strong> — the demand <em>is</em>
+the trigger. Group <strong>G5 ≤ 160 ms</strong>. The demand-rate margin
+rule is inapplicable to both</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>High and low pulse width</strong></td>
+<td>Test pulse <strong>narrower than the bridge minimum dead
+time</strong>, applied <strong>only to unused buffer channels</strong>;
+the low period is the whole interval between executions</td>
+<td><strong>Not applicable</strong> — no stimulus is injected. The
+observation is of the <strong>absence</strong> of PWM activity while the
+demand persists</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Feedback observation window</strong></td>
+<td>Echo sampled <strong>after settling</strong>, inside the validated
+window; <strong>return to baseline after release is
+mandatory</strong></td>
+<td><strong><code>T_verify,demand</code>, design value 150 ms</strong>,
+opened by the qualified demand, bounded from <strong>below</strong> by
+the inequality above</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Input filtering / qualification</strong></td>
+<td>Window validity confirmed before the pulse; an unavailable window
+causes a <strong>deferral</strong>, not a FAIL</td>
+<td><strong>Demand qualification ≥ 10 ms</strong> before the window
+opens; <code>T_sample</code> and <code>T_skew,obs</code> are <strong>not
+yet valued</strong> (§10 <strong>S-10a</strong>,
+<strong>S-10b</strong>), so the 150 ms is <strong>provisional and shall
+be re-derived</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Expected response per scenario</strong></td>
+<td>§4.8: <strong>S-A</strong> window available → PASS; <strong>S-D /
+S-E</strong> window unavailable → defer, count, bounded by
+<code>Tdefer,max</code> in accumulated permit time; <strong>S-H</strong>
+repeated deferral → stale-diagnostic fault</td>
+<td><strong>S-B / S-C</strong> demand present, high impedance evidenced
+inside the window → PASS; <strong>S-F / S-G</strong> evidence absent at
+expiry → the <strong>Context 2</strong> case of
+<code>STO-SC_FW-040</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Timeout / mismatch criterion</strong></td>
+<td>Echo mismatch, failure to return to baseline, or
+<code>t_since_last_success</code> exceeding its per-diagnostic
+bound</td>
+<td>Expiry of <code>T_verify,demand</code> without the high-impedance
+evidence. <strong>This means «removal not confirmed» — never «torque
+still present», and never an identification of which channel
+failed</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Confirmed fault reaction and latency</strong></td>
+<td>Latch a buffer fault, additive inhibit within
+<strong><code>Treact,fw</code> ≤ 10 ms</strong>, block re-enable. Total
+= <strong>G6</strong></td>
+<td>Latch an <strong>independent SIL-relevant fault class</strong>
+meaning «STO demanded, torque removal not confirmed» — separate code
+range, separate record, <strong>authorized reset only</strong> —
+additive inhibit within <strong><code>Treact,fw</code></strong>, block
+re-enable. Total = <strong>G5</strong>. <strong>No additional torque-off
+credit is claimed</strong> — see <code>STO-SC_FW-040</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="35-supply-monitoring">3.5 Supply monitoring</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-015</th>
+<th>Name</th>
+<th>Rail Monitoring — Diverse and Two-Part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-DIAG-010</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>All rail-monitoring signals connect <strong>exclusively to the
+Safety-MCU</strong> — the RZ/T2M has no rail input and therefore
+contributes no coverage. Sampling cycle <code>T_mon ≤ 20 ms</code>, plus
+a full self-test check. The digital and analog observations of the same
+rail are <strong>cross-checked for plausibility</strong>; an implausible
+combination is itself a confirmed fault.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rail</th>
+<th>Observation</th>
+<th>Diversity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Channel A 5 V (also feeds the shared feedback buffer)</td>
+<td>Digital detector (interrupt, high priority) <strong>+</strong>
+independent analog range monitor</td>
+<td>Fast edge <strong>+</strong> independent range — two different
+detection principles</td>
+</tr>
+<tr>
+<td>Channel B 5 V</td>
+<td>Digital detector <strong>+</strong> independent analog range
+monitor</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Safety-MCU 3.3 V</td>
+<td><strong>Two-part check, both parts must pass</strong> — see
+below</td>
+<td>The only rail without a digital detector</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The MCU rail and its ratiometric blind spot.</strong> The
+MCU&#39;s analog reference <strong>is</strong> the monitored rail, so a
+divided input of that rail reads a constant value regardless of the rail
+voltage and <strong>on its own can never reveal a rail
+deviation</strong>. The monitor is therefore two-part, and a confirmed
+failure of <strong>either</strong> part latches a supply fault:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Mechanism</th>
+<th>What it detects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(a) Absolute</strong></td>
+<td>Measure the internal voltage reference and compute the rail voltage
+from it; window-check with n-out-of-m confirmation</td>
+<td>Actual rail deviation</td>
+</tr>
+<tr>
+<td><strong>(b) Path plausibility</strong></td>
+<td>The divided rail input must read mid-scale within tolerance</td>
+<td>Divider, track and analog-input faults that would otherwise leave
+(a) unverifiable</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reaction:</strong> latch a supply fault, assert the additive
+inhibit within <code>Treact,fw</code>, report for display only.</p>
+<blockquote>
+<p><strong>Fail-safe behaviour the firmware does NOT have to
+produce.</strong> Loss of a channel rail tristates that channel&#39;s buffer
+while the other channel holds (HFT = 1). The firmware&#39;s role on a rail
+fault is <strong>detection and annunciation</strong>, not actuation. The
+external supervisor remains the <strong>hardware</strong> undervoltage
+backstop and is <strong>not</strong> claimed as a firmware
+diagnostic.</p>
+</blockquote>
+<hr />
+<h3 id="36-consolidated-du--dd-mapping--concept-level-input-to-the-fmeda">3.6
+Consolidated DU → DD mapping — concept-level input to the FMEDA</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-035</th>
+<th>Name</th>
+<th>Consolidated DU → DD Mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-009, DIAG-001…DIAG-014</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>This table is the concept-level input to [D1]. It is not a
+diagnostic-coverage claim: no DC value is asserted here, and none may be
+asserted before Gate 2.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Target block</th>
+<th>DU failure mode</th>
+<th>Firmware diagnostic</th>
+<th>Active in</th>
+<th>Interval class</th>
+<th>Reaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opto input stage A</td>
+<td>Stuck output / CTR loss</td>
+<td>Test loop A (§3.2)</td>
+<td>Self-test + online</td>
+<td>Class B, DTI</td>
+<td>Latch opto-A fault</td>
+</tr>
+<tr>
+<td>Opto input stage B</td>
+<td>Stuck output / CTR loss</td>
+<td>Test loop B, independent</td>
+<td>Self-test + online</td>
+<td>Class B, DTI</td>
+<td>Latch opto-B fault</td>
+</tr>
+<tr>
+<td>STO input wiring</td>
+<td>Open circuit / broken wire / loss of 24 V</td>
+<td>Inherent (fail-safe input) <strong>+</strong> consistency for
+single-channel loss</td>
+<td>Continuous</td>
+<td>Class B, mismatch window</td>
+<td>Demand (both) or latch discrepancy (one)</td>
+</tr>
+<tr>
+<td>Channel enable</td>
+<td>Stuck-allow</td>
+<td>Channel consistency (§3.3) — <strong>indirect</strong>, the enable
+is not readable</td>
+<td>Continuous</td>
+<td>Class B, ≤ 1 s</td>
+<td>Latch discrepancy fault</td>
+</tr>
+<tr>
+<td>Output buffer</td>
+<td>Output-enable stuck-enabled / package stuck-active</td>
+<td>Online buffer test <strong>+</strong> demand-time no-PWM
+verification (§3.4)</td>
+<td>Self-test + online + <strong>every demand</strong></td>
+<td>Class B, DTI + demand</td>
+<td>Latch buffer fault</td>
+</tr>
+<tr>
+<td>Output buffer</td>
+<td><strong>Per-bit</strong> output stuck-active</td>
+<td><strong>Not firmware-covered</strong> — covered by the second series
+buffer in hardware</td>
+<td>—</td>
+<td>—</td>
+<td>Hardware architecture</td>
+</tr>
+<tr>
+<td>Channel 5 V rails</td>
+<td>Rail out of range</td>
+<td>Digital detector <strong>+</strong> independent analog range,
+cross-checked</td>
+<td>Continuous, <code>T_mon ≤ 20 ms</code></td>
+<td>Class B</td>
+<td>Latch supply fault</td>
+</tr>
+<tr>
+<td>MCU 3.3 V rail</td>
+<td>Rail out of range</td>
+<td>Absolute reference <strong>+</strong> path plausibility (§3.5)</td>
+<td>Continuous</td>
+<td>Class B</td>
+<td>Latch supply fault</td>
+</tr>
+<tr>
+<td>Shared feedback buffer + its rail (<strong>CC1</strong>)</td>
+<td>Shared-element failure</td>
+<td><strong>Indirect only</strong> — both legs implausible, or the rail
+out of range. <strong>HW-FMEDA / DFA cut-set</strong></td>
+<td>Continuous</td>
+<td>Class B (indirect)</td>
+<td>Latch supply / discrepancy fault</td>
+</tr>
+<tr>
+<td>Safety-MCU</td>
+<td>Halt / stuck-pass / timebase drift</td>
+<td>Windowed watchdog + token-conditional refresh + timebase
+cross-measurement</td>
+<td>Continuous</td>
+<td>Stated watchdog max detection time</td>
+<td>Reset via safe defaults</td>
+</tr>
+<tr>
+<td>Safety-MCU</td>
+<td>RAM parity error / CPU lockup / clock-security trip</td>
+<td><strong>No MCU-internal hardware credit.</strong> Handled as loss of
+liveness → watchdog reset → credited pins revert to inputs →
+<strong>external</strong> pull-ups hold the inhibit level</td>
+<td>Continuous</td>
+<td>Stated watchdog max detection time</td>
+<td>Safe defaults on restart; fault latched</td>
+</tr>
+<tr>
+<td>Safety-MCU</td>
+<td>Corrupted pin configuration of a credited signal</td>
+<td><strong>Software readback</strong> against the CRC-protected golden
+image (HC8)</td>
+<td>Self-test + periodic</td>
+<td>Class B, DTI</td>
+<td>Latch configuration fault</td>
+</tr>
+<tr>
+<td>Safety-MCU</td>
+<td>Corrupted configuration / device options</td>
+<td>Configuration CRC + option readback + pin readback</td>
+<td>Self-test + periodic</td>
+<td>Self-test</td>
+<td>Refuse readiness</td>
+</tr>
+<tr>
+<td>Safety-MCU</td>
+<td><strong>Held in reset, unpowered or absent</strong>
+(<strong>CC3</strong>, <strong>CC4</strong>)</td>
+<td><strong>Not firmware-detectable — no credit.</strong> A diagnostic
+layer cannot diagnose its own absence</td>
+<td>—</td>
+<td>—</td>
+<td><strong>None.</strong> All firmware DC is silently lost while the
+condition persists</td>
+</tr>
+<tr>
+<td>Safety-MCU</td>
+<td>Diagnostic repeatedly <strong>aborted, deferred or
+skipped</strong></td>
+<td>Execution-assurance counters and time since last successful
+execution (<code>STO-SC_FW-042</code>)</td>
+<td>Continuous</td>
+<td>Class B, per-diagnostic bound</td>
+<td>Latch stale-diagnostic fault</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Two conditions attach to every detected-fault row
+above.</strong> [D1] cannot book a DU → DD transition without them:</p>
+<ol type="1">
+<li><strong>A detected fault must lead somewhere.</strong> Classifying a
+fault as detected presumes that detection produces either entry to the
+safe state or a bounded repair. At present the torque-off that follows a
+firmware detection has <strong>no credited carrier</strong>
+(<code>STO-SC_FW-040</code>, §10 <strong>H-9</strong>). Until a carrier
+is nominated, [D1] shall either retain a fault-accumulation term for
+these rows, or credit them only for <strong>annunciation and blocked
+re-enable</strong>.</li>
+<li><strong>A diagnostic must actually run.</strong> A detected-fault
+claim presumes execution within the stated interval;
+<code>STO-SC_FW-042</code> is what makes that presumption
+checkable.</li>
+</ol>
+</blockquote>
+<p><strong>Overall coverage argument — structure only, no
+value.</strong> The claimed DC is the weighted combination of the rows
+above, evaluated in [D1]. Three rows deliberately carry
+<strong>no</strong> firmware credit: per-bit buffer stuck-active, the
+shared-feedback cut-set CC1, and the supplementary timer path of HC5.
+Removing those from the claim is what makes the remaining claim
+defensible.</p>
+<hr />
+<h2 id="4-software-design">4. Software Design</h2>
+<h3 id="41-diagnostic-state-machine">4.1 Diagnostic state machine</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-037</th>
+<th>Name</th>
+<th>Diagnostic State Machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-002, S-007, DIAG-003</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; POWER_ON_INIT
+    POWER_ON_INIT --&gt; STARTUP_SELF_TEST : controlled reset cause · outputs safe · MCU self-diag pass
+    POWER_ON_INIT --&gt; DIAGNOSTIC_FAULT : uncontrolled reset · restored latched fault · restart limit
+    STARTUP_SELF_TEST --&gt; READY : all self-test steps pass (500 ms budget)
+    STARTUP_SELF_TEST --&gt; STO_ACTIVE : demand present at power-up · permit-baseline steps deferred
+    STARTUP_SELF_TEST --&gt; DIAGNOSTIC_FAULT : executed step fails · or Tdefer_max expires
+    READY --&gt; DRIVE_RUNNING : external authorization edge + no fault + no deferral
+    READY --&gt; STO_ACTIVE : STO demand (10 ms qualified)
+    READY --&gt; DIAGNOSTIC_FAULT : online diagnostic fault
+    DRIVE_RUNNING --&gt; STO_ACTIVE : STO demand (10 ms qualified)
+    DRIVE_RUNNING --&gt; DIAGNOSTIC_FAULT : consistency · supply · watchdog · stale diagnostic
+    STO_ACTIVE --&gt; STARTUP_SELF_TEST : demand released while deferred steps are outstanding
+    STO_ACTIVE --&gt; READY : controlled re-enable + diagnostics pass
+    STO_ACTIVE --&gt; DIAGNOSTIC_FAULT : PWM still observed at the buffer within T_verify_demand
+    DIAGNOSTIC_FAULT --&gt; POWER_ON_INIT : controlled reset + authorization + safe preconditions</pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>PWM permission</th>
+<th>Cyclic action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POWER_ON_INIT</code></td>
+<td>Disabled</td>
+<td>Safe defaults <strong>first</strong>; reset-cause read and clear;
+peripheral init; option and pin readback; MCU self-diagnostics</td>
+</tr>
+<tr>
+<td><code>STARTUP_SELF_TEST</code></td>
+<td>Disabled</td>
+<td>Both test loops; supply check; buffer test — within the <strong>500
+ms</strong> budget. Permit-baseline steps <strong>deferred</strong> if a
+demand is present</td>
+</tr>
+<tr>
+<td><code>READY</code></td>
+<td>Drive-state gated</td>
+<td>Full online schedule</td>
+</tr>
+<tr>
+<td><code>DRIVE_RUNNING</code></td>
+<td>Enabled if all enables permit</td>
+<td>Full online schedule</td>
+</tr>
+<tr>
+<td><code>STO_ACTIVE</code></td>
+<td>Disabled</td>
+<td>Demand-time no-PWM verification; demand-compatible diagnostics;
+deferred steps held pending</td>
+</tr>
+<tr>
+<td><code>DIAGNOSTIC_FAULT</code></td>
+<td>Disabled (latched)</td>
+<td>Hold safe; persist the minimal fault record; publish the event;
+block re-enable</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Output semantics.</strong> The credited output default is
+<strong>inhibit asserted</strong> (fail-to-inhibit). Any diagnostic-OK
+indication means <strong>diagnostic status only — it is not a drive
+enable</strong>. <strong>Clearing the diagnostic latch shall not by
+itself produce an operation permission.</strong> Re-enable requires a
+fresh authorization <strong>edge</strong> (a held level is invalid), and
+<em>fault reset</em> is separate from <em>STO restart</em>.</p>
+</blockquote>
+<blockquote>
+<p><strong>The authorization arrives on a non-safety channel — what that
+is allowed to mean.</strong> It is acceptable <strong>only</strong>
+because of five structural properties, which are design constraints: (1)
+an authorization can only ever <strong>release</strong> an interlock,
+never assert one; (2) it is <strong>necessary but not
+sufficient</strong> — readiness also requires no latched fault, all
+steps executed and passed, no deferral, and the demand released; (3)
+only a fresh <strong>edge</strong> is accepted; (4) key, safe
+preconditions and sequence/CRC checking, with rejected requests counted;
+(5) torque still requires the <strong>hardware</strong> permit.
+<strong>Deliberately not claimed:</strong> no residual-error-rate
+budget, no black/white-channel argument, no safety-communication credit.
+The argument is <strong>consequence-bounding</strong>, not
+integrity-bounding, and it is verified by the negative tests of
+[D2].</p>
+</blockquote>
+<hr />
+<h3 id="42-software-architecture--three-layers-three-flows">4.2 Software
+architecture — three layers, three flows</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-036</th>
+<th>Name</th>
+<th>Software Architecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-001, FFI-001, FFI-002, FFI-003</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The layering mirrors the safety credit.</strong> Layer 1 —
+STO hardware — is the <strong>diagnosed object</strong> and holds the
+credited actuation. Layer 2 — Safety-MCU — is the
+<strong>diagnoser</strong>, credited for diagnostic coverage only, SC 2,
+never in the torque-removal path. Layer 3 — RZ/T2M — is the
+<strong>observer</strong>, outside the STO boundary, non-safety, not
+credited.</p>
+<pre class="mermaid">flowchart TB
+    subgraph L1["Layer 1 — STO hardware · diagnosed objects · credited actuation"]
+        direction LR
+        SUP["Supply monitors"]
+        OPTO["Opto input stages&lt;br/&gt;test loops A / B"]
+        ENA["Channel enable networks"]
+        BUF["Output buffers&lt;br/&gt;primary OE · secondary OE"]
+        BUFT["Buffer-test path"]
+        SUP -. powers .-&gt; OPTO
+        OPTO --&gt; ENA --&gt; BUF
+        BUFT -. diagnoses .-&gt; BUF
+    end
+    subgraph L2["Layer 2 — Safety-MCU · credited diagnostic firmware · SC 2"]
+        direction LR
+        GATE["Admission gate&lt;br/&gt;config CRC · options · reset cause"]
+        ACQ["Acquisition&lt;br/&gt;per-input filtering"]
+        ENG["Diagnostic engines A/B&lt;br/&gt;consistency · supply · buffer"]
+        TOK["Completion token set&lt;br/&gt;sole evidence path"]
+        SM["Diagnostic state machine"]
+        LATCH["Fault latch&lt;br/&gt;not self-clearing"]
+        OUT["Output driver&lt;br/&gt;safe defaults first"]
+        WDG["Windowed watchdog&lt;br/&gt;token-fed refresh"]
+        GATE --&gt; SM
+        ACQ --&gt; ENG --&gt; TOK --&gt; SM --&gt; LATCH --&gt; OUT
+        TOK --&gt; WDG
+        WDG -. "reset re-enters via safe defaults" .-&gt; OUT
+    end
+    subgraph L3["Layer 3 — RZ/T2M · outside the boundary · non-safety"]
+        direction LR
+        DISP["Status display · fault history"]
+        CMD["Re-enable and fault-reset requests&lt;br/&gt;permissive only · never a credited value"]
+    end
+    L1 == "F1 · sense and feedback — credited DC input" ==&gt; L2
+    L2 -- "F2 · additive inhibit only — NOT the credited actuation" --&gt; L1
+    L2 -- "F3 · status report — not credited" --&gt; L3
+    L1 ~~~ L2
+    L2 ~~~ L3
+    classDef hw fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef ns fill:#f4f6f8,stroke:#8a97a5,color:#333;
+    class SUP,OPTO,ENA,BUF,BUFT hw;
+    class GATE,ACQ,ENG,TOK,SM,LATCH,OUT,WDG sw;
+    class DISP,CMD ns;</pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Flow</th>
+<th>Direction</th>
+<th>Content</th>
+<th>Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1</strong></td>
+<td>L1 → L2</td>
+<td>Channel observations (carrying <strong>both</strong> test response
+and real demand), buffer-test returns, supply monitors, arbitration
+state (read-only)</td>
+<td><strong>Credited DC input</strong></td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>L2 → L1</td>
+<td>Additive inhibit to the secondary output-enable — the
+<strong>only</strong> physical credited outputs</td>
+<td><strong>Additive inhibit only</strong>; not required and not
+credited for reaching the safe state</td>
+</tr>
+<tr>
+<td><strong>F3</strong></td>
+<td>L2 → L3</td>
+<td>Diagnostic status, fault events, history, maintenance counters —
+<strong>master-polled</strong></td>
+<td><strong>Non-safety</strong>; no liveness or DC credit</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>There is no fourth flow, and that is a decision — not an
+omission.</strong> An earlier issue carried a flow <strong>F4</strong>
+(L3 → L2) delivering the commissioning-time configuration item
+<code>Treact,cfg</code>. <strong>That item and that flow are
+deleted</strong> (§4.6). The consequence is architecturally significant:
+<strong>no data originating outside the safety boundary is an input to
+any credited decision.</strong> The re-enable and fault-reset requests
+that still arrive from Layer 3 are <strong>permissive-only
+events</strong> that can release an interlock but never assert one,
+never carry a value, and are necessary but never sufficient.</p>
+</blockquote>
+<p><strong>Two structural rules constitute the stuck-pass
+defence:</strong> (1) nothing reaches the state machine or the watchdog
+except through the <strong>completion-token set</strong> — a plain
+boolean «PASS» is not an accepted interface; (2) the watchdog is fed by
+<strong>tokens</strong>, not by the state machine, so a state machine
+stuck in a «healthy» loop cannot keep the watchdog alive.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admission gate</td>
+<td>Startup integrity before readiness: configuration CRC, option
+readback, MCU self-diagnostics, reset-cause qualification</td>
+</tr>
+<tr>
+<td>Acquisition</td>
+<td>Sample all F1 inputs at the base period; apply
+<strong>per-input</strong> filtering — never a single uniform
+debounce</td>
+</tr>
+<tr>
+<td>Diagnostic engines A/B</td>
+<td>Two independent engines with diverse timing and fully separate
+state, counters and results; consistency; supply cross-plausibility</td>
+</tr>
+<tr>
+<td>Completion token set</td>
+<td>Per-module, time-bounded evidence; the <strong>sole</strong> path to
+state machine and watchdog</td>
+</tr>
+<tr>
+<td>Diagnostic state machine</td>
+<td>§4.1 states and transitions; holds decisions, never raw
+evidence</td>
+</tr>
+<tr>
+<td>Fault latch</td>
+<td>Latches confirmed faults; not clearable by software alone;
+<strong>direct edge to the output driver</strong>, so the safe state
+does not depend on the state machine continuing to run</td>
+</tr>
+<tr>
+<td>Output driver</td>
+<td>The <strong>only</strong> block driving credited outputs; applies
+safe defaults before communication, stimulus or state-machine
+execution</td>
+</tr>
+<tr>
+<td>Windowed watchdog</td>
+<td>Refresh only on a fresh, complete token set</td>
+</tr>
+<tr>
+<td>Status reporting</td>
+<td>Register image — <strong>non-safety, not credited</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Software classification:</strong> the admission gate,
+acquisition, engines, token set, state machine, latch, output driver and
+watchdog strategy are <strong>credited (SC 2)</strong>; platform and
+low-level drivers are <strong>supporting</strong>, with tool and library
+evidence per SC 2; the status-reporting layer is
+<strong>non-safety</strong>; the re-enable authorization policy and
+drive-state gating are <strong>supporting</strong> and must not weaken
+safe defaults.</p>
+<hr />
+<h3 id="43-clock-self-test-sequence-and-runtime-schedule">4.3 Clock,
+self-test sequence and runtime schedule</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-023</th>
+<th>Name</th>
+<th>Clock, Self-Test Sequence and Runtime Schedule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-013, DIAG-003, DIAG-001, NS-005</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System clock</td>
+<td><strong>48 MHz</strong> crystal, clock security enabled</td>
+<td>All worst-case execution results are established at this
+frequency</td>
+</tr>
+<tr>
+<td>Base period</td>
+<td><strong>62.5 µs</strong> (16 kHz)</td>
+<td>Gives ≥ 16 samples per 1 ms — enough for n-out-of-m confirmation
+even at the tightest interval</td>
+</tr>
+<tr>
+<td>Per-tick budget</td>
+<td><strong>3000 CPU cycles</strong>; credited cyclic task including
+interrupt preemption <strong>≤ 60 %</strong></td>
+<td>Headroom for jitter and worst-case interrupt nesting.
+<strong>Verified by measurement on target, never by
+estimate</strong></td>
+</tr>
+<tr>
+<td>Fault confirmation</td>
+<td><strong>n-out-of-m</strong> over consecutive samples; candidate
+12-of-16 within a <strong>1 ms</strong> window</td>
+<td>A disturbance shorter than the window cannot latch a false fault; a
+real fault confirms within ≤ 1 ms — needed in the servo EMC
+environment</td>
+</tr>
+<tr>
+<td>Watchdog clock</td>
+<td>Independent low-speed oscillator</td>
+<td>Keeps counting if the system clock stops</td>
+</tr>
+<tr>
+<td>Diverse reference</td>
+<td>Internal high-speed oscillator</td>
+<td>Clock-security fallback and reference for the timebase
+cross-measurement</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>The budget is an allocation, not a demonstration.</strong>
+The per-tick cycle budget and the total memory footprint of the credited
+core are <strong>asserted here and not yet demonstrated</strong> (§10
+<strong>S-6</strong>, entry condition of Gate 3). If the budget cannot
+be met the response is <strong>not</strong> to reduce the diagnostic set
+silently: it is to reduce the claimed DC in [D1], to raise the base
+period with a corresponding interval change, or to raise a hardware
+change request — in that order, each with an impact analysis.</p>
+</blockquote>
+<p><strong>Self-test sequence — total budget ≤ 500 ms, outputs safe for
+the whole window:</strong></p>
+<pre class="mermaid">flowchart LR
+    P0["0 · Safe defaults"] --&gt; P1["1 · Reset cause&lt;br/&gt;read · clear · qualify"]
+    P1 --&gt; P2["2 · MCU self-diagnostics&lt;br/&gt;CPU · RAM · CRC unit"]
+    P2 --&gt; P3["3 · Configuration CRC"]
+    P3 --&gt; P4["4 · Device option readback"]
+    P4 --&gt; P5["5 · Pin-configuration readback&lt;br/&gt;remap · arbitration input-only"]
+    P5 --&gt; P6["6 · Supply check&lt;br/&gt;digital + analog + reference"]
+    P6 --&gt; P7["7 · Test loop A"]
+    P7 --&gt; P8["8 · Test loop B"]
+    P8 --&gt; P9["9 · Buffer test A / B"]
+    P9 --&gt; P10{"all executed steps pass?"}
+    P10 -- yes --&gt; RDY["READY"]
+    P10 -- no --&gt; FLT["DIAGNOSTIC_FAULT&lt;br/&gt;latched"]
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef ok fill:#e7f4ea,stroke:#2e7d46,color:#12351f;
+    classDef bad fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    class P0,P1,P2,P3,P4,P5,P6,P7,P8,P9 sw;
+    class RDY ok;
+    class FLT bad;</pre>
+<p>Steps 0–5 are the <strong>admission gate</strong>: they establish
+that the firmware is running the intended configuration on the intended
+device before any stimulus is applied. <strong>Steps 7 and 8 are
+permit-baseline-dependent</strong> — if a qualified demand is present
+they are <strong>DEFERRED, not failed</strong>. The 500 ms budget
+applies to the steps actually executed.</p>
+<p><strong>Runtime schedule (online in the ready and running
+states):</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Slice</th>
+<th>Period</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input acquisition + per-input filtering</td>
+<td>every <strong>62.5 µs</strong> tick</td>
+<td>All F1 inputs</td>
+</tr>
+<tr>
+<td>Channel consistency evaluation</td>
+<td>every tick, with the mismatch timer</td>
+<td><code>Tmismatch_max</code> ≤ 1 s</td>
+</tr>
+<tr>
+<td>Supply monitors (digital events + analog)</td>
+<td><code>T_mon ≤ 20 ms</code></td>
+<td>Both parts of the MCU-rail check</td>
+</tr>
+<tr>
+<td>Opto test loops A and B</td>
+<td>inside the DTI, <strong>diverse phase</strong></td>
+<td>pulse ≈ 200 µs candidate, <strong>≤ 1 ms</strong></td>
+</tr>
+<tr>
+<td>Buffer test A / B</td>
+<td>validated non-interrupting window; every enable/disable cycle; ≥
+1×/day; plus online periodic</td>
+<td>pulse &lt; bridge minimum dead time</td>
+</tr>
+<tr>
+<td>Demand-time no-PWM verification</td>
+<td>on <strong>every</strong> STO demand</td>
+<td>within <code>T_verify,demand</code></td>
+</tr>
+<tr>
+<td>Timebase cross-measurement</td>
+<td>every cycle</td>
+<td>token withheld on implausibility</td>
+</tr>
+<tr>
+<td>Configuration and pin readback</td>
+<td>background, periodic</td>
+<td>mismatch = confirmed fault</td>
+</tr>
+<tr>
+<td><strong>Execution assurance</strong> counters and bounds</td>
+<td>counters every tick; bounds every cycle</td>
+<td>a bound exceeded is a confirmed fault</td>
+</tr>
+<tr>
+<td>Watchdog refresh</td>
+<td>inside the watchdog window</td>
+<td><strong>only</strong> on a fresh complete token set</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="44-timing-classes-a-b-c-and-the-separation-rules">4.4 Timing
+classes A, B, C and the separation rules</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-024</th>
+<th>Name</th>
+<th>Timing Classes A, B, C and the Separation Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-005, S-006, S-011, DIAG-001</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Class A — safety-function timing (hardware
+only).</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T_STO_resp,max</code> — system requirement</td>
+<td><strong>≤ 100 ms</strong> over full tolerance, supply and
+temperature range</td>
+<td>Requirement (<code>SRS-HW-S-003</code>)</td>
+</tr>
+<tr>
+<td><strong>Declared</strong> <code>T_STO_resp</code></td>
+<td><strong>100 ms</strong></td>
+<td><strong>Declared to the machine integrator</strong> — the value
+against which stopping performance and safety distances are sized under
+<strong>[N6]</strong></td>
+</tr>
+<tr>
+<td><code>T_STO_resp,typ</code></td>
+<td><strong>30 ms</strong></td>
+<td>Reference only — <strong>never</strong> the declared figure and
+<strong>never</strong> margin</td>
+</tr>
+<tr>
+<td>Worst-case measured maximum</td>
+<td>Not yet measured</td>
+<td><strong>Verification obligation</strong> (§10
+<strong>S-2</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The firmware contributes zero to this budget.</strong>
+Declaring at the requirement limit leaves <strong>zero declared
+margin</strong>; the worst-case measurement must demonstrate ≤ 100 ms
+across the full tolerance corner.</p>
+<p><strong>Class B — diagnostic timing (firmware, DC credit only).
+Declared per group, never as one figure.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Diagnostic group</th>
+<th>Detection interval</th>
+<th><strong>Detection + reaction</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Input acquisition, filtering, channel sampling</td>
+<td>1 tick … <code>T_mon</code> ≤ 20 ms</td>
+<td><strong>≤ 30 ms</strong></td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Dark-pulse test loops A and B</td>
+<td><code>DTI</code> 2…100 ms</td>
+<td><strong>≤ 110 ms</strong> at DTI = 100 ms</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Supply monitors</td>
+<td><code>T_mon</code> ≤ 20 ms</td>
+<td><strong>≤ 30 ms</strong></td>
+</tr>
+<tr>
+<td>G4</td>
+<td><strong>Channel consistency</strong></td>
+<td><code>Tmismatch_max</code> = <strong>1 s</strong></td>
+<td><strong>≈ 1.01 s — longest online group</strong></td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Demand-time no-PWM verification</td>
+<td>per demand, window ≈ 150 ms</td>
+<td><strong>≤ 160 ms after each demand</strong></td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Online buffer test</td>
+<td>≥ once per 24 h</td>
+<td><strong>≤ 24 h + 10 ms</strong></td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Image CRC, configuration readback</td>
+<td>background sweep, stated in [D2]</td>
+<td><strong>sweep + 10 ms</strong></td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Windowed watchdog</td>
+<td>stated maximum detection time</td>
+<td><strong>stated max detection time</strong></td>
+</tr>
+<tr>
+<td>G9</td>
+<td>Execution assurance</td>
+<td>per-diagnostic bound</td>
+<td><strong>bound + 10 ms</strong></td>
+</tr>
+<tr>
+<td>G10</td>
+<td><strong>Not covered online — DU residue</strong></td>
+<td><strong>PTI = 5 years</strong></td>
+<td><strong>PTI</strong>; <strong>PTC target ≥ 99 %</strong>, evidence
+in [D1] / [D3]; firmware support is <code>STO-SC_FW-045</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Common reaction component: <strong><code>Treact,fw</code> ≤ 10
+ms</strong>, ending at assertion of the additive inhibit and setting of
+the fault latch — <strong>internal</strong> to the Safety-MCU boundary,
+<strong>not</strong> a torque-off time. Each group carries <strong>its
+own</strong> interval into [D1]. Averaging groups, or applying one
+group&#39;s interval to another group&#39;s failure population, is
+<strong>prohibited</strong>. <strong>G10 is not a detection
+time</strong> — it is the admission that this population is not
+diagnosed online.</p>
+<p><strong>Process safety time.</strong> This concept does
+<strong>not</strong> fix PST. The drive <strong>declares</strong> the
+<strong>longest online group</strong> — currently G4 at ≈ <strong>1.01
+s</strong>. Confirming <strong>longest online group ≤ PST</strong> is a
+<strong>condition of use</strong> in [D3], owned by the machine
+integrator (§10 <strong>S-4</strong>). A shorter declared figure
+requires <code>Tmismatch_max</code> to be reduced, which requires
+<code>Tskew,hw,max</code> first (§10 <strong>S-5</strong>), and shall
+never be obtained by re-labelling.</p>
+<p><strong>Class C — non-interference constraints (no
+credit).</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test pulse vs demand filter</td>
+<td>Bounded at <strong>≤ 1 ms</strong> against the <code>≥ 10 ms</code>
+qualification filter (candidate ≈ 200 µs), <strong>plus</strong> the
+independent structural low-pass argument</td>
+</tr>
+<tr>
+<td>Buffer-test pulse vs torque</td>
+<td>Narrower than the bridge minimum dead time; applied only to unused
+buffer channels</td>
+</tr>
+<tr>
+<td>Test validity</td>
+<td>Response accepted only inside the settling + sampling window;
+observation must return to baseline</td>
+</tr>
+<tr>
+<td>Channel skew</td>
+<td><code>Tskew,hw,max</code> not established (S-5). Acceptance by test:
+<strong>no spurious discrepancy latch</strong> across the tolerance
+corner</td>
+</tr>
+<tr>
+<td>Interrupt event rate</td>
+<td>Bounded per source; exceeding it is itself a confirmed fault</td>
+</tr>
+<tr>
+<td>Cyclic-task headroom</td>
+<td>Credited task ≤ 60 % of the tick, so diagnostics cannot starve each
+other</td>
+</tr>
+<tr>
+<td>Demand-time verification window</td>
+<td><code>T_verify,demand</code> ≥ <code>T_STO_resp,max</code> + skew +
+sampling</td>
+</tr>
+<tr>
+<td>Deferred and aborted executions</td>
+<td>Deferral is permitted, <strong>counted and bounded</strong>.
+<strong>Non-interference may postpone a diagnostic; it may never delete
+it</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules governing all three classes:</strong></p>
+<blockquote>
+<p><strong>No-credit-transfer rule.</strong> No analysis, tuning,
+optimisation or measurement result may transfer timing credit from Class
+A to Class B. Any such transfer re-opens the integrity allocation of
+<code>STO-SC_FW-004</code>, re-classifies the firmware as an
+<strong>actuation channel</strong>, and makes the full EN IEC 61508-2
+processing-element self-test set mandatory.</p>
+</blockquote>
+<blockquote>
+<p><strong>Budget-shortfall rule.</strong> If the <strong>Class
+B</strong> budget cannot be met, the <strong>DC credit is reduced in
+[D1]</strong> — the safety requirement is not relaxed. If the
+<strong>Class A</strong> budget cannot be met, a <strong>hardware change
+request</strong> is raised. Neither class may be closed by borrowing
+margin from the other.</p>
+</blockquote>
+<blockquote>
+<p><strong>The single permitted Class-A → Class-B dependency —
+enumerated so that it stays single.</strong>
+<code>T_verify,demand ≥ T_STO_resp,max + T_skew,obs + T_sample</code>.
+It runs in the direction that makes Class B <strong>more
+permissive</strong>, never Class A faster, and therefore transfers
+<strong>no credit</strong>. <strong>Any further dependency is a
+defect</strong> and shall be raised as a change to this concept, not
+absorbed into the code.</p>
+</blockquote>
+<blockquote>
+<p><strong>Benchmarking is not compliance evidence.</strong> Published
+response figures for comparable drive products depend strongly on where
+each vendor places the measurement boundary. They may be used as
+<strong>non-normative design reference only</strong>.</p>
+</blockquote>
+<hr />
+<h3 id="45-fault-reaction-safe-defaults-and-restart-limitation">4.5
+Fault reaction, safe defaults and restart limitation</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-019</th>
+<th>Name</th>
+<th>Fault Reaction, Safe Defaults and Restart Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-002, S-007, S-024</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fixed fault-reaction order:</strong> (1) <strong>safe
+state</strong> — assert the additive inhibit and set the fault latch
+within <code>Treact,fw ≤ 10 ms</code>; (2) <strong>persist</strong> the
+minimal record — code, reset cause, counter, CRC; (3)
+<strong>publish</strong> the register image for master polling; (4)
+<strong>block re-enable</strong> until authorized reset.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latch</td>
+<td>Not self-clearing; <strong>not clearable by software alone</strong>;
+<strong>direct edge to the output driver</strong>, so the safe state
+does not depend on the state machine continuing to run</td>
+</tr>
+<tr>
+<td>Order</td>
+<td><strong>Safe state first, persistence second</strong> — always</td>
+</tr>
+<tr>
+<td>Interrupt rule</td>
+<td><strong>No non-volatile-memory operation in a fault interrupt
+handler.</strong> The handler is minimal and non-blocking: latch and
+force outputs safe only</td>
+</tr>
+<tr>
+<td>Persistence failure</td>
+<td>Shall not weaken the fault latch or the safe output state</td>
+</tr>
+<tr>
+<td>Detail</td>
+<td>Log structure, wear budget and write-sequence evidence live in the
+detailed design and V&amp;V artifacts, summarised in [D3]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two fault classes — same reaction, different classification
+and different reset path:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Meaning</th>
+<th>Code range and record</th>
+<th>Reset path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ordinary diagnostic fault</strong></td>
+<td>A credited diagnostic of §3 detected a failure; the credited
+hardware path is <strong>not</strong> itself the suspect element</td>
+<td>Ordinary range</td>
+<td>Authorized reset</td>
+</tr>
+<tr>
+<td><strong>SIL-relevant fault</strong> — «STO demanded, torque removal
+not confirmed»</td>
+<td><strong>Context 2</strong> of <code>STO-SC_FW-040</code>, group
+<strong>G5</strong></td>
+<td><strong>Separate, reserved code range and separate record
+entry</strong>, so the two can never be merged in maintenance data or in
+the [D1] booking</td>
+<td><strong>Authorized reset only</strong> — <strong>not</strong>
+clearable by a power cycle, an ordinary fault reset or any non-safety
+command; only by the authorized procedure of [D3], after the cause has
+been investigated</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Safe defaults.</strong> The output driver is the
+<strong>only</strong> block that drives credited outputs. On every
+power-up, reset and watchdog restart it applies safe defaults
+<strong>before</strong> communication, stimulus or state-machine
+execution. Three mechanisms hold the same direction:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mechanism</th>
+<th>Active when</th>
+<th>Credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>External</strong> pull-ups on the additive-inhibit
+outputs</td>
+<td>Whenever the MCU is not driving <strong>and its supply rail is
+present</strong></td>
+<td><strong>Credited within that domain only</strong> — HC5 / CC4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Firmware safe-default write</td>
+<td>First instruction block after reset</td>
+<td><strong>Credited</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Timer idle-state configuration</td>
+<td>As soon as the timer is configured</td>
+<td><strong>Uncredited supplementary</strong> — no coverage figure, no
+reaction time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Restart limitation.</strong></p>
+<pre class="mermaid">flowchart TB
+    R["Reset"] --&gt; RD["Read + clear reset-cause information"]
+    RD --&gt; Q{"Cause?"}
+    Q -- "power-on / brown-out&lt;br/&gt;external reset pin&lt;br/&gt;authorized command" --&gt; N["Normal startup path"]
+    Q -- "watchdog&lt;br/&gt;hard-fault escalation&lt;br/&gt;unexpected software reset" --&gt; U["Uncontrolled reset"]
+    N --&gt; L{"Latched fault restored&lt;br/&gt;from persistent store?"}
+    L -- no --&gt; ST["STARTUP_SELF_TEST"]
+    L -- yes --&gt; DF["DIAGNOSTIC_FAULT"]
+    U --&gt; C["Increment consecutive&lt;br/&gt;uncontrolled-reset counter"]
+    C --&gt; T{"counter &gt; threshold?"}
+    T -- no --&gt; DF
+    T -- yes --&gt; PF["PERMANENT fault&lt;br/&gt;clearable only by the authorized&lt;br/&gt;procedure in the safety manual"]
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef bad fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    class R,RD,N,C,ST sw;
+    class U,DF,PF bad;</pre>
+<p>A previously latched fault is <strong>restored, not cleared</strong>,
+by any reset. This closes the last credible «reset your way out of a
+fault» path.</p>
+<hr />
+<h3 id="46-configuration-integrity-device-options-and-the-fixed-reaction-bound">4.6
+Configuration integrity, device options and the fixed reaction
+bound</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-029</th>
+<th>Name</th>
+<th>Configuration Integrity, Device Options and the Fixed Reaction
+Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-022, FFI-003</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>One dataset, one authority, one CRC.</strong> The dataset
+holds: the signal map, polarities and output-enable active levels; the
+<strong>observation polarity</strong> (open item <strong>H-12</strong>);
+analog thresholds; timing parameters including DTI,
+<code>Tmismatch_max</code>, pulse width, the <strong>dark-pulse settling
+time, sampling validity window, return-to-baseline window and
+diverse-phase offset of the two test loops</strong> (values open — §10
+<strong>S-10e</strong>), confirmation counts,
+<code>T_verify,demand</code>, <code>Tdefer,max</code> and the
+per-diagnostic execution bounds; the self-test step classification; the
+expected device-option image; and the expected <strong>pin-configuration
+image</strong> of every credited pin.</p>
+<p>Properties: <strong>single, centrally managed, compile-time
+generated, read-only, versioned, CRC-protected</strong> — never
+runtime-changeable, never scattered constants. Verified at startup and
+re-verified periodically. On CRC failure or any readback mismatch:
+<strong>safe state and refuse readiness</strong>.</p>
+<blockquote>
+<p><strong>Single authority.</strong> The <strong>numeric
+values</strong> of the device options, including the brown-out level,
+are defined in <strong>exactly one place</strong>: this dataset. [D3]
+states them <strong>by reference</strong> only; a divergent restated
+number is a <strong>document defect</strong> and the dataset
+governs.</p>
+</blockquote>
+<blockquote>
+<p><strong>Alternate-pin-mapping constraint — a safety constraint, not a
+detail.</strong> The device offers a mapping that could route the test
+stimulus onto the observation inputs. It shall remain
+<strong>disabled</strong> and is a verified configuration item. An
+unintended remap would make the test loop observe its own stimulus and
+report <strong>PASS with the opto path completely broken</strong> — a
+false-PASS failure that defeats the primary diagnostic.</p>
+</blockquote>
+<p><strong>The firmware reaction bound is fixed and is not a dataset
+entry.</strong> <code>Treact,fw ≤ 10 ms</code> bounds the interval from
+a <strong>confirmed</strong> fault decision to completion of the
+reaction sequence of §4.5.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where the value lives</td>
+<td>A <strong>compile-time constant</strong> of the credited core, not a
+dataset entry — so there is no load-time value to validate, no range to
+enforce, no stale or CRC-failed value to handle and no invalid-value
+reaction to specify</td>
+</tr>
+<tr>
+<td>Configurability</td>
+<td><strong>None.</strong> Not at commissioning, not over the non-safety
+link, not through the dataset, not through any service interface</td>
+</tr>
+<tr>
+<td>Class</td>
+<td><strong>Class B.</strong> It shall <strong>never</strong> be added
+to, subtracted from or traded against the Class A quantity
+<code>T_STO_resp</code></td>
+</tr>
+<tr>
+<td>Consumer in the design</td>
+<td><code>STO-SC_FW-042</code> uses <code>Treact,fw</code> as the bound
+whose breach is itself a confirmed fault</td>
+</tr>
+<tr>
+<td>Consumer outside</td>
+<td>[D3], as a <strong>fixed product characteristic</strong> —
+explicitly not settable</td>
+</tr>
+<tr>
+<td>Architectural consequence</td>
+<td><strong>No configuration value crosses from the non-safety domain
+into the credited layer</strong> (§4.2)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Revision note — decision of 2026-08-06.</strong> An earlier
+issue defined a commissioning-time configuration item
+<strong><code>Treact,cfg</code></strong>, range-checked at load time and
+delivered over flow <strong>F4</strong> from the non-safety layer.
+<strong>That item and that flow are deleted</strong> and are not
+reintroduced under another name. A settable bound would have been a
+value originating outside the safety boundary on which a credited timing
+decision depends — requiring range checking, CRC protection, staleness
+handling and its own negative tests, all to permit a value that can only
+ever be equal to or tighter than the fixed bound the firmware already
+guarantees. Deleting it removes the mechanism together with every
+failure mode it carried, and the safety function loses nothing.</p>
+</blockquote>
+<hr />
+<h3 id="47-detection-to-torque-off-carrier-and-its-credit-status">4.7
+Detection-to-torque-off carrier and its credit status</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-040</th>
+<th>Name</th>
+<th>Detection-to-Torque-Off Carrier and Its Credit Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-029, S-006, S-015</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The problem in one sentence.</strong>
+<code>STO-SRS_FW-S-006</code> allocates the detection-and-reaction
+obligation to the <strong>additive inhibit</strong>, while
+<code>STO-SRS_FW-S-015</code> states that the additive inhibit is
+<strong>not a guaranteed-available mechanism</strong> and takes
+<strong>no credit</strong> for it. <strong>A requirement whose only
+named carrier is explicitly uncredited has, in effect, no credited
+carrier.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Candidate carrier</th>
+<th>What it is</th>
+<th>Availability</th>
+<th>Credit today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> — Additive inhibit to the secondary
+output-enable</td>
+<td>Firmware disables the buffer through a path separate from the
+demand-path enable network</td>
+<td><strong>Build-variant dependent</strong> (§10
+<strong>H-4</strong>)</td>
+<td><strong>None claimed</strong></td>
+</tr>
+<tr>
+<td><strong>B</strong> — Drive stop via the non-safety report</td>
+<td>Fault published; the RZ/T2M is expected to stop</td>
+<td>RZ/T2M is <strong>QM</strong>; the link is
+<strong>non-safety</strong></td>
+<td><strong>None — and none is claimable</strong></td>
+</tr>
+<tr>
+<td><strong>C</strong> — Watchdog reset of the Safety-MCU</td>
+<td>Credited pins return to inputs; the pull-ups reassert the
+inhibit</td>
+<td>Only for fault classes that stop the token set</td>
+<td>Credited <strong>only</strong> for CPU halt / runaway</td>
+</tr>
+<tr>
+<td><strong>D</strong> — Hardware demand path</td>
+<td>Independent of the firmware entirely</td>
+<td>Always</td>
+<td>Credited — but it answers a <strong>demand</strong>, not a
+<strong>detection</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two detection contexts, analysed separately.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Situation</th>
+<th>Element under suspicion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Context 1</strong></td>
+<td>A diagnostic detects a dangerous fault <strong>while no STO demand
+is present</strong></td>
+<td>A diagnosed hardware block, or the Safety-MCU itself</td>
+</tr>
+<tr>
+<td><strong>Context 2</strong></td>
+<td>An STO demand <strong>is</strong> present and the demand-time
+verification of §3.4 mechanism 2 did <strong>not</strong> confirm torque
+removal (group <strong>G5</strong>)</td>
+<td><strong>The credited hardware demand path — carrier D
+itself</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>The honest statement — Context 1.</strong> For a detection
+occurring while <strong>no</strong> demand is present, this design
+currently has <strong>no carrier with safety credit</strong> that
+removes torque. What the firmware <strong>is</strong> credited for is
+exactly what invariant I-2 says: <strong>revealing</strong> the fault
+and <strong>blocking unsafe re-enable</strong>.</p>
+<p><strong>The honest statement — Context 2.</strong> When a demand
+<strong>is</strong> present and removal is not confirmed, the position
+is <strong>worse, not better</strong>: carrier <strong>D</strong>, the
+only credited one, is the element whose behaviour was not confirmed.
+Carriers A, B and C <strong>do not acquire credit</strong> merely
+because D is suspect. <strong>The firmware therefore claims nothing
+additional in Context 2</strong> — it reveals, latches, annunciates
+distinctly and blocks re-enable, exactly as in Context 1.</p>
+</blockquote>
+<p><strong>Context 2 — what the observation does and does not
+establish.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the observation prove torque is still present?</td>
+<td><strong>No.</strong> It proves the <strong>high-impedance evidence
+was not observed within <code>T_verify,demand</code></strong>. The
+firmware never reads torque and never reads the buffer outputs (§3.4
+substitution argument)</td>
+</tr>
+<tr>
+<td>Does it identify which channel failed?</td>
+<td><strong>No.</strong> The buffer-test return is a package-level
+observation and both feedback legs share one buffer
+(<strong>CC1</strong>)</td>
+</tr>
+<tr>
+<td>With HFT = 1, what must have happened for the evidence to be
+absent?</td>
+<td><strong>Either</strong> a failure in <strong>both</strong> channels
+<strong>or</strong> a failure of the <strong>shared observation
+path</strong>. A single-channel failure is answered by the surviving
+channel</td>
+</tr>
+<tr>
+<td>Which of the two shall [D1] assume?</td>
+<td><strong>The conservative one</strong>, until fault injection on one
+channel and on both channels demonstrates the discrimination capability
+([D2])</td>
+</tr>
+<tr>
+<td>May a Cat 3 «single fault detected at or before the next demand»
+argument rest on this observation?</td>
+<td><strong>Not yet.</strong> The argument requires the discrimination
+question above to be answered first (§10 <strong>H-9</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Binding consequences:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Consequence</th>
+<th>Where it binds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>Treact,fw ≤ 10 ms</code> is a <strong>latency to the internal
+reaction</strong>, not a torque-off time</td>
+<td>§4.4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The «no MTTR term for detected faults» policy presumes the drive
+actually stops. Until a credited carrier exists, [D1] shall
+<strong>either</strong> retain a fault-accumulation term for
+firmware-detected faults <strong>or</strong> credit them for
+annunciation and blocked re-enable only</td>
+<td>§3.6, [D1]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>[D3] shall <strong>not</strong> tell the integrator that a
+firmware-detected fault removes torque, <strong>in either
+context</strong></td>
+<td>[D3]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Nominating a credited carrier is a <strong>hardware</strong>
+decision, not a firmware one, <strong>for both contexts</strong></td>
+<td>§10 <strong>H-9</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Context 2 shall be classified as an <strong>independent SIL-relevant
+fault class</strong>, separate in <strong>classification, code range,
+record, annunciation, reset path and [D1] booking</strong>, and
+<strong>authorized-reset-only</strong>. Maintenance and [D1] shall
+<strong>never</strong> merge it with Context 1</td>
+<td>§4.5, [D1], [D3]</td>
+</tr>
+<tr>
+<td>6</td>
+<td>[D1] shall book Context 2 against the <strong>residual
+double-failure / shared-path population</strong>, not the single-failure
+population, and shall state the assumption it carries</td>
+<td>[D1], §10 <strong>H-9</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>[D3] shall state the residual as a <strong>condition of
+use</strong>: the drive can reveal a non-confirmed removal and block
+re-enable, but has <strong>no credited means of its own</strong> to
+remove torque once the credited path has failed. Where the application
+cannot tolerate that, an external means is the machine builder&#39;s
+responsibility</td>
+<td>[D3]</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The <strong>discrimination question is a hardware/architecture
+question</strong> and is an explicit part of <strong>H-9</strong></td>
+<td>§10 <strong>H-9</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verification:</strong> review of [D1] for consequences 2 and
+6 and of [D3] for consequences 3 and 7 is an <strong>entry condition of
+Gate 1</strong>; fault injection holding a buffer output-enable active
+during a demand, on <strong>one</strong> channel and on
+<strong>both</strong>, establishes what Context 2 can distinguish
+([D2]). <strong>This element is not closed by the firmware side
+alone.</strong></p>
+<hr />
+<h3 id="48-operating-scenarios-and-diagnostic-execution-assurance">4.8
+Operating scenarios and diagnostic execution assurance</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-042</th>
+<th>Name</th>
+<th>Operating Scenarios and Diagnostic Execution Assurance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-DIAG-014, DIAG-003, DIAG-009, DIAG-011</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The diagnostic concept behaves differently in each operating
+scenario, including the scenarios in which diagnostics are
+<strong>unavailable</strong>. «Not executed» is not «failed» — every
+such scenario is enumerated here and bounded by the execution-assurance
+mechanism below.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Torque state</th>
+<th>Diagnostics that run</th>
+<th>Unavailable or deferred</th>
+<th>Behaviour on the deferral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S-A — STO not demanded, drive ready or running</strong></td>
+<td>Permitted by the hardware path</td>
+<td>All: both test loops at diverse phase, consistency, supply monitors,
+buffer test in a validated window, configuration readback, liveness,
+execution assurance</td>
+<td>Buffer test whenever no non-interrupting window exists</td>
+<td>Skipped executions <strong>counted</strong>;
+<code>t_since_last_success</code> compared against the per-diagnostic
+bound; exceeding it latches a stale-diagnostic fault</td>
+</tr>
+<tr>
+<td><strong>S-B — STO demanded, transition into the demand</strong></td>
+<td>Removed by hardware within <code>T_STO_resp</code></td>
+<td>Demand qualification (≥ 10 ms filter); a test in progress is
+<strong>aborted and marked invalid, never FAIL</strong>; demand-time
+no-PWM verification starts</td>
+<td>The aborted test execution</td>
+<td>Aborts counted; an abort/skip ratio above threshold is a confirmed
+fault</td>
+</tr>
+<tr>
+<td><strong>S-C — STO demanded and held, short duration</strong></td>
+<td>Removed</td>
+<td>Demand-time no-PWM verification within <code>T_verify,demand</code>;
+supply monitors; consistency; liveness; configuration readback</td>
+<td>Both dark-pulse test loops — they need a <strong>permit
+baseline</strong> to depart from</td>
+<td>Deferred, <strong>not failed</strong>; readiness refused while any
+is outstanding</td>
+</tr>
+<tr>
+<td><strong>S-D — STO demanded and held for a long time</strong></td>
+<td>Removed</td>
+<td>As S-C, continuously</td>
+<td>Both test loops and the buffer test remain unavailable</td>
+<td><code>Tdefer,max</code> is measured in <strong>accumulated permit
+time</strong>, so a continuous demand does <strong>not</strong> consume
+the allowance and does <strong>not</strong> create a spurious fault. The
+deferred condition is <strong>published</strong>. The drive
+<strong>refuses readiness rather than run untested</strong></td>
+</tr>
+<tr>
+<td><strong>S-E — Power-up with a demand already present</strong></td>
+<td>Removed</td>
+<td>All demand-independent self-test steps execute and must pass</td>
+<td>The permit-baseline-dependent self-test steps</td>
+<td>Marked <strong>DEFERRED — not executed and not failed</strong>;
+readiness refused; the deferred steps run when the demand is released,
+bounded by <code>Tdefer,max</code></td>
+</tr>
+<tr>
+<td><strong>S-F — Demand released, returning to permit</strong></td>
+<td>Permitted again after the controlled sequence</td>
+<td>Deferred steps execute <strong>before</strong> readiness is granted;
+normal online schedule resumes</td>
+<td>—</td>
+<td>Readiness requires: no latched fault, all steps executed and passed,
+no deferral outstanding, a fresh authorization
+<strong>edge</strong></td>
+</tr>
+<tr>
+<td><strong>S-G — Confirmed diagnostic fault, no demand
+present</strong></td>
+<td><strong>Not removed by the firmware</strong> — see
+<code>STO-SC_FW-040</code></td>
+<td>Fault latched within <code>Treact,fw</code>; additive inhibit
+asserted; fault persisted; event published; re-enable blocked</td>
+<td>—</td>
+<td>The credited outcome is <strong>fault revelation and blocked
+re-enable</strong>, not torque-off (§10 <strong>H-9</strong>)</td>
+</tr>
+<tr>
+<td><strong>S-H — Safety-MCU held in reset, unpowered or
+absent</strong></td>
+<td>Unaffected — the hardware path is fully operative</td>
+<td><strong>None</strong></td>
+<td><strong>All</strong></td>
+<td><strong>Not detectable inside the boundary.</strong> Outputs stay
+safe; the entire diagnostic layer is silently absent
+(<strong>CC3</strong>, <strong>CC4</strong>, §10 <strong>H-10</strong>).
+A stated precondition of the DC in [D1]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Execution assurance.</strong> Every DC figure in [D1]
+presumes that the diagnostic <strong>actually executed</strong> within
+its stated interval. Four mechanisms legitimately allow a diagnostic not
+to run — an aborted-and-invalid test (§3.2), an unavailable buffer-test
+window (§3.4), a deferred permit-baseline self-test step (S-C…S-E), and
+non-interference deferral (§4.4 Class C). Each is individually correct
+and collectively <strong>unbounded</strong>. The required mechanism, for
+<strong>every</strong> credited diagnostic:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t_since_last_success</code></td>
+<td>Time since the last <strong>successful completion</strong> — not
+since the last attempt</td>
+</tr>
+<tr>
+<td>Bound per diagnostic</td>
+<td>A configured maximum, derived from and <strong>≤</strong> that
+diagnostic&#39;s interval in §4.4, with a stated margin</td>
+</tr>
+<tr>
+<td>Counters</td>
+<td>Attempts, successful completions, aborted-invalid, deferred, skipped
+— monotonic, persisted across resets where the diagnostic spans
+resets</td>
+</tr>
+<tr>
+<td>Reaction on breach</td>
+<td>A confirmed, <strong>latched</strong> fault with the normal reaction
+of §4.5. <strong>Not</strong> a warning and <strong>not</strong> a
+retry</td>
+</tr>
+<tr>
+<td>Reaction on abort-rate breach</td>
+<td>An abort/skip ratio above threshold is likewise a confirmed fault —
+a diagnostic that is usually aborted is a diagnostic that is not
+there</td>
+</tr>
+<tr>
+<td><code>Tdefer,max</code></td>
+<td>Measured in <strong>accumulated permit time</strong>, so a
+continuous demand does not consume it (S-D)</td>
+</tr>
+<tr>
+<td>Annunciation</td>
+<td>Counters and the stale/deferred condition are published, so the
+condition is <strong>visible before</strong> it becomes a fault</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>What this element does not do.</strong> It does not make a
+diagnostic run — it makes the <strong>absence</strong> of a diagnostic
+detectable and bounded. <strong>It adds no DC of its own</strong>; it is
+the precondition that makes the other DC claims admissible. The only
+scenario that cannot be bounded from inside the boundary is
+<strong>S-H</strong>, which is carried as an open item rather than
+presented as covered.</p>
+</blockquote>
+<hr />
+<h3 id="49-proof-test-support-and-the-not-covered-online-population">4.9
+Proof-test support and the not-covered-online population</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-045</th>
+<th>Name</th>
+<th>Proof-Test Support and the Not-Covered-Online Population</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-009, DIAG-001 (group G10)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Group <strong>G10</strong> of §4.4 declares a population that is
+<strong>not covered online</strong> and is booked instead against the
+periodic proof test at <strong>PTI = 5 years</strong>, with a
+<strong>target</strong> proof-test coverage of <strong>≥ 99 %</strong>.
+<code>STO-SRS_FW-S-009</code> obliges the firmware to <em>support</em>
+that test.</p>
+<blockquote>
+<p><strong>Decision of 2026-08-06 — there is no proof-test
+mode.</strong> An earlier issue specified an <strong>authorized,
+authenticated proof-test mode</strong> and a <strong>deterministic
+on-request stimulus interface</strong>. <strong>Both are
+deleted.</strong> The firmware provides <strong>no</strong> privileged,
+service-only or maintenance operating mode of any kind, and
+<strong>no</strong> interface through which an external party can
+command a diagnostic to run. The proof test is executed by the
+<strong>normal power-on self-test</strong> together with the
+hardware-side steps of <code>SRS-HW-S-024</code>, both of which already
+take place in a state where torque is impossible. The firmware&#39;s
+remaining role is <strong>passive record-keeping</strong>.</p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rationale for deleting the mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>A privileged mode is by construction a <strong>second path into the
+credited layer</strong> and a candidate path back toward the permit
+state. Deleting it removes that path rather than defending it with entry
+conditions, authentication and timeouts that would each need their own
+evidence</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>An on-request stimulus interface is a <strong>second stimulus
+path</strong> in parallel with §3.2 / §3.4 / §3.5, needing its own
+non-interference argument, coverage argument and negative tests</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>A mode entered once every <strong>5 years</strong> is a rarely
+exercised code path with correspondingly weak field evidence — exactly
+the class of code an SC 2 lifecycle qualifies least well</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Reusing the power-on self-test means the proof test exercises the
+<strong>same</strong> code that runs on <strong>every</strong> start-up,
+so its correctness is continuously demonstrated in normal service</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>The deleted mode carried authentication, authorization,
+entry-condition, timeout and forced-exit logic. None of it now exists,
+so none of it can fail</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Firmware provision</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>The power-on self-test is the firmware-side proof-test
+vehicle</strong></td>
+<td>[D3] shall specify the proof test as a
+<strong>power-cycle-initiated</strong> sequence; no special command,
+mode or credential is involved. The sequence executed is the ordinary
+POST, unmodified and not parameterised</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>No software path shall bypass, shorten, defer or
+relax</strong> the readiness conditions, the fault latch or the
+re-enable interlock for the purpose of a test</td>
+<td>Any such path would be the privileged mode under another name</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Machine-readable result reporting</strong> — per-step
+pass/fail, timestamps, and the configuration-dataset version and CRC in
+force</td>
+<td>A result without the dataset identity is not evidence</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A persistent record of the last successful
+self-test</strong>, restored across resets and published</td>
+<td>Enables the PTI to be supervised rather than assumed</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Reporting is read-only and observation-only</strong> —
+polled over the non-safety link, never able to command, acknowledge,
+clear or influence anything</td>
+<td>Preserves <code>STO-SC_FW-032</code>: nothing arriving over the link
+is a credited input</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Explicit non-provision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>The firmware <strong>does not perform</strong> the proof test and
+<strong>does not declare</strong> proof-test coverage</td>
+<td>The test is a <strong>procedure</strong> owned by [D3] and the
+hardware side; PTC is an output of [D1]</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The firmware <strong>claims no additional diagnostic
+coverage</strong> for the proof-test occasion</td>
+<td>Crediting the same self-test twice — online as G1 and again as
+proof-test coverage — would double-count</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The firmware <strong>does not enforce the PTI</strong></td>
+<td>It reports elapsed time since the last successful self-test;
+enforcement is a condition of use on the operator</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The firmware provides <strong>no maintenance, service, engineering,
+calibration or test mode</strong></td>
+<td>Stated as a negative requirement so its absence is verifiable rather
+than merely unimplemented</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Non-interference constraint.</strong> Because no mode exists,
+no mode-specific timing behaviour exists either: the proof test runs the
+ordinary start-up path and is governed by the <strong>existing</strong>
+POST bounds (<strong>G1</strong>) with no additional Class C allowance.
+Nothing about the proof-test occasion suspends the execution-assurance
+counters of §4.8.</p>
+<blockquote>
+<p><strong>The gap this element does not close.</strong> The
+<strong>content</strong> of the G10 population and the <strong>coverage
+achieved</strong> by testing it are [D1] and hardware-side outputs. This
+element guarantees only that the firmware makes the test
+<strong>possible, repeatable and recorded</strong>. <strong>PTC ≥ 99 %
+remains a target</strong>, and no proof-test coverage may be asserted
+before Gate 3. <strong>Consequence for [D3]:</strong> the proof-test
+procedure must be written <strong>entirely as a manual and hardware-side
+procedure</strong>.</p>
+</blockquote>
+<p><strong>Verification:</strong> procedure review against [D3]; and a
+<strong>negative test campaign</strong> proving that no command, command
+sequence, timing, pin state or dataset entry over any interface places
+the firmware in a privileged, service or test mode, causes a diagnostic
+to run on request, or permits a latched fault to be left other than by
+the authorized reset path ([D2]).</p>
+<hr />
+<h2 id="5-freedom-from-interference-and-systematic-capability">5.
+Freedom From Interference and Systematic Capability</h2>
+<h3 id="51-ffi-design--structural">5.1 FFI design — structural</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-031</th>
+<th>Name</th>
+<th>Freedom From Interference — Structural</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-FFI-001, FFI-002</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>FFI is achieved <strong>structurally</strong>, not by privilege
+separation on a shared core.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Interference threat</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motion-control application corrupts diagnostic memory</td>
+<td><strong>Impossible</strong> — different silicon, different address
+space</td>
+</tr>
+<tr>
+<td>Motion-control application starves the diagnostic task</td>
+<td><strong>Impossible</strong> — different CPU</td>
+</tr>
+<tr>
+<td>A shared clock failure disables both</td>
+<td>Separate crystal + clock security + independent watchdog oscillator
++ cross-measurement</td>
+</tr>
+<tr>
+<td>A shared supply failure disables both</td>
+<td>Separate rail with its own monitoring; loss of that rail leaves the
+hardware STO path operative</td>
+</tr>
+<tr>
+<td><strong>A shared reset domain disables the Safety-MCU</strong></td>
+<td><strong>Not answered structurally</strong> — §5.2. <strong>This is
+an open gap, not a solved one</strong></td>
+</tr>
+<tr>
+<td>Non-credited code inside the Safety-MCU interferes with credited
+code</td>
+<td>Only the <strong>status-reporting</strong> layer is non-credited;
+bounded worst-case execution time, <strong>static allocation
+only</strong>, <strong>explicit memory ownership</strong>, and a single
+one-directional publication buffer</td>
+</tr>
+<tr>
+<td>Interrupt storm starves the credited cyclic task</td>
+<td>Handlers only record events; decisions in the periodic task;
+<strong>bounded event rate per source</strong>, exceeding it is itself a
+confirmed fault</td>
+</tr>
+<tr>
+<td>Build ambiguity between the Safety-MCU and the external Safety
+PCBA</td>
+<td><strong>Mutually exclusive build variants</strong>; the firmware is
+not written to tolerate both; the variant is a testable case in the
+V&amp;V configuration matrix</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No hardware memory partitioning is required</strong> because
+the Safety-MCU hosts no unrelated application. <strong>This is a design
+constraint, not an observation:</strong> if any additional application
+is ever linked into this binary, the FFI argument collapses and must be
+rebuilt.</p>
+<hr />
+<h3 id="52-reset-domain-independence-and-diagnostic-layer-presence">5.2
+Reset-domain independence and diagnostic-layer presence</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-041</th>
+<th>Name</th>
+<th>Reset-Domain Independence and Diagnostic-Layer Presence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-FFI-006</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>§5.1 establishes independence of <strong>memory, CPU, clock and
+supply</strong>. It does <strong>not</strong> establish independence of
+the <strong>reset domain</strong>: the Safety-MCU reset net is shared
+with the RZ/T2M domain through the board supervisor and is reachable
+from an external connector ([S1]).</p>
+<p><strong>The failure mode.</strong> A QM-side agent — RZ/T2M firmware,
+a supervisor fault, a service tool, a connector fault — can hold the
+Safety-MCU in reset, or reset it repeatedly. While that persists:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Firmware-detectable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every credited diagnostic stops executing</td>
+<td><strong>No</strong> — there is no CPU to notice</td>
+</tr>
+<tr>
+<td>The additive-inhibit outputs are held safe by the external
+pull-ups</td>
+<td>— (the one benign part: <strong>outputs are safe</strong>)</td>
+</tr>
+<tr>
+<td>The persisted reset counter never increments — it requires code
+execution</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>The report image stops updating</td>
+<td>Only by the <strong>QM</strong> RZ/T2M, which carries no credit</td>
+</tr>
+<tr>
+<td>The DC claimed in [D1] is <strong>entirely absent</strong></td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Why this is the serious half.</strong> The <em>outputs</em>
+stay safe — that is not in question. What is lost is the <strong>whole
+diagnostic layer</strong>, silently. Under EN ISO 13849-1 Category 3 the
+single-fault detection required at or before the next demand is
+<strong>not generated at all</strong>, and nothing inside the boundary
+can say so. A restart-counter argument does not help: repeated resets
+are only counted by the code the resets prevent from running.</p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Obligation</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Establish, against [S1], whether any QM-side or externally
+accessible agent can assert the Safety-MCU reset</td>
+<td>Hardware (§10 <strong>H-10</strong>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>If yes, either make the reset <strong>independent</strong> of the QM
+domain, or provide an <strong>out-of-boundary liveness check</strong> —
+an aliveness signal observed by a credited element, not by the
+RZ/T2M</td>
+<td>Hardware</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Until 1 and 2 are resolved, [D1] shall <strong>not</strong> claim
+the firmware DC unconditionally; «Safety-MCU present, powered and out of
+reset» is a <strong>stated precondition</strong></td>
+<td>[D1]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The condition appears in §3.6 as an explicit
+<strong>not-covered</strong> row and in §4.8 as scenario
+<strong>S-H</strong></td>
+<td>This document</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The firmware reports a <strong>reset counter</strong> and
+<strong>uptime</strong> so that an external observer <em>can</em>
+notice, while claiming <strong>no credit</strong> for that
+observation</td>
+<td>Firmware</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>What the firmware cannot promise.</strong> No firmware
+measure can close this. A diagnostic layer cannot diagnose its own
+absence; the observation must come from outside the boundary. This
+element records the gap so it is not mistaken for a covered case — it
+does <strong>not</strong> claim to close it.</p>
+</blockquote>
+<p><strong>Verification:</strong> obligations 1–2 are an <strong>entry
+condition of Gate 2</strong>; obligation 5 is verified by test in
+[D2].</p>
+<hr />
+<h3 id="53-systematic-capability">5.3 Systematic capability</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-030</th>
+<th>Name</th>
+<th>Systematic Capability SC 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-S-010, NS-001</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The diagnostic firmware is developed at <strong>SC 2</strong> per
+[N2]. The one-level reduction relative to the SIL 3 hardware safety
+function applies to this <strong>diagnostic, non-actuation</strong>
+firmware. The supporting rationale — independence of the diagnostic from
+the diagnosed function; a diagnostic-firmware failure does not disable
+the hardware safety function; detection of diagnostic failure by the
+measures of §4.5 and §7 — is recorded in <strong>[A1]</strong> and is
+not re-argued here. The RZ/T2M application code follows internal
+enterprise QM rules only and carries <strong>no</strong> safety
+credit.</p>
+<blockquote>
+<p><strong>[A1] must become a controlled, identifiable
+document.</strong> SC 2 is the <strong>single largest systematic
+concession</strong> in this concept and rests entirely on an acceptance
+recorded elsewhere. Until [A1] has a document ID, an issue number and a
+date (§10 <strong>S-8</strong>), the SC 2 claim is <strong>asserted, not
+evidenced</strong>, and no downstream document may cite it as
+settled.</p>
+</blockquote>
+<blockquote>
+<p><strong>SC 2 does not by itself satisfy EN ISO 13849-1.</strong> PL e
+requires the SRESW measures of EN ISO 13849-1 §4.6.2 / Table 7; the
+mapping is in §8.2 and is <strong>not</strong> implied by the SC 2
+statement.</p>
+</blockquote>
+<blockquote>
+<p><strong>What would void SC 2.</strong> Crediting the firmware with
+any actuation role, or transferring Class A timing credit to Class B,
+re-opens this allocation and mandates the full EN IEC 61508-2
+processing-element self-test set at the hardware SIL.</p>
+</blockquote>
+<hr />
+<h2 id="6-non-safety-status-reporting-link">6. Non-Safety
+Status-Reporting Link</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-032</th>
+<th>Name</th>
+<th>Status Link, Report Image and Wave-2 Provisioning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-FFI-002</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The only other processor in the system is the RZ/T2M. The link is a
+<strong>serial slave interface with the RZ/T2M as master</strong>; the
+Safety-MCU <strong>cannot push events</strong>. Local outputs are safe
+<strong>before</strong> the event becomes visible for polling, so an
+unpolled event is a reporting loss, never a safety loss.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td><strong>Status and fault display, history logging only</strong></td>
+</tr>
+<tr>
+<td>Credit</td>
+<td><strong>None</strong> — no liveness credit, no DC credit, no
+safe-state path</td>
+</tr>
+<tr>
+<td>Decision locality</td>
+<td>Demand qualification, fault confirmation, latching and the additive
+inhibit are <strong>all</strong> taken locally</td>
+</tr>
+<tr>
+<td>Reset / authorization requests</td>
+<td>Accepted <strong>only</strong> with an explicit key
+<strong>and</strong> safe preconditions, subject to the five properties
+of §4.1</td>
+</tr>
+<tr>
+<td>Failure handling</td>
+<td>CRC, sequence and timeout errors counted for maintenance;
+<strong>loss or corruption has no STO safety consequence</strong></td>
+</tr>
+<tr>
+<td>Report image</td>
+<td>Version + type + sequence + length + payload + CRC — this protects
+the <strong>report</strong>, not a safety claim, and <strong>shall never
+be presented as a safety-communication protocol</strong></td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>Current state, active fault codes, per-diagnostic history,
+uncontrolled-reset counter, uptime, maintenance and execution-assurance
+counters, firmware and configuration versions</td>
+</tr>
+<tr>
+<td>Bus sharing</td>
+<td>The reporting net is also driven toward the external Safety PCBA →
+<strong>mutually exclusive build variants</strong>; the variant in force
+is a testable case in the V&amp;V configuration matrix</td>
+</tr>
+<tr>
+<td>Wave-2 signals</td>
+<td>Signals provisioned for the Wave-2 safety card are <strong>not
+used</strong> by Wave-1 firmware; the firmware shall not read, drive or
+depend on them</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Boundary guard.</strong> If a credited safety function is
+ever placed on this link, it re-enters the safety boundary and a full
+safety-communication concept — black/white channel, residual-error-rate
+budget, timeout and fault model, validation — becomes mandatory. That is
+<strong>explicitly excluded</strong> by this design.</p>
+</blockquote>
+<hr />
+<h2 id="7-watchdog-program-flow-and-stuck-pass-defence">7. Watchdog,
+Program Flow and Stuck-Pass Defence</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-027</th>
+<th>Name</th>
+<th>Windowed Watchdog, Program Flow and Loss-of-Control Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-DIAG-012, FFI-001</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Design decision: the watchdog is the independent watchdog in
+window mode.</strong> A second window watchdog is <strong>not</strong>
+part of the concept baseline.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clock</td>
+<td>An <strong>independent low-speed oscillator</strong>, separate from
+the system clock — it keeps counting if the main clock fails, so it
+detects a hung CPU whose clock has died</td>
+</tr>
+<tr>
+<td>Arming</td>
+<td><strong>Hardware-started by device configuration</strong>, verified
+at startup — no software action arms it and software <strong>cannot stop
+it</strong></td>
+</tr>
+<tr>
+<td>Window mode</td>
+<td>A refresh is valid <strong>only</strong> inside the configured
+window. Refreshing <strong>too early</strong> (runaway) or <strong>too
+late</strong> (stall) forces a reset</td>
+</tr>
+<tr>
+<td>Stated detection time</td>
+<td>Derived from the configured window at the <strong>worst-case
+oscillator tolerance in both directions</strong>, and stated as such.
+<strong>Never stated against PST and never described as
+immediate</strong> (value open — §10 <strong>S-10d</strong>)</td>
+</tr>
+<tr>
+<td>Reset path</td>
+<td>Re-enters through <strong>safe defaults and reset-cause
+qualification</strong> — it can never silently clear a latched fault or
+grant readiness</td>
+</tr>
+<tr>
+<td>RZ/T2M</td>
+<td>Not involved in any way</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Oscillator tolerance is a stated limitation, not
+ignored.</strong> The watchdog oscillator is uncalibrated with a wide
+tolerance band, and the window must contain that band, which
+<strong>reduces its sensitivity to moderate drift</strong>. The
+compensating measure is the <strong>timebase cross-measurement</strong>:
+the oscillator period is measured against the system clock each cycle;
+an implausible result <strong>withholds its completion token</strong> →
+the refresh stops → reset to safe. This <strong>addresses</strong> the
+common-cause case «all time windows drift together»; the coverage
+actually achieved against it is established by fault injection,
+<strong>not</strong> by this argument.</p>
+</blockquote>
+<p><strong>Three mechanisms form the stuck-pass defence:</strong></p>
+<p><strong>(1) Token-fed refresh.</strong> Refresh is allowed
+<strong>only</strong> on a fresh, complete <strong>completion-token
+set</strong> from independent diagnostic modules, each token carrying a
+sequence value, an inverted copy and a timestamp. A plain boolean «PASS»
+is <strong>not</strong> an accepted interface, and the <strong>state
+machine never feeds the watchdog</strong>.</p>
+<p><strong>(2) Program-flow supervision.</strong> Sequence and flow
+checkpoints across the cyclic schedule satisfy the [N2] SC 2
+program-flow expectation. A checkpoint out of sequence withholds its
+token.</p>
+<p><strong>(3) Behaviour on loss of CPU control — no vendor hardware
+credit.</strong> The credited chain is: (1) loss of liveness detected by
+the windowed watchdog, hardware-started and not stoppable by software
+(evidence: device-option readback); (2) watchdog expiry resets the MCU
+and the credited pins become inputs driving nothing (evidence: reset pin
+state, verified by test); (3) the <strong>external</strong> pull-ups
+hold the inhibit level (evidence: schematic — outside the MCU); (4) on
+restart, safe defaults are applied before anything else and the fault is
+latched (§4.5).</p>
+<blockquote>
+<p><strong>Detection is bounded by the stated watchdog maximum detection
+time, not immediate.</strong> A runaway CPU that <strong>actively
+drives</strong> a credited pin to the permit level is not covered by the
+pull-up alone — only by steps 1 to 4, within that detection time.
+<strong>No reaction time and no diagnostic coverage are claimed for the
+supplementary timer path</strong>, which is tested for
+<strong>non-interference only</strong>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Coverage is claimed only as fault-injection-substantiated,
+never as «stuck-pass solved».</strong> The fault-injection matrix that
+must substantiate it — stuck refresh, token starvation, frozen
+scheduler, runaway loop, oscillator drift in <strong>both</strong>
+directions, refresh attempted outside the window — is defined in [D2].
+<strong>Until that evidence exists, no coverage figure is attached to
+these mechanisms.</strong> <strong>Escalation trigger:</strong> if the
+substantiated internal coverage proves insufficient, an additional
+<strong>internal diverse</strong> measure — not an inter-processor link
+— shall be added; the trigger point is fixed together with [D1].</p>
+</blockquote>
+<p><strong>Interrupt discipline.</strong> Supply-fault and
+observation-edge handlers <strong>only record an event</strong> and set
+a flag; confirmation, latching and the output decision are taken in the
+periodic task. Each source has a <strong>bounded event rate</strong>;
+exceeding it is itself a confirmed fault and is latched.</p>
+<hr />
+<h2 id="8-measures-to-control-systematic-faults">8. Measures to Control
+Systematic Faults</h2>
+<blockquote>
+<p><strong>Which rating column governs — read this before the
+tables.</strong> The STO <strong>safety function</strong> is SIL 3; the
+<strong>firmware element</strong> covered by this concept is developed
+at <strong>SC 2</strong>. The normative expectation for this element is
+therefore the <strong>SIL 2 column</strong> of EN IEC 61508-2 Tables
+A.15–A.17 and of EN IEC 61508-3 Annex A. The tables below quote the
+<strong>SIL 3 column</strong> deliberately and label it as such. Where a
+measure is rated HR at SIL 3 and applied here, that is <strong>voluntary
+over-fulfilment relative to SC 2</strong>, not evidence that the element
+is SC 3. <strong>No SIL 3 systematic capability may be inferred from
+these tables</strong> — systematic capability is established by the
+whole lifecycle and by [A1]. A measure not applied is judged against the
+<strong>SIL 2</strong> expectation.</p>
+</blockquote>
+<h3 id="81-en-iec-61508-2-tables-a15--a16--a17">8.1 EN IEC 61508-2
+Tables A.15 / A.16 / A.17</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>No.</th>
+<th>Technique / Measure</th>
+<th>Rating — SIL 3 column</th>
+<th>Applied in the LXM18H firmware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A.15</td>
+<td>1</td>
+<td>Observance of guidelines and standards</td>
+<td>HR</td>
+<td><strong>Yes</strong> — [N2] SC 2 lifecycle; MISRA C:2023 subset</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>2</td>
+<td>Project management</td>
+<td>HR</td>
+<td><strong>Yes</strong> — safety plan, ticket-linked commits, review
+gates</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>3</td>
+<td>Documentation</td>
+<td>HR</td>
+<td><strong>Yes</strong> — [SRS], this SC, [D2], [D3]</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>4</td>
+<td>Structured design</td>
+<td>HR</td>
+<td><strong>Yes</strong> — three-layer architecture,
+single-responsibility blocks (§4.2)</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>5</td>
+<td>Use of well-tried components</td>
+<td>HR</td>
+<td><strong>Yes</strong> — platform drivers with confidence-from-use
+evidence; no dynamic constructs</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>6</td>
+<td>Modularisation</td>
+<td>HR</td>
+<td><strong>Yes</strong> — credited core separated from platform and
+reporting layers</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>7</td>
+<td>Computer-aided design tools</td>
+<td>R</td>
+<td><strong>Yes</strong> — static analyser and coverage tooling; tool
+confidence per §9</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>8</td>
+<td>Simulation</td>
+<td>R</td>
+<td><strong>Yes</strong> — timing and fault-injection simulation before
+target tests</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>9</td>
+<td>Inspection / walk-through / design review</td>
+<td>HR</td>
+<td><strong>Yes</strong> — mandatory review of every credited
+module</td>
+</tr>
+<tr>
+<td>A.15</td>
+<td>10</td>
+<td>Semi-formal methods</td>
+<td>HR</td>
+<td><strong>Yes</strong> — state machine, sequence diagrams, truth
+tables</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>1</td>
+<td>Functional testing</td>
+<td>HR</td>
+<td><strong>Yes</strong> — every firmware SRS requirement has at least
+one test case</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>2</td>
+<td>Functional testing under environmental conditions</td>
+<td>HR</td>
+<td><strong>Yes</strong> — temperature and supply-corner tests at 0…+55
+°C, −10 %…+10 %</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>3</td>
+<td>Interference / EMC immunity testing</td>
+<td>HR</td>
+<td><strong>Yes</strong> — n-out-of-m confirmation validated under EMC
+test (CC5)</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>4</td>
+<td>Static analysis</td>
+<td>HR</td>
+<td><strong>Yes</strong> — 100 % Mandatory + Required findings
+resolved</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>5</td>
+<td>Dynamic analysis and testing</td>
+<td>HR</td>
+<td><strong>Yes</strong> — statement + branch coverage on the credited
+core</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>6</td>
+<td>Fault-injection testing</td>
+<td>HR</td>
+<td><strong>Yes</strong> — the fault-injection matrix is the primary DC
+evidence ([D2])</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>7</td>
+<td>Black-box testing</td>
+<td>HR</td>
+<td><strong>Yes</strong> — boundary-value tests for all timing
+parameters</td>
+</tr>
+<tr>
+<td>A.16</td>
+<td>8</td>
+<td>Field experience</td>
+<td>R</td>
+<td>Partial — applies to reused platform drivers only</td>
+</tr>
+<tr>
+<td>A.17</td>
+<td>1</td>
+<td>Operation and maintenance instructions</td>
+<td>HR</td>
+<td><strong>Yes</strong> — [D3]</td>
+</tr>
+<tr>
+<td>A.17</td>
+<td>2</td>
+<td>User friendliness</td>
+<td>HR</td>
+<td><strong>Yes</strong> — fault codes displayed; no silent
+degradation</td>
+</tr>
+<tr>
+<td>A.17</td>
+<td>3</td>
+<td>Maintenance friendliness</td>
+<td>HR</td>
+<td><strong>Yes</strong> — persistent fault history, maintenance
+counters</td>
+</tr>
+<tr>
+<td>A.17</td>
+<td>4</td>
+<td>Limited operation possibilities</td>
+<td>HR</td>
+<td><strong>Yes</strong> — no runtime configuration change; readout
+protection and locked debug; authorized-only fault clear</td>
+</tr>
+<tr>
+<td>A.17</td>
+<td>5</td>
+<td>Operation only by skilled operators</td>
+<td>HR</td>
+<td><strong>Yes</strong> — field-service unlock procedure restricted and
+recorded</td>
+</tr>
+<tr>
+<td>A.17</td>
+<td>6</td>
+<td>Protection against operator mistakes</td>
+<td>HR</td>
+<td><strong>Yes</strong> — clearing the latch never grants enable;
+separate fault-reset and STO-restart actions</td>
+</tr>
+<tr>
+<td>A.17</td>
+<td>7</td>
+<td>Modification protection</td>
+<td>HR</td>
+<td><strong>Yes</strong> — signed and CRC-protected image; update abort
+retains the previous valid image</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-en-iec-61508-3-annex-a-and-the-en-iso-13849-1-sresw-mapping">8.2
+EN IEC 61508-3 Annex A and the EN ISO 13849-1 SRESW mapping</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Technique</th>
+<th>SC 2 expectation</th>
+<th>Applied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A.1</td>
+<td>Software safety requirements specification</td>
+<td>HR — semi-formal</td>
+<td>[SRS], tabular with traceability</td>
+</tr>
+<tr>
+<td>A.2</td>
+<td>Architecture — fault detection, defensive programming,
+structured</td>
+<td>HR</td>
+<td>§4.2; token-based evidence; defensive design throughout</td>
+</tr>
+<tr>
+<td>A.3</td>
+<td>Support tools and language subset</td>
+<td>HR</td>
+<td>MISRA C:2023 subset; tool confidence per §9</td>
+</tr>
+<tr>
+<td>A.4</td>
+<td>Detailed design — structured, modular, no dynamic objects</td>
+<td>HR</td>
+<td>Static allocation, no recursion, bounded worst-case execution
+time</td>
+</tr>
+<tr>
+<td>A.5 / A.6</td>
+<td>Module and integration testing</td>
+<td>HR — functional + black box + fault injection</td>
+<td>[D2]</td>
+</tr>
+<tr>
+<td>A.7</td>
+<td>Safety validation</td>
+<td>HR</td>
+<td>Validation report (separate work product)</td>
+</tr>
+<tr>
+<td>A.8</td>
+<td>Modification</td>
+<td>HR — impact analysis, re-verification, regression</td>
+<td>Configuration management</td>
+</tr>
+<tr>
+<td>A.9</td>
+<td>Verification</td>
+<td>HR</td>
+<td>Static analysis + structural coverage</td>
+</tr>
+<tr>
+<td>A.10</td>
+<td>Functional-safety assessment</td>
+<td>HR</td>
+<td>External assessment; independence per SC 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the SRESW mapping exists.</strong> The product claims
+<strong>both</strong> SIL 3 ([N1]) <strong>and</strong> PL e Cat 3
+([N4]). The table above answers the [N2] side at SC 2. It does
+<strong>not</strong> answer the ISO side: EN ISO 13849-1 §4.6.2 and
+Table 7 state their own SRESW measures, and <strong>there is no
+published equivalence between an IEC 61508 systematic-capability level
+and an ISO 13849-1 SRESW measure set</strong>. Each measure is therefore
+mapped explicitly.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>EN ISO 13849-1 SRESW measure (PL d/e)</th>
+<th>Status</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safety-related software specification incl. functional and timing
+behaviour</td>
+<td><strong>Satisfied</strong></td>
+<td>[SRS]; timing in §4.4</td>
+</tr>
+<tr>
+<td>V-model development lifecycle</td>
+<td><strong>Satisfied</strong></td>
+<td>§9</td>
+</tr>
+<tr>
+<td>Modular and structured design and coding</td>
+<td><strong>Satisfied</strong></td>
+<td>§4.2</td>
+</tr>
+<tr>
+<td>Suitable programming-language subset</td>
+<td><strong>Satisfied</strong></td>
+<td>MISRA C:2023 subset</td>
+</tr>
+<tr>
+<td>Defensive programming</td>
+<td><strong>Satisfied</strong></td>
+<td>§4.5, §4.8, §7, plausibility on every input</td>
+</tr>
+<tr>
+<td>Code review / walk-through with documented results</td>
+<td><strong>Satisfied</strong></td>
+<td>§8.1 A.15 no. 9</td>
+</tr>
+<tr>
+<td>Data-flow and control-flow analysis</td>
+<td><strong>Satisfied</strong></td>
+<td>Program-flow token scheme, §7</td>
+</tr>
+<tr>
+<td>Functional testing incl. <strong>black-box</strong> testing of I/O
+and boundary values</td>
+<td><strong>Satisfied</strong></td>
+<td>§8.1 A.16 nos. 1 and 7; [D2]</td>
+</tr>
+<tr>
+<td>Testing under environmental and fault conditions</td>
+<td><strong>Satisfied</strong></td>
+<td>§8.1 A.16 nos. 2, 3, 6</td>
+</tr>
+<tr>
+<td>Documented configuration management and version identification</td>
+<td><strong>Satisfied</strong></td>
+<td>§9</td>
+</tr>
+<tr>
+<td>Protection against unauthorized modification</td>
+<td><strong>Satisfied</strong></td>
+<td>§8.1 A.17 no. 7</td>
+</tr>
+<tr>
+<td><strong>Separation of safety-related from non-safety-related
+software</strong></td>
+<td><strong>Satisfied structurally</strong></td>
+<td>§5.1 — separate silicon; reporting layer constrained</td>
+</tr>
+<tr>
+<td><strong>Diverse programming or an equivalent measure for PL
+e</strong></td>
+<td><strong>Not applied — justification required</strong></td>
+<td>See below</td>
+</tr>
+<tr>
+<td><strong>Software-based fault detection in the other channel (Cat
+3/4)</strong></td>
+<td><strong>Partly — see limitation</strong></td>
+<td>Two channels diagnosed by one MCU (<strong>CC2</strong>); shared
+feedback leg (<strong>CC1</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>The two entries that are not simply «satisfied».</strong></p>
+<ol type="1">
+<li><strong>Diverse programming.</strong> EN ISO 13849-1 expects
+diversity or an equivalent measure at PL e for SRESW that
+<strong>implements</strong> the safety function. The argument offered
+here is that this firmware <strong>does not implement</strong> the
+safety function — torque removal is pure hardware (invariant I-1) — so
+the SRESW measures apply to a <strong>diagnostic</strong> element. That
+argument is <strong>plausible but not self-evidently accepted</strong>,
+and it is the same argument that supports SC 2. It shall be presented
+to, and confirmed by, the external assessor and recorded in
+<strong>[A1]</strong> (§10 <strong>S-8</strong>). Until then it is an
+<strong>assumption</strong>.</li>
+<li><strong>Single diagnostic MCU for two channels.</strong> The
+Category 3 single-fault-detection requirement is met by the
+<strong>hardware</strong> 1oo2 structure, not by software diversity. The
+CCF score and the β factor this implies are a hardware-side obligation
+carried as §10 <strong>S-7</strong>.</li>
+</ol>
+<p><strong>No PL e SRESW claim shall be presented as complete until
+entry 1 is confirmed in [A1] and the CCF checklist of S-7 is
+scored.</strong></p>
+</blockquote>
+<h3 id="83-en-61800-5-2-product-standard-allocation">8.3 EN 61800-5-2
+product-standard allocation</h3>
+<p><strong>[N3] is the primary certification route for the STO
+function</strong>; [N1] and [N2] are the supporting state of the art,
+and [N4] is the parallel machinery route.</p>
+<blockquote>
+<p><strong>Clause numbers are deliberately not quoted.</strong> The
+controlled edition of [N3] is not yet confirmed (§10
+<strong>S-9</strong>), and no clause number shall be cited from an
+unverified edition. The <strong>clause-reference column is a release
+action of S-9</strong>; the allocation is complete and reviewable
+without it.</p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>EN 61800-5-2 requirement area</th>
+<th>Allocation</th>
+<th>Design element answering it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td><strong>STO function definition and safe state</strong></td>
+<td><strong>Hardware</strong></td>
+<td><code>STO-SC_FW-002</code> boundary and invariant
+<strong>I-1</strong>; <code>STO-SC_FW-007</code></td>
+</tr>
+<tr>
+<td>P2</td>
+<td><strong>Response to the safety-function demand</strong></td>
+<td><strong>Hardware only</strong></td>
+<td><code>STO-SC_FW-024</code> Class A; firmware contributes
+<strong>zero</strong> (invariant I-2)</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><strong>Behaviour on a detected fault</strong> — defined reaction,
+no unintended restart</td>
+<td><strong>Shared</strong></td>
+<td><code>STO-SC_FW-019</code>; <code>STO-SC_FW-040</code> credit
+limits, <strong>both contexts</strong></td>
+</tr>
+<tr>
+<td>P4</td>
+<td><strong>Single-fault behaviour / fault tolerance</strong></td>
+<td><strong>Hardware</strong> (1oo2, HFT = 1, Type B)</td>
+<td><code>STO-SC_FW-004</code></td>
+</tr>
+<tr>
+<td>P5</td>
+<td><strong>Fault detection and diagnostic requirements</strong></td>
+<td><strong>Firmware</strong> — the credited diagnostic layer</td>
+<td><code>STO-SC_FW-009</code>, <code>-011</code>, <code>-014</code>,
+<code>-015</code>, <code>-027</code>, <code>-035</code>,
+<code>-042</code></td>
+</tr>
+<tr>
+<td>P6</td>
+<td><strong>Behaviour on loss or degradation of the supply</strong></td>
+<td><strong>Hardware</strong>, firmware annunciates</td>
+<td><code>STO-SC_FW-015</code>; supply-validity domain of the pull-up
+argument (HC5)</td>
+</tr>
+<tr>
+<td>P7</td>
+<td><strong>Systematic integrity of the implementation</strong></td>
+<td><strong>Shared</strong></td>
+<td><code>STO-SC_FW-030</code> (SC 2), §8.1, §8.2</td>
+</tr>
+<tr>
+<td>P8</td>
+<td><strong>Periodic proof test</strong></td>
+<td><strong>Shared</strong></td>
+<td><code>STO-SC_FW-045</code>; G10 population in §4.4</td>
+</tr>
+<tr>
+<td>P9</td>
+<td><strong>Environmental and EMC withstand</strong></td>
+<td><strong>Hardware</strong>, firmware must not be the weak point</td>
+<td>§8.1 A.16 environmental and fault-condition testing; confirmation
+filtering of §4.3</td>
+</tr>
+<tr>
+<td>P10</td>
+<td><strong>Information for use / safety manual</strong></td>
+<td><strong>Shared</strong></td>
+<td><code>STO-SC_FW-034</code>; delivered through [D3]</td>
+</tr>
+<tr>
+<td>P11</td>
+<td><strong>Marking and declared safety data</strong></td>
+<td><strong>Product level</strong></td>
+<td>Consumes the declared values of <code>STO-SC_FW-024</code>;
+<strong>no achieved value is asserted here</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>P2 and P4 are deliberately hardware-only, and that is an
+architectural decision.</strong> They are the two places where a
+firmware claim would convert this design into a software-implemented
+safety function and void the SC 2 allocation of
+<code>STO-SC_FW-030</code> and the SRESW argument of §8.2. <strong>No
+future issue may reallocate P2 or P4 to firmware without re-opening §8.2
+entry 1 and [A1].</strong></p>
+<p><strong>Where the route is not yet complete:</strong> P8&#39;s coverage
+figure, P4&#39;s β factor and P11&#39;s declared safety data are all [D1]
+outputs; P2&#39;s declared value carries the verification obligation of §10
+<strong>S-2</strong>; and every clause reference depends on
+<strong>S-9</strong>.</p>
+<hr />
+<h2 id="9-evidence-plan">9. Evidence Plan</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Req. No.</th>
+<th>STO-SC_FW-034</th>
+<th>Name</th>
+<th>Development Process and Evidence Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS link</td>
+<td>STO-SRS_FW-NS-001…NS-007, S-022</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lifecycle:</strong> V-model per [N2] at SC 2, with the [N4]
+software measures proportionate to PL e — firmware SRS → firmware SC →
+detailed design → implementation, verified respectively by safety
+validation, system validation, integration test with fault injection,
+and module test with static analysis.</p>
+<p><strong>Evidence expected by the certification body, its owner and
+its status — stated as obligations, not asserted complete:</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Owner</th>
+<th>Status at concept submission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware architecture and STO circuit description</td>
+<td>[H2], [S1]</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>Worst-case measured <code>T_STO_resp</code> against the declared 100
+ms</td>
+<td>Hardware test plan</td>
+<td><strong>To be produced</strong> (S-2)</td>
+</tr>
+<tr>
+<td>Fault-injection matrix substantiating every credited diagnostic</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong> — precondition for any DC value</td>
+</tr>
+<tr>
+<td>Per-group diagnostic timing measurement</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong></td>
+</tr>
+<tr>
+<td>Watchdog refresh-window timing at worst-case oscillator
+tolerance</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong> (S-10d)</td>
+</tr>
+<tr>
+<td>Boundary tests for every configurable timing parameter</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong></td>
+</tr>
+<tr>
+<td>Structural coverage (statement + branch/decision) on the credited
+core</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong></td>
+</tr>
+<tr>
+<td>Requirement-to-test trace closure, bi-directional</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong></td>
+</tr>
+<tr>
+<td>Configuration-matrix test for the build variant in force</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong></td>
+</tr>
+<tr>
+<td>FMEDA with DC, SFF, PFH, MTTF_D and the proof-test analysis</td>
+<td>[D1]</td>
+<td><strong>To be produced</strong> — gated by §10</td>
+</tr>
+<tr>
+<td>CCF / β and the EN ISO 13849-1 Annex F checklist score</td>
+<td>[D1] / hardware</td>
+<td><strong>To be produced</strong> (S-7)</td>
+</tr>
+<tr>
+<td>Compiler, linker and static-analyser confidence-from-use or
+qualification records; frozen tool versions</td>
+<td>Tool file</td>
+<td><strong>To be produced.</strong> <strong>If no certified library or
+compiler is used, no certified-tool claim is made</strong></td>
+</tr>
+<tr>
+<td>Platform driver / library confidence-from-use evidence</td>
+<td>Tool file</td>
+<td><strong>To be produced</strong></td>
+</tr>
+<tr>
+<td>Resource feasibility — per-module worst-case execution time and
+footprint</td>
+<td>[D2]</td>
+<td><strong>To be produced</strong> (S-6)</td>
+</tr>
+<tr>
+<td>Software safety manual with all conditions of use</td>
+<td>[D3]</td>
+<td><strong>To be produced</strong></td>
+</tr>
+<tr>
+<td>Systematic-capability acceptance record</td>
+<td><strong>[A1]</strong></td>
+<td><strong>Not identified</strong> (S-8)</td>
+</tr>
+<tr>
+<td>Controlled EN standards table with confirmed editions</td>
+<td>Standards file</td>
+<td><strong>To be produced</strong> (S-9)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Process obligations:</strong> version control with branching
+and tagging; semantic versioning; ticket-linked commits;
+<strong>bi-directional traceability</strong> SRS ↔︎ SC ↔︎ code ↔︎ test;
+signed and CRC-protected release artifacts; commissioning verification
+of both STO channels individually and simultaneously plus the
+anti-restart and diagnostic-display checks; authorized field-service
+unlock and re-lock, recorded.</p>
+<hr />
+<h2 id="10-open-items-and-closure-gates">10. Open Items and Closure
+Gates</h2>
+<blockquote>
+<p><strong>No DC, PFH, SFF, PTC, β, SIL or PL value may be asserted from
+this document before the items below are closed.</strong> Each item has
+a <strong>single authority</strong>; design documents quote it and do
+not re-derive it.</p>
+</blockquote>
+<h3 id="101-single-authority-per-subject">10.1 Single authority per
+subject</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Single authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SC 2 allocation and the PL e SRESW argument</td>
+<td><strong>[A1]</strong></td>
+</tr>
+<tr>
+<td>STO reaction requirement and <code>T_STO_resp</code></td>
+<td><code>SRS-HW-S-003</code> + hardware analysis work product</td>
+</tr>
+<tr>
+<td>Per-group diagnostic intervals, DC, PFH, PTC and β inputs</td>
+<td><strong>[D1]</strong></td>
+</tr>
+<tr>
+<td>Credited configuration values, including device-option and brown-out
+numbers</td>
+<td>The configuration dataset of §4.6 — [D3] states them by reference
+only</td>
+</tr>
+<tr>
+<td>Pin, net and polarity semantics</td>
+<td><strong>[S1]</strong></td>
+</tr>
+<tr>
+<td>Reset-domain authority over the Safety-MCU</td>
+<td>[S1] + hardware architecture (§5.2)</td>
+</tr>
+<tr>
+<td>The carrier that removes torque after a firmware detection</td>
+<td>Hardware architecture (§4.7, item <strong>H-9</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102-system-inputs">10.2 System inputs</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Required input</th>
+<th>Status</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S-1</strong></td>
+<td>Assumed <strong>maximum STO demand rate</strong></td>
+<td>Mode fixed as <strong>high demand</strong>; the rate itself is not
+supplied</td>
+<td><strong>Open.</strong> A mode classification is not a rate. No DC
+credit can close until a <strong>numerical</strong> rate is supplied;
+until then it is a limit of use in [D3]</td>
+</tr>
+<tr>
+<td><strong>S-2</strong></td>
+<td><strong>Worst-case measured <code>T_STO_resp</code></strong> and its
+tolerance corner</td>
+<td>Declared against <strong>100 ms</strong></td>
+<td><strong>Open.</strong> A <strong>verification obligation</strong>;
+declaring at the limit leaves <strong>zero declared margin</strong></td>
+</tr>
+<tr>
+<td><strong>S-3</strong></td>
+<td>Post-detection handling policy and MTTR</td>
+<td><strong>Stop, torque off, latched</strong>; no degraded
+operation</td>
+<td>Closed on that condition; <strong>reopens</strong> if
+annunciate-and-continue is ever permitted. Subject to §4.7 /
+<strong>H-9</strong></td>
+</tr>
+<tr>
+<td><strong>S-4</strong></td>
+<td><strong>PST</strong> consistent with the machine
+stopping-performance allocation</td>
+<td>The drive <strong>declares</strong> the <strong>longest online
+group</strong> ≈ <strong>1.01 s</strong>; it does not fix PST</td>
+<td><strong>longest online group ≤ PST</strong> is a <strong>condition
+of use</strong> in [D3], owned by the machine integrator. A single
+<code>DTI + Treact,fw</code> figure is not declared</td>
+</tr>
+<tr>
+<td><strong>S-5</strong></td>
+<td>Hardware maximum channel skew <code>Tskew,hw,max</code></td>
+<td><code>Tmismatch_max</code> = <strong>1 s</strong> fixed; skew
+<strong>not established</strong></td>
+<td><strong>Open.</strong> <code>Tskew,hw,max &lt; Tmismatch_max</code>
+is a <strong>V&amp;V acceptance criterion</strong>. No analysis may
+reduce <code>Tmismatch_max</code> below 1 s without first establishing
+the skew</td>
+</tr>
+<tr>
+<td><strong>S-6</strong></td>
+<td><strong>Resource feasibility of the credited core</strong></td>
+<td><strong>None taken.</strong> The budget of §4.3 is an
+<strong>allocation</strong></td>
+<td><strong>Open.</strong> Per-module worst-case execution time and
+footprint estimate required. Shortfall response order: reduce claimed DC
+in [D1]; raise the base period with a corresponding interval change;
+raise a hardware change request. Entry condition of <strong>Gate
+3</strong></td>
+</tr>
+<tr>
+<td><strong>S-7</strong></td>
+<td><strong>CCF analysis</strong> — β for IEC 61508 and the EN ISO
+13849-1 Annex F checklist score</td>
+<td><strong>None taken.</strong> Contributors CC1…CC6 are
+<strong>identified</strong> in §2.3 but <strong>not scored</strong></td>
+<td><strong>Open.</strong> Scoring is a hardware-side obligation.
+<strong>PL e cannot be claimed until the checklist is scored.</strong>
+Entry condition of <strong>Gate 2</strong></td>
+</tr>
+<tr>
+<td><strong>S-8</strong></td>
+<td><strong>Identity and control status of [A1]</strong></td>
+<td><strong>None taken</strong> — no document ID, issue or date</td>
+<td><strong>Open.</strong> The SC 2 allocation and the PL e SRESW
+argument both rest on [A1]; a reference without an identity is not
+evidence. Entry condition of <strong>Gate 3</strong></td>
+</tr>
+<tr>
+<td><strong>S-9</strong></td>
+<td><strong>Controlled EN standards table</strong></td>
+<td>Standards named in §1.3; edition and harmonised status <strong>not
+yet confirmed</strong></td>
+<td><strong>Open.</strong> Each standard shall be confirmed by document
+ID, title, edition/year, amendment status and official harmonised-status
+check before any resubmission package is issued. <strong>The
+clause-reference column of §8.3 is part of this item.</strong> Entry
+condition of <strong>Gate 3</strong></td>
+</tr>
+<tr>
+<td><strong>S-10</strong></td>
+<td><strong>Values, owners and derivations of five safety-relevant
+timing parameters</strong> this concept uses but does not quantify</td>
+<td><strong>None taken</strong></td>
+<td><strong>Open.</strong> Broken down below. Entry condition of
+<strong>Gate 2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Breakdown of S-10.</strong> Each is an input to a stated
+design element and none is resolvable from this document alone.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Parameter</th>
+<th>Used normatively in</th>
+<th>What is missing</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S-10a</strong></td>
+<td><code>T_skew,obs</code> — skew between the demand edge and its
+observable evidence</td>
+<td>§3.4 inequality
+<code>T_verify,demand ≥ T_STO_resp,max + T_skew,obs + T_sample</code></td>
+<td>A value and a derivation. <strong>This is not S-5</strong>: S-5 is
+<code>Tskew,hw,max</code>, the skew <strong>between the two
+channels</strong>, a different quantity with a different failure
+meaning</td>
+<td>Hardware analysis + [D2] measurement</td>
+</tr>
+<tr>
+<td><strong>S-10b</strong></td>
+<td><code>T_sample</code> — observation sampling granularity</td>
+<td>§3.3 and §3.4 parameter sets</td>
+<td>A value derived from the credited task period of §4.3, using the
+<strong>worst case</strong> rather than the nominal</td>
+<td>Firmware, on-target measurement ([D2])</td>
+</tr>
+<tr>
+<td><strong>S-10c</strong></td>
+<td><code>Tdefer,max</code> — maximum <strong>accumulated permit
+time</strong> a deferred self-test step may remain deferred</td>
+<td>§3.2 / §3.4 parameter sets, §4.8 scenarios S-D and S-E</td>
+<td>A value. <strong>The §4.8 derivation rule cannot reach it</strong>,
+because deferred POST steps have no entry in the §4.4 group table; a
+separate derivation basis is required</td>
+<td>Firmware, with the [D1] exposure argument</td>
+</tr>
+<tr>
+<td><strong>S-10d</strong></td>
+<td>Windowed-watchdog <strong>stated maximum detection
+time</strong></td>
+<td>Group <strong>G8</strong> of §4.4, hazard control
+<strong>HC3</strong>, §7</td>
+<td>A value derived from the watchdog window settings and the tolerance
+of the independent low-speed oscillator</td>
+<td>Firmware, watchdog fault-injection measurement ([D2])</td>
+</tr>
+<tr>
+<td><strong>S-10e</strong></td>
+<td><strong>Dark-pulse observation windows</strong> — settling time,
+sampling validity window, return-to-baseline window, diverse-phase
+offset between the two loops</td>
+<td>§3.2 fields 2 and 3: together they <strong>are</strong> the PASS /
+FAIL criterion of the opto input-path diagnostic</td>
+<td>Values and a derivation basis. Today only the <strong>rules</strong>
+are stated. The quantities are configuration-dataset entries with
+<strong>no value and no owner</strong>; the dark-pulse width itself is
+<strong>not</strong> part of this item — it is bounded at <strong>≤ 1
+ms</strong> by §3.2</td>
+<td>Firmware, worst-case-corner measurement ([D2])</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Consequence while S-10 is open.</strong>
+<code>T_verify,demand</code> = <strong>150 ms</strong> and the
+<strong>G5</strong> bound of <strong>160 ms</strong> are
+<strong>provisional</strong> — chosen to satisfy the §3.4 inequality
+under assumed values of S-10a and S-10b. They shall be
+<strong>re-derived, not merely re-checked</strong>, once those values
+exist, and the G5 row of §4.4 updated. <strong>No DC credit for G5 may
+be booked in [D1] before then</strong>, no G8 coverage may be booked
+before S-10d is quantified, and <strong>no G2 coverage may be booked
+before S-10e is quantified</strong> — a PASS criterion whose windows
+have no values cannot be verified by fault injection.</p>
+</blockquote>
+<h3 id="103-hardware-semantics">10.3 Hardware semantics</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Status / what it blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H-1</strong></td>
+<td>Channel-enable / output-enable polarity</td>
+<td><strong>Closed by decision</strong> — <code>SYS-SC-006</code> is
+authoritative. <strong>Residual (hardware documents):</strong> a
+contradicting sentence in <code>SRS-HW-S-019</code> shall be
+corrected</td>
+</tr>
+<tr>
+<td><strong>H-2</strong></td>
+<td>MCU-internal break sources</td>
+<td><strong>Closed by decision</strong> — nothing MCU-internal is
+credited; retained as an uncredited supplementary measure verified for
+non-interference only</td>
+</tr>
+<tr>
+<td><strong>H-3</strong></td>
+<td>Typical response figure</td>
+<td><strong>Closed by decision</strong> — typical 30 ms, declared 100
+ms. <strong>Residual (hardware documents):</strong> superseded figures
+in the hardware proof-test steps shall be corrected</td>
+</tr>
+<tr>
+<td><strong>H-4</strong></td>
+<td><strong>Build variant</strong> in force and the authority the
+external Safety PCBA holds over the firmware outputs</td>
+<td><strong>Open.</strong> Blocks the availability argument of the
+additive inhibit and carrier A of §4.7</td>
+</tr>
+<tr>
+<td><strong>H-5</strong></td>
+<td>Confirmation that no shared element beyond CC1 can mask
+<strong>both</strong> channel diagnostics</td>
+<td><strong>Open.</strong> Blocks the independence argument behind the
+two test loops</td>
+</tr>
+<tr>
+<td><strong>H-6</strong></td>
+<td><strong>Pin-assignment conflict</strong> between [H2] and the [S1]
+netlist for the additive-inhibit outputs</td>
+<td><strong>Firmware position confirmed: this document follows
+[S1].</strong> <strong>Residual (hardware documents):</strong> [H2]
+shall be corrected or the netlist re-confirmed before the baselines are
+frozen together</td>
+</tr>
+<tr>
+<td><strong>H-7</strong></td>
+<td>Output-buffer part number</td>
+<td><strong>Closed by decision.</strong> The substitution argument of
+§3.4 shall be evaluated against the confirmed part&#39;s thresholds and
+tristate behaviour</td>
+</tr>
+<tr>
+<td><strong>H-8</strong></td>
+<td>Hardware configuration-lock register</td>
+<td><strong>Closed by decision: not used.</strong> Configuration
+integrity is a <strong>software readback</strong> (HC8), counted in the
+diagnostic interval, with coverage derived from the readback alone</td>
+</tr>
+<tr>
+<td><strong>H-9</strong></td>
+<td><strong>Which element carries torque-off after a firmware diagnostic
+detection</strong>, and whether it can be credited — <strong>both
+contexts of §4.7</strong></td>
+<td><strong>Open. None is credited today, in either context.</strong>
+For Context 2 the item shall additionally answer: whether the
+observation can <strong>distinguish a single-channel from a
+double-channel failure</strong>; whether any element can be credited
+with removing torque once the credited path has failed; and which
+assumption [D1] carries until fault injection demonstrates the
+discrimination. Blocks the DU → DD booking in §3.6 / [D1]
+<strong>including G5</strong>, the no-MTTR policy of S-3, the Cat 3
+«single fault detected at or before the next demand» argument, and any
+statement in [D3] that a detected fault removes torque. Entry condition
+of <strong>Gate 1</strong></td>
+</tr>
+<tr>
+<td><strong>H-10</strong></td>
+<td><strong>Reset-domain authority over the Safety-MCU</strong> and the
+supply-rail dependency of the pull-ups and OR gates (CC3, CC4)</td>
+<td><strong>Open.</strong> If a QM-side agent can hold the MCU in reset,
+the whole diagnostic layer can be removed silently and undetectably.
+Blocks the unconditional DC claim in [D1]. Entry condition of
+<strong>Gate 2</strong></td>
+</tr>
+<tr>
+<td><strong>H-11</strong></td>
+<td><strong><code>SRS-HW-S-004</code> is cited with more than one
+meaning</strong></td>
+<td><strong>Open.</strong> Every requirement tracing to it inherits the
+ambiguity, so <strong>no such trace may be treated as verified</strong>.
+Blocks requirement-trace closure in [D2]. Entry condition of
+<strong>Gate 1</strong></td>
+</tr>
+<tr>
+<td><strong>H-12</strong></td>
+<td><strong>Electrical level corresponding to «active»</strong> for the
+two channel observations</td>
+<td><strong>Open.</strong> Not covered by H-1. Carried as a
+configuration-dataset item with startup readback. Blocks the consistency
+test cases of [D2]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="104-closure-gates">10.4 Closure gates</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Entry condition</th>
+<th>Releases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gate 1 — allocation freeze</strong></td>
+<td>S-1 numerical demand rate supplied; S-2 worst-case
+<code>T_STO_resp</code> reported and ≤ the declared 100 ms; H-6
+corrected in the hardware documents; <strong>H-9</strong> answered
+<strong>for both contexts</strong> and [D1] / [D3] reviewed against
+§4.7; <strong>H-11</strong> resolved so that every
+<code>SRS-HW-S-004</code> trace has one meaning</td>
+<td>Freezing the Class A / Class B budgets and the FMEDA diagnostic
+input</td>
+</tr>
+<tr>
+<td><strong>Gate 2 — diagnostic-architecture freeze</strong></td>
+<td>H-4 and H-5 closed; the H-3 residual figures corrected;
+<strong>H-10</strong> answered and the mitigation of §5.2 agreed where
+applicable; <strong>H-12</strong> confirmed against [S1];
+<strong>S-7</strong> CCF checklist scored and β established;
+<strong>S-10a–S-10e</strong> quantified with named owners, and
+<code>T_verify,demand</code> and the G5 bound
+<strong>re-derived</strong> from them</td>
+<td>Assigning any DC value; fixing the per-group intervals of §4.4</td>
+</tr>
+<tr>
+<td><strong>Gate 3 — implementation baseline / external-resubmission
+package</strong></td>
+<td>Gates 1 and 2 closed; [D2] issued with the fault-injection matrix,
+timing-boundary tests and trace closure; <strong>S-6</strong> resource
+feasibility within budget; <strong>S-8</strong> [A1] identified as a
+controlled document; <strong>S-9</strong> controlled EN standards table
+issued</td>
+<td>SC 2 implementation and the structural-coverage evidence; a
+resubmission package that no longer depends on unidentified
+evidence</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-traceability--sc-to-srs">11. Traceability — SC to SRS</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>SC element</th>
+<th>Name</th>
+<th>SRS requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STO-SC_FW-002</td>
+<td>Safety boundary, safety function and invariants</td>
+<td>S-001, S-003, S-005, S-006, S-029</td>
+</tr>
+<tr>
+<td>STO-SC_FW-004</td>
+<td>Integrity allocation, operation mode and reliability structure</td>
+<td>S-009, S-010</td>
+</tr>
+<tr>
+<td>STO-SC_FW-005</td>
+<td>Safety-MCU hardware safety foundation</td>
+<td>S-013, DIAG-012</td>
+</tr>
+<tr>
+<td>STO-SC_FW-007</td>
+<td>Diagnosed hardware, observability constraint, credited signal
+allocation</td>
+<td>S-015, S-019, DIAG-011</td>
+</tr>
+<tr>
+<td>STO-SC_FW-009</td>
+<td>Dual test loops; test/demand discrimination</td>
+<td>DIAG-008, DIAG-009</td>
+</tr>
+<tr>
+<td>STO-SC_FW-011</td>
+<td>Channel consistency diagnosis</td>
+<td>DIAG-002</td>
+</tr>
+<tr>
+<td>STO-SC_FW-014</td>
+<td>Output buffer stage and buffer diagnosis</td>
+<td>DIAG-011, S-002</td>
+</tr>
+<tr>
+<td>STO-SC_FW-015</td>
+<td>Rail monitoring</td>
+<td>DIAG-010</td>
+</tr>
+<tr>
+<td>STO-SC_FW-019</td>
+<td>Fault reaction, safe defaults, restart limitation</td>
+<td>S-002, S-007, S-024</td>
+</tr>
+<tr>
+<td>STO-SC_FW-023</td>
+<td>Clock, self-test sequence and runtime schedule</td>
+<td>S-013, DIAG-001, DIAG-003, NS-005</td>
+</tr>
+<tr>
+<td>STO-SC_FW-024</td>
+<td>Timing classes A / B / C and separation rules</td>
+<td>S-005, S-006, S-011, DIAG-001, FFI-003</td>
+</tr>
+<tr>
+<td>STO-SC_FW-027</td>
+<td>Windowed watchdog; program flow; stuck-pass defence</td>
+<td>DIAG-012, FFI-001</td>
+</tr>
+<tr>
+<td>STO-SC_FW-029</td>
+<td>Configuration integrity, device options, fixed reaction bound</td>
+<td>S-022, FFI-003</td>
+</tr>
+<tr>
+<td>STO-SC_FW-030</td>
+<td>Systematic capability SC 2</td>
+<td>S-010, NS-001</td>
+</tr>
+<tr>
+<td>STO-SC_FW-031</td>
+<td>Freedom from interference — structural</td>
+<td>FFI-001, FFI-002</td>
+</tr>
+<tr>
+<td>STO-SC_FW-032</td>
+<td>Non-safety status link, report image, Wave-2 provisioning</td>
+<td>FFI-002</td>
+</tr>
+<tr>
+<td>STO-SC_FW-034</td>
+<td>Development process and evidence plan</td>
+<td>NS-001…NS-007, S-022</td>
+</tr>
+<tr>
+<td>STO-SC_FW-035</td>
+<td>Consolidated DU → DD mapping</td>
+<td>S-009, DIAG-001…DIAG-014</td>
+</tr>
+<tr>
+<td>STO-SC_FW-036</td>
+<td>Software architecture</td>
+<td>S-001, FFI-001, FFI-002, FFI-003</td>
+</tr>
+<tr>
+<td>STO-SC_FW-037</td>
+<td>Diagnostic state machine</td>
+<td>S-002, S-007, DIAG-003</td>
+</tr>
+<tr>
+<td>STO-SC_FW-040</td>
+<td>Detection-to-torque-off carrier and its credit status</td>
+<td>S-029, S-006, S-015</td>
+</tr>
+<tr>
+<td>STO-SC_FW-041</td>
+<td>Reset-domain independence and diagnostic-layer presence</td>
+<td>FFI-006</td>
+</tr>
+<tr>
+<td>STO-SC_FW-042</td>
+<td>Operating scenarios and diagnostic execution assurance</td>
+<td>DIAG-003, DIAG-009, DIAG-011, DIAG-014</td>
+</tr>
+<tr>
+<td>STO-SC_FW-043</td>
+<td>Common-cause failure structure</td>
+<td>S-009, DIAG-008, FFI-006</td>
+</tr>
+<tr>
+<td>STO-SC_FW-045</td>
+<td>Proof-test support and the not-covered-online population</td>
+<td>S-009, DIAG-001 (group G10)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Trace validity caveat.</strong> Every trace to
+<code>SRS-HW-S-004</code> is subject to open item <strong>H-11</strong>
+and shall not be treated as verified until that clause ambiguity is
+resolved.</p>
+</blockquote>
+<hr />
+<p><em>— End of Concept Design Submission —</em></p>
+<div class="docnote">Rendered from <code>LXM18H_STO_SC_FW_V3.0_submission.md</code> on 2026-08-06 13:51 鈥?derived artifact, not a controlled document. The markdown source governs. Diagrams require the mermaid runtime; where it is unavailable the diagram source is shown instead.</div></div></body>
+</html>

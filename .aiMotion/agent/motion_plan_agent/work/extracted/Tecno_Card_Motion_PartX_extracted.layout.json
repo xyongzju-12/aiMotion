@@ -1,0 +1,709 @@
+{
+  "source": "Tecno Card Motion_partX.pptx",
+  "sha256": "f4b2a310f4da4d437ebe6fed65c072682c82989aa6bd7382f36120c4f5c7ab96",
+  "slide_size_inches": [
+    10.0,
+    5.625
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Servo drive NG platform - FPGA",
+      "regions": {
+        "Technology description": {
+          "shape_id": 109586,
+          "text": "FPGA technology for fast current loop to improve current bandwidth, encoder\n\nSigle-axis and multi-axis",
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ]
+        },
+        "Potential applications in BU/LoB offer": {
+          "shape_id": 33,
+          "text": "Cost effective motion drive offer. Single control core solution with highly integrated function including , ΔΣ I/F embedded, EtherCAT embedded.\n\nHigh Performance motion drive offer. Arm core for communication(EtherCAT, OPC UA TSN etc..), application code, FPGA for current loop.\n\nMultiple Axis motion drive offer. Arm core for (EtherCAT, OPC UA TSN etc..), application code, FPGA for current loop of Axis\n\nDrives with multiple protocol requirment",
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ]
+        },
+        "Potential positive impacts on the offer": {
+          "shape_id": 109577,
+          "text": "For customer benefits\n\nReduce customer cost for cost effective motion drive offer\nImprove performance of high-performance drive offer to improve productivity and product quality for customer.\n\nFor Schneider Electric benefits\n\nSupply chain safety. The platform is flexible for second solution\nDesign consistent between motion drive platforms.",
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ]
+        }
+      },
+      "shapes": [
+        {
+          "id": 109570,
+          "name": "Rectangle 2",
+          "type": 1,
+          "bounds_inches": [
+            0.171008,
+            0.399022,
+            5.042584,
+            0.434896
+          ],
+          "text": ""
+        },
+        {
+          "id": 109577,
+          "name": "Rectangle 9",
+          "type": 1,
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ],
+          "text": "For customer benefits\n\nReduce customer cost for cost effective motion drive offer\nImprove performance of high-performance drive offer to improve productivity and product quality for customer.\n\nFor Schneider Electric benefits\n\nSupply chain safety. The platform is flexible for second solution\nDesign consistent between motion drive platforms."
+        },
+        {
+          "id": 109586,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ],
+          "text": "FPGA technology for fast current loop to improve current bandwidth, encoder\n\nSigle-axis and multi-axis"
+        },
+        {
+          "id": 109587,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.593486,
+            1.053823,
+            1.826823,
+            0.281249
+          ],
+          "text": "Technology description"
+        },
+        {
+          "id": 33,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ],
+          "text": "Cost effective motion drive offer. Single control core solution with highly integrated function including , ΔΣ I/F embedded, EtherCAT embedded.\n\nHigh Performance motion drive offer. Arm core for communication(EtherCAT, OPC UA TSN etc..), application code, FPGA for current loop.\n\nMultiple Axis motion drive offer. Arm core for (EtherCAT, OPC UA TSN etc..), application code, FPGA for current loop of Axis\n\nDrives with multiple protocol requirment"
+        },
+        {
+          "id": 34,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.652282,
+            3.564148,
+            2.759085,
+            0.252245
+          ],
+          "text": "Potential applications in BU/LoB offer"
+        },
+        {
+          "id": 37,
+          "name": "Group 14",
+          "type": 6,
+          "bounds_inches": [
+            5.325534,
+            2.972886,
+            2.64974,
+            0.295573
+          ],
+          "text": "Potential positive impacts on the offer"
+        },
+        {
+          "id": 22,
+          "name": "TextBox 21",
+          "type": 17,
+          "bounds_inches": [
+            0.209546,
+            0.301785,
+            4.998786,
+            0.504883
+          ],
+          "text": "Servo drive NG platform - FPGA"
+        },
+        {
+          "id": 5,
+          "name": "Picture 4",
+          "type": 13,
+          "bounds_inches": [
+            5.694174,
+            0.237513,
+            3.200412,
+            2.638486
+          ],
+          "text": ""
+        },
+        {
+          "id": 26,
+          "name": "TextBox 25",
+          "type": 17,
+          "bounds_inches": [
+            8.716577,
+            2.075243,
+            0.493326,
+            0.328174
+          ],
+          "text": "vs."
+        },
+        {
+          "id": 7,
+          "name": "Picture 6",
+          "type": 13,
+          "bounds_inches": [
+            8.926999,
+            1.585667,
+            0.896337,
+            0.680432
+          ],
+          "text": ""
+        },
+        {
+          "id": 8,
+          "name": "Rectangle 7",
+          "type": 1,
+          "bounds_inches": [
+            6.779127,
+            1.677893,
+            0.990291,
+            0.313107
+          ],
+          "text": ""
+        }
+      ],
+      "diagram_shape_ids": [
+        5,
+        26,
+        7,
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "slide": 2,
+      "title": "Multi Axis Platform for Asian-Style Servo Drive",
+      "regions": {
+        "Technology description": {
+          "shape_id": 109586,
+          "text": "Common DC bus. The DC bus is shared among inverter bridges. The DC bus sharing is energy saving because some braking energy can be used to drive other motors.\n\nMulti axis servo drive is specific for some industry applications, therefor its size is compact and cost effective in this applications.",
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            2.43946
+          ]
+        },
+        "Potential applications in BU/LoB offer": {
+          "shape_id": 33,
+          "text": "Motion Drives\nDrives",
+          "bounds_inches": [
+            0.474782,
+            4.063107,
+            4.468315,
+            1.368932
+          ]
+        },
+        "Potential positive impacts on the offer": {
+          "shape_id": 109577,
+          "text": "For customer benefits\nCompact size\nLow cost \n\nFor Schneider Electric benefits\n Gain market share  and build expertise in some specific applications.",
+          "bounds_inches": [
+            5.325534,
+            3.961167,
+            4.318142,
+            1.368932
+          ]
+        }
+      },
+      "shapes": [
+        {
+          "id": 109577,
+          "name": "Rectangle 9",
+          "type": 1,
+          "bounds_inches": [
+            5.325534,
+            3.961167,
+            4.318142,
+            1.368932
+          ],
+          "text": "For customer benefits\nCompact size\nLow cost \n\nFor Schneider Electric benefits\n Gain market share  and build expertise in some specific applications."
+        },
+        {
+          "id": 109586,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            2.43946
+          ],
+          "text": "Common DC bus. The DC bus is shared among inverter bridges. The DC bus sharing is energy saving because some braking energy can be used to drive other motors.\n\nMulti axis servo drive is specific for some industry applications, therefor its size is compact and cost effective in this applications."
+        },
+        {
+          "id": 109587,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.593486,
+            1.053823,
+            1.826823,
+            0.281249
+          ],
+          "text": "Technology description"
+        },
+        {
+          "id": 33,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            4.063107,
+            4.468315,
+            1.368932
+          ],
+          "text": "Motion Drives\nDrives"
+        },
+        {
+          "id": 34,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.593486,
+            3.884537,
+            2.759085,
+            0.252245
+          ],
+          "text": "Potential applications in BU/LoB offer"
+        },
+        {
+          "id": 37,
+          "name": "Group 14",
+          "type": 6,
+          "bounds_inches": [
+            5.32256,
+            3.74932,
+            2.64974,
+            0.295573
+          ],
+          "text": "Potential positive impacts on the offer"
+        },
+        {
+          "id": 22,
+          "name": "TextBox 21",
+          "type": 17,
+          "bounds_inches": [
+            0.125867,
+            0.099477,
+            4.998786,
+            0.908789
+          ],
+          "text": "Multi Axis Platform for Asian-Style Servo Drive"
+        },
+        {
+          "id": 3,
+          "name": "Picture 2",
+          "type": 13,
+          "bounds_inches": [
+            5.977977,
+            0.983022,
+            3.013255,
+            2.562475
+          ],
+          "text": ""
+        }
+      ],
+      "diagram_shape_ids": [
+        3
+      ],
+      "notes": ""
+    },
+    {
+      "slide": 3,
+      "title": "AI tunning",
+      "regions": {
+        "Technology description": {
+          "shape_id": 109586,
+          "text": "",
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ]
+        },
+        "Potential applications in BU/LoB offer": {
+          "shape_id": 33,
+          "text": "",
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ]
+        },
+        "Potential positive impacts on the offer": {
+          "shape_id": 109577,
+          "text": "For customer benefits\n\n\nFor Schneider Electric benefits",
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ]
+        }
+      },
+      "shapes": [
+        {
+          "id": 109577,
+          "name": "Rectangle 9",
+          "type": 1,
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ],
+          "text": "For customer benefits\n\n\nFor Schneider Electric benefits"
+        },
+        {
+          "id": 109586,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ],
+          "text": ""
+        },
+        {
+          "id": 109587,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.593486,
+            1.053823,
+            1.826823,
+            0.281249
+          ],
+          "text": "Technology description"
+        },
+        {
+          "id": 33,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ],
+          "text": ""
+        },
+        {
+          "id": 34,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.652282,
+            3.564148,
+            2.759085,
+            0.252245
+          ],
+          "text": "Potential applications in BU/LoB offer"
+        },
+        {
+          "id": 37,
+          "name": "Group 14",
+          "type": 6,
+          "bounds_inches": [
+            5.325534,
+            2.972886,
+            2.64974,
+            0.295573
+          ],
+          "text": "Potential positive impacts on the offer"
+        },
+        {
+          "id": 22,
+          "name": "TextBox 21",
+          "type": 17,
+          "bounds_inches": [
+            0.39112,
+            0.23362,
+            8.750738,
+            0.504883
+          ],
+          "text": "AI tunning"
+        }
+      ],
+      "diagram_shape_ids": [],
+      "notes": ""
+    },
+    {
+      "slide": 4,
+      "title": "Predictive Maintenance with AI",
+      "regions": {
+        "Technology description": {
+          "shape_id": 109586,
+          "text": "",
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ]
+        },
+        "Potential applications in BU/LoB offer": {
+          "shape_id": 33,
+          "text": "",
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ]
+        },
+        "Potential positive impacts on the offer": {
+          "shape_id": 109577,
+          "text": "For customer benefits\n\n\nFor Schneider Electric benefits",
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ]
+        }
+      },
+      "shapes": [
+        {
+          "id": 109577,
+          "name": "Rectangle 9",
+          "type": 1,
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ],
+          "text": "For customer benefits\n\n\nFor Schneider Electric benefits"
+        },
+        {
+          "id": 109586,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ],
+          "text": ""
+        },
+        {
+          "id": 109587,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.593486,
+            1.053823,
+            1.826823,
+            0.281249
+          ],
+          "text": "Technology description"
+        },
+        {
+          "id": 33,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ],
+          "text": ""
+        },
+        {
+          "id": 34,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.652282,
+            3.564148,
+            2.759085,
+            0.252245
+          ],
+          "text": "Potential applications in BU/LoB offer"
+        },
+        {
+          "id": 37,
+          "name": "Group 14",
+          "type": 6,
+          "bounds_inches": [
+            5.325534,
+            2.972886,
+            2.64974,
+            0.295573
+          ],
+          "text": "Potential positive impacts on the offer"
+        },
+        {
+          "id": 22,
+          "name": "TextBox 21",
+          "type": 17,
+          "bounds_inches": [
+            0.39112,
+            0.23362,
+            8.750738,
+            0.504883
+          ],
+          "text": "Predictive Maintenance with AI"
+        }
+      ],
+      "diagram_shape_ids": [],
+      "notes": ""
+    },
+    {
+      "slide": 5,
+      "title": "LV DC Servo drive with WBG technology",
+      "regions": {
+        "Technology description": {
+          "shape_id": 109586,
+          "text": "",
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ]
+        },
+        "Potential applications in BU/LoB offer": {
+          "shape_id": 33,
+          "text": "",
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ]
+        },
+        "Potential positive impacts on the offer": {
+          "shape_id": 109577,
+          "text": "For customer benefits\n\n\nFor Schneider Electric benefits",
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ]
+        }
+      },
+      "shapes": [
+        {
+          "id": 109577,
+          "name": "Rectangle 9",
+          "type": 1,
+          "bounds_inches": [
+            5.325534,
+            3.159182,
+            4.318142,
+            2.170916
+          ],
+          "text": "For customer benefits\n\n\nFor Schneider Electric benefits"
+        },
+        {
+          "id": 109586,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            1.271598,
+            4.474827,
+            1.939089
+          ],
+          "text": ""
+        },
+        {
+          "id": 109587,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.593486,
+            1.053823,
+            1.826823,
+            0.281249
+          ],
+          "text": "Technology description"
+        },
+        {
+          "id": 33,
+          "name": "Rectangle 18",
+          "type": 1,
+          "bounds_inches": [
+            0.474782,
+            3.723956,
+            4.468315,
+            1.708083
+          ],
+          "text": ""
+        },
+        {
+          "id": 34,
+          "name": "Group 19",
+          "type": 6,
+          "bounds_inches": [
+            0.652282,
+            3.564148,
+            2.759085,
+            0.252245
+          ],
+          "text": "Potential applications in BU/LoB offer"
+        },
+        {
+          "id": 37,
+          "name": "Group 14",
+          "type": 6,
+          "bounds_inches": [
+            5.325534,
+            2.972886,
+            2.64974,
+            0.295573
+          ],
+          "text": "Potential positive impacts on the offer"
+        },
+        {
+          "id": 22,
+          "name": "TextBox 21",
+          "type": 17,
+          "bounds_inches": [
+            0.39112,
+            0.23362,
+            8.750738,
+            0.504883
+          ],
+          "text": "LV DC Servo drive with WBG technology"
+        }
+      ],
+      "diagram_shape_ids": [],
+      "notes": ""
+    }
+  ]
+}

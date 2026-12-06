@@ -1,0 +1,38 @@
+{
+  "frozen_hashes_unchanged": {
+    "v0.1": 38,
+    "v0.2": 41
+  },
+  "requirements": 44,
+  "findings_open": 6,
+  "findings_closed": 0,
+  "human_approvals": 0,
+  "Chinese_audio": "Caption-only, silent timing carrier",
+  "English_audio": "Offline Microsoft Zira narration, native word timings",
+  "full_decode": "Passed for both v3 MP4s",
+  "browser_tests": {
+    "playback_both_languages": "Passed via range-aware local HTTP",
+    "chapter_seek": "Passed",
+    "bilingual_position_retention": {
+      "zh": 45.829564,
+      "en": 45.829564
+    },
+    "desktop_mobile_layout": "Passed",
+    "integrated_browser_file_transport": "Not playable in test tool"
+  },
+  "duration_seconds": 118.066667,
+  "workflow_steps": [
+    "1 Planning",
+    "2 Evidence",
+    "3 Design",
+    "4 Assessment",
+    "5 Revision and Delivery"
+  ],
+  "closing_principle": "Unnumbered Human-in-the-Loop",
+  "requested_viewer_notices": "Removed",
+  "revision": "v3: restore original sequential application logic and feedback loop",
+  "changed_video_shots": [
+    "02"
+  ],
+  "other_segments": "Byte-identical to v2"
+}

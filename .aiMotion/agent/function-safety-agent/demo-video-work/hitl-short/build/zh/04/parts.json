@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "video",
+    "file": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\build\\zh\\04\\transition.mp4",
+    "duration": 0.6
+  },
+  {
+    "kind": "video",
+    "file": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\build\\zh\\04\\recording.mp4",
+    "duration": 2.4
+  },
+  {
+    "kind": "image",
+    "file": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\media\\zh-04-skill.png",
+    "duration": 1.4699999999999998
+  },
+  {
+    "kind": "image",
+    "file": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\media\\zh-04-hardware.png",
+    "duration": 9.463333333333335
+  }
+]

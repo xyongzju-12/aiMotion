@@ -1,0 +1,112 @@
+name: ieee-figure-table
+version: 0.4.3
+description: >
+  Declarative router for IEEE figure, table, caption, plotting, redraw, export,
+  visual polish, house-style plotting, and result-presentation workflows.
+  SKILL.md loads visual-type, check-type, failure-mode, stage, and
+  plotting-backend fragments.
+
+always_load:
+  - ../_shared/references/ieee-official-source-basis.md
+  - ../_shared/references/ieee-figure-table-standards.md
+  - static/core/figure-contract.md
+  - static/core/stance.md
+  - static/core/workflow.md
+  - static/core/first-impression.md
+  - static/core/output-format.md
+
+axes:
+  visual_type:
+    detect: |
+      Detect the figure or table type. Use generic when uncertain.
+    values:
+      line-plot: static/fragments/visual_type/line-plot.md
+      bar-chart: static/fragments/visual_type/bar-chart.md
+      scatter: static/fragments/visual_type/scatter.md
+      confusion-matrix: static/fragments/visual_type/confusion-matrix.md
+      comparison-table: static/fragments/visual_type/comparison-table.md
+      ablation-table: static/fragments/visual_type/ablation-table.md
+      architecture-diagram: static/fragments/visual_type/architecture-diagram.md
+      algorithm-flowchart: static/fragments/visual_type/algorithm-flowchart.md
+      multi-panel: static/fragments/visual_type/multi-panel.md
+      generic: static/fragments/visual_type/generic.md
+    default: generic
+    multi: false
+
+  check_type:
+    detect: |
+      Detect what kind of check is needed. Multiple values may apply.
+    values:
+      readability: static/fragments/check_type/readability.md
+      accessibility: static/fragments/check_type/accessibility.md
+      caption: static/fragments/check_type/caption.md
+      layout: static/fragments/check_type/layout.md
+      evidence-mapping: static/fragments/check_type/evidence-mapping.md
+      statistical-presentation: static/fragments/check_type/statistical-presentation.md
+    multi: true
+
+  failure_mode:
+    detect: |
+      Detect visual or table failure modes. Multiple values may apply.
+    values:
+      blurry-figure: static/fragments/failure_mode/blurry-figure.md
+      bad-axis: static/fragments/failure_mode/bad-axis.md
+      overlapping-legend: static/fragments/failure_mode/overlapping-legend.md
+      misleading-scale: static/fragments/failure_mode/misleading-scale.md
+      inconsistent-precision: static/fragments/failure_mode/inconsistent-precision.md
+      weak-caption: static/fragments/failure_mode/weak-caption.md
+      unreadable-two-column: static/fragments/failure_mode/unreadable-two-column.md
+    multi: true
+
+  stage:
+    detect: |
+      Detect whether the user wants an audit, redesign advice, captions, or
+      LaTeX placement/layout help.
+    values:
+      audit: static/fragments/stage/audit.md
+      redesign: static/fragments/stage/redesign.md
+      caption-writing: static/fragments/stage/caption-writing.md
+      latex-placement: static/fragments/stage/latex-placement.md
+    default: audit
+    multi: false
+
+  backend:
+    detect: |
+      Detect the plotting backend only when the user asks to create, redraw,
+      revise plotting code, export a rendered figure, or provide a reproducible
+      plotting workflow. Use hybrid when data/code-generated layers are
+      combined with Illustrator, Inkscape, PowerPoint, Figma, draw.io, or
+      another vector/layout editor. Use no-plot for audit-only, caption-only,
+      table-only, or LaTeX-placement tasks. For pure plotting tasks, honor
+      explicit Python/R requests first, then clearly language-specific files,
+      then the saved preference returned by scripts/ieee_figure_backend.py get.
+      If no saved preference exists, ask once and stop. Save the answer with the
+      script before proceeding.
+    values:
+      python: static/fragments/backend/python.md
+      r: static/fragments/backend/r.md
+      hybrid: static/fragments/backend/hybrid.md
+      no-plot: static/fragments/backend/no-plot.md
+    default: no-plot
+    multi: false
+
+references:
+  on_demand:
+    - condition: experimental-result interpretation or claim-evidence mapping
+      path: ../_shared/references/ieee-experiment-checklist.md
+    - condition: IEEEtran float placement or LaTeX sizing
+      path: ../_shared/references/ieee-latex-guidelines.md
+    - condition: reviewer first-impression severity
+      path: ../_shared/references/ieee-reviewer-criteria.md
+    - condition: converting a result claim into an IEEE figure contract, panel map, or redraw plan
+      path: references/ieee-plotting-contract.md
+    - condition: selecting IEEE chart/table patterns for comparison, ablation, robustness, complexity, convergence, confusion matrices, or architecture diagrams
+      path: references/ieee-chart-patterns.md
+    - condition: improving visual beauty, publication polish, house style, typography, color, legend, panel composition, or figures4papers-like matplotlib aesthetics
+      path: references/ieee-visual-style.md
+    - condition: figure is not made end-to-end in Python/R, requires Illustrator, Inkscape, PowerPoint, Figma, draw.io, manual vector finishing, schematic layout, mechanism diagrams, or composite figure assembly
+      path: references/ieee-hybrid-figure-workflow.md
+    - condition: generating reusable Python matplotlib plotting code, helper functions, style presets, or export scripts
+      path: references/ieee-plotting-api.md
+    - condition: final export, source-data, grayscale, column-size, editable text, or reproducibility QA
+      path: references/ieee-export-qa.md

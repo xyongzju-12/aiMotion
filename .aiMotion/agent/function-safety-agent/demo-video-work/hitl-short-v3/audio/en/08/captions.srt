@@ -1,0 +1,27 @@
+1
+00:00:00,100 --> 00:00:03,050
+Human-in-the-Loop is the design principle.
+
+2
+00:00:03,050 --> 00:00:06,840
+Humans remain accountable for decisions and outcomes.
+
+3
+00:00:06,840 --> 00:00:11,245
+AI-assisted activities remain understandable, traceable, and explainable by
+
+4
+00:00:11,245 --> 00:00:12,690
+humans.
+
+5
+00:00:12,690 --> 00:00:17,300
+People review every stage: planning, evidence, design, assessment, and
+
+6
+00:00:17,300 --> 00:00:18,710
+delivery.
+
+7
+00:00:18,710 --> 00:00:21,720
+Drafts are not approval or certification.

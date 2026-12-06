@@ -1,0 +1,97 @@
+#*******************************************************************************
+#                Copyright (c) 2017 Schneider-Electric IOCC
+#*******************************************************************************
+#  
+#  Module Name:
+#
+#    01_DCX3C31800.00_RS62.BLE
+#
+#  Abstract:
+#
+#    LXM18 Device Parameter File 
+#
+#  Author:
+#
+#    Yong Xu , 19/12/2017
+#
+#*******************************************************************************
+#  Revision:
+#
+#    Author        :  $Author: Yong $
+#    Date          :  $Date: 2017/12/19 $
+#    Revision      :  $Revision: #62 $ 
+#
+#*******************************************************************************
+#
+#  Revision History:
+#
+#    Yong       19.12.2017      updated for LXM18 (based on LXM32 definitions)
+#    Yong       18.01.2018      update CPU thermal sensor
+#    Yong       18.05.2018      Add compensation for CUP thermal
+#    Yong       28.10.2018      Fix Bug for CUP thermal tabel
+#
+#*******************************************************************************
+#
+#  Open Issues:
+#
+#
+#*******************************************************************************
+#
+#  Description:
+#
+#     Device parameter for "Enineering Sample"  Hardware
+#
+#*******************************************************************************
+
+write 1 10  3           #   MAND.LOGIN         3            # Login: commissioning
+write 1 11  0x54455354  #   MAND.ACCESSLEVEL   0x54455354   # Level Test
+
+
+# Hardware identification, see file module.xls
+write 7000 5 0x0102     # cpu.uiType;      C31600.00 FB-Drive
+write 7001 5 64        # cpu.uiRevision;  RSxx in decimal
+write 7002 5 0x0000     # cpu.uiFeatures;  0x0000
+#                       # Feature 1: -
+#                       # Feature 2: -
+#                       # Feature 4: -
+#                       # Feature 8: -
+
+#********************************************************************************
+# Parameter for temperature measurement
+#********************************************************************************
+write 7064 6 373        # uiTCpumax;          373K = 100C switch-of temperatur 
+write 7065 6 0          # uiT_ntc_cpu;        ptc = 0, ntc = 1  temperature measurement calibration curve
+
+# refer to P:\IOCC\Project\02-On-going\M&D\4-PROJECTs\Tianlang\3-R&D\4-FW\02_Function Test\07_Thermal Test\CPU Temp Test Report.docx
+write 7066 6 323        # uiTab_tcpu[0];      50C
+write 7067 6 333        # uiTab_tcpu[1];      60C
+write 7068 6 343        # uiTab_tcpu[2];      70C
+write 7069 6 353        # uiTab_tcpu[3];      80C
+write 7070 6 363        # uiTab_tcpu[4];      90C
+write 7071 6 373        # uiTab_tcpu[5];      100C
+write 7072 6 383        # uiTab_tcpu[6];      110C
+write 7073 6 393        # uiTab_tcpu[7];      120C
+
+write 7074 6  1774      # uiTab_ucpu[0];
+write 7075 6  2153      # uiTab_ucpu[1];
+write 7076 6  2501      # uiTab_ucpu[2];
+write 7077 6  2814      # uiTab_ucpu[3];
+write 7078 6  3086      # uiTab_ucpu[4];
+write 7079 6  3314      # uiTab_ucpu[5];
+write 7080 6  3491      # uiTab_ucpu[6];
+write 7081 6  3613      # uiTab_ucpu[7];
+
+#********************************************************************************
+# PR913 Testsoftware Controller Parameter
+#********************************************************************************
+#write 7120 6  1000      # uiEnc1OffsetLim;   limit value for Enc1 offset calibration (digits), manufacturing test
+write 7121 6  1000      # uiEnc1GainLim;     limit value for Enc1 gain calibration (digits), manufacturing test
+write 7122 6  1000      # uiAnaOffsetLim;    limit value for analog offset calibration (digits), manufacturing test
+write 7123 6  1000      # uiAnaGainLim;      limit value for analog gain calibration (digits), manufacturing test
+
+#********************************************************************************
+# Save all parameter to EEPROM
+#********************************************************************************
+write 4 3   3           # PARAM.MSTORE       3           # save EEPROM
+#write 1 11  0           # MAND.ACCESSLEVEL   0           # Level Normal
+

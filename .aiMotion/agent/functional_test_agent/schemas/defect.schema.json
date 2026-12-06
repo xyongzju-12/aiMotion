@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "functional-test-defect.schema.json",
+  "title": "Functional Test Defect Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "severity", "category", "feature", "sha", "expected", "actual", "evidence", "owner", "blocking", "status"],
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "severity": { "enum": ["S1", "S2", "S3", "Observation"] },
+    "category": { "enum": ["product", "test", "environment", "spec"] },
+    "feature": { "type": "string" },
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "environment": { "type": "string" },
+    "expected": { "type": "string" },
+    "actual": { "type": "string" },
+    "evidence": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "repro": { "type": "array", "items": { "type": "string" } },
+    "suspected_location": { "type": "string" },
+    "impact": { "type": "string" },
+    "owner": { "enum": ["developer", "platform", "test-lead", "architect", "module-owner"] },
+    "blocking": { "type": "boolean" },
+    "status": { "enum": ["open", "fixed", "verified", "closed", "waived"] },
+    "waiver": { "type": "string" }
+  }
+}

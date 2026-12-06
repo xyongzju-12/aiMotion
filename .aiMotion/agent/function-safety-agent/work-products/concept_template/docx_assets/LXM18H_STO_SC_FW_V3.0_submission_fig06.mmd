@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> POWER_ON_INIT
+    POWER_ON_INIT --> STARTUP_SELF_TEST : controlled reset cause · outputs safe · MCU self-diag pass
+    POWER_ON_INIT --> DIAGNOSTIC_FAULT : uncontrolled reset · restored latched fault · restart limit
+    STARTUP_SELF_TEST --> READY : all self-test steps pass (500 ms budget)
+    STARTUP_SELF_TEST --> STO_ACTIVE : demand present at power-up · permit-baseline steps deferred
+    STARTUP_SELF_TEST --> DIAGNOSTIC_FAULT : executed step fails · or Tdefer_max expires
+    READY --> DRIVE_RUNNING : external authorization edge + no fault + no deferral
+    READY --> STO_ACTIVE : STO demand (10 ms qualified)
+    READY --> DIAGNOSTIC_FAULT : online diagnostic fault
+    DRIVE_RUNNING --> STO_ACTIVE : STO demand (10 ms qualified)
+    DRIVE_RUNNING --> DIAGNOSTIC_FAULT : consistency · supply · watchdog · stale diagnostic
+    STO_ACTIVE --> STARTUP_SELF_TEST : demand released while deferred steps are outstanding
+    STO_ACTIVE --> READY : controlled re-enable + diagnostics pass
+    STO_ACTIVE --> DIAGNOSTIC_FAULT : PWM still observed at the buffer within T_verify_demand
+    DIAGNOSTIC_FAULT --> POWER_ON_INIT : controlled reset + authorization + safe preconditions

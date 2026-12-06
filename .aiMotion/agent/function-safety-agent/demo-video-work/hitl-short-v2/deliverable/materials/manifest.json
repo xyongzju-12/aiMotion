@@ -1,0 +1,62 @@
+[
+  {
+    "file": "materials/v0.1/LXM18H_STO_SC_FW_v0.1.docx",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.1/LXM18H_STO_SC_FW_v0.1.docx",
+    "sha256": "9bbc9e853621fed78e5ea90a153a51eb5f5beb0dc285d06c66adba00464e9f5e"
+  },
+  {
+    "file": "materials/v0.1/LXM18H_STO_SRS_FW_v0.1.docx",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.1/LXM18H_STO_SRS_FW_v0.1.docx",
+    "sha256": "4ffed449193b18f52254725acf4c992886ed5bab2e5dff056e4f95e4316dda59"
+  },
+  {
+    "file": "materials/v0.1/requirements.json",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.1/requirements.json",
+    "sha256": "16c4c1882f8759e03bc9a6e6727c0efeab75efcc4b4978f5889558376d1fd79f"
+  },
+  {
+    "file": "materials/v0.1/traceability.json",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.1/traceability.json",
+    "sha256": "1513f63cc52c851cacfc972be143d536d5ba203506e2a40aea0de90f5d8daadd"
+  },
+  {
+    "file": "materials/v0.2/LXM18H_STO_SC_FW_v0.2.docx",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/LXM18H_STO_SC_FW_v0.2.docx",
+    "sha256": "f9a78bcd57f4dd682bf069c47b9feff0c9b50e0e0ccefbe6f6143cf136425f80"
+  },
+  {
+    "file": "materials/v0.2/LXM18H_STO_SRS_FW_v0.2.docx",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/LXM18H_STO_SRS_FW_v0.2.docx",
+    "sha256": "8cc75ec6f15eeac2889df272efaae353ce31efb60a4b0f64a5d566c09b999b41"
+  },
+  {
+    "file": "materials/v0.2/requirements.json",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/requirements.json",
+    "sha256": "20ea9538c805054b09fa2103c22731af50f0056eace5b2afa3e0d3ec24bc763a"
+  },
+  {
+    "file": "materials/v0.2/traceability.json",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/traceability.json",
+    "sha256": "e60f97fcc30b43dd391c3db94fd271ecaca47df214f71882846bf50e718b4829"
+  },
+  {
+    "file": "materials/v0.2/finding_responses.json",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/finding_responses.json",
+    "sha256": "e9201da886cd691eba46a8ae8a33ae68c701557ae1243483a57d403cfb07eb13"
+  },
+  {
+    "file": "materials/v0.2/change_table.json",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/change_table.json",
+    "sha256": "01139ad1359def804763b238fd842f05885018262de73ec5502e778636dca400"
+  },
+  {
+    "file": "materials/v0.2/closure_evidence.json",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/closure_evidence.json",
+    "sha256": "b48b56989699d9a9168e92537c0f4adc3eb55356f82d05dbacbac0e9664fb98e"
+  },
+  {
+    "file": "materials/v0.2/assessor_findings_v0.1.md",
+    "source": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.2/assessor_findings_v0.1.md",
+    "sha256": "b6129674c5f8fc64182c752accca66181db31b5ffc0f468cf2cde53ff7f9167e"
+  }
+]

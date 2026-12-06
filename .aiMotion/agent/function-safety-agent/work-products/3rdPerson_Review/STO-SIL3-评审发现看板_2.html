@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STO SIL3 固件概念设计 · 评审发现看板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sheet:#E9EEF3; --card:#FFFFFF; --ink:#16212B;
+  --ink2:#4C5D6D; --ink3:#79899A; --rule:#C6D2DD; --rule2:#DDE5EC;
+  --block:#A81E17; --block-bg:#FBEAE8;
+  --imp:#9A5B00;   --imp-bg:#FCF1E0;
+  --adv:#25604A;   --adv-bg:#E6F1EB;
+  --ok:#25604A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--sheet); color:var(--ink);
+  font-family:"IBM Plex Sans","Noto Sans SC",-apple-system,sans-serif;
+  font-size:15px; line-height:1.65;
+  padding:32px 24px 64px;
+  background-image:linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.shell{max-width:1080px;margin:0 auto}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em}
+
+/* ---- header ---- */
+header{border-top:3px solid var(--ink);padding-top:16px;margin-bottom:28px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+h1{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;
+  font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:0 28px;font-size:13px;color:var(--ink2);
+  border-top:1px solid var(--rule);padding-top:12px}
+.meta b{font-weight:500;color:var(--ink)}
+
+/* ---- verdict ---- */
+.verdict{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--ink);
+  padding:18px 22px;margin:24px 0 36px}
+.verdict p{margin:0;font-size:15.5px}
+.verdict .lead{font-weight:600;margin-bottom:6px}
+
+/* ---- signature: gate track ---- */
+.track{margin:0 0 8px}
+.track-head{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:20px}
+.track-head h2{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;
+  font-size:20px;margin:0;letter-spacing:.01em}
+.track-head span{font-size:12.5px;color:var(--ink3);font-family:"IBM Plex Mono",monospace}
+
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border:1px solid var(--rule);background:var(--card)}
+.gate{padding:20px 20px 22px;border-right:1px solid var(--rule);position:relative}
+.gate:last-child{border-right:none}
+.gate .bar{position:absolute;top:0;left:0;right:0;height:4px}
+.gate.g-block .bar{background:repeating-linear-gradient(45deg,var(--block) 0 8px,#C8433C 8px 16px)}
+.gate.g-imp   .bar{background:repeating-linear-gradient(45deg,var(--imp) 0 8px,#C08028 8px 16px)}
+.gate.g-adv   .bar{background:var(--adv)}
+.gate .no{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;
+  color:var(--ink3);text-transform:uppercase}
+.gate h3{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:19px;
+  margin:6px 0 4px;line-height:1.25}
+.gate .when{font-size:12.5px;color:var(--ink2);margin-bottom:14px;min-height:34px}
+.gate .cnt{display:flex;align-items:baseline;gap:8px}
+.gate .cnt b{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:36px;font-weight:600;line-height:1}
+.gate .cnt span{font-size:12.5px;color:var(--ink2)}
+.gate.g-block .cnt b{color:var(--block)}
+.gate.g-imp   .cnt b{color:var(--imp)}
+.gate.g-adv   .cnt b{color:var(--adv)}
+.status{margin-top:12px;font-size:12px;font-family:"IBM Plex Mono",monospace;
+  display:inline-block;padding:3px 9px;border:1px solid currentColor}
+.gate.g-block .status{color:var(--block);background:var(--block-bg)}
+.gate.g-imp   .status{color:var(--imp);background:var(--imp-bg)}
+.gate.g-adv   .status{color:var(--adv);background:var(--adv-bg)}
+
+.filter{display:flex;gap:8px;align-items:center;margin:28px 0 18px;flex-wrap:wrap}
+.filter span{font-size:12.5px;color:var(--ink3);font-family:"IBM Plex Mono",monospace;margin-right:4px}
+.fbtn{font:inherit;font-size:13px;padding:5px 13px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink2);cursor:pointer;transition:.15s}
+.fbtn:hover{border-color:var(--ink3)}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---- findings ---- */
+.group{margin-top:38px}
+.group>h3{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:17px;
+  margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.group>h3::before{content:"";width:14px;height:14px;flex:none}
+.group.gr-block>h3::before{background:var(--block)}
+.group.gr-imp>h3::before{background:var(--imp)}
+.group.gr-adv>h3::before{background:var(--adv)}
+.group>.note{font-size:13px;color:var(--ink2);margin:0 0 16px;padding-left:24px}
+
+.f{background:var(--card);border:1px solid var(--rule);margin-bottom:12px}
+.f-top{display:flex;gap:14px;align-items:flex-start;padding:15px 18px}
+.f-id{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+  padding:2px 8px;flex:none;border:1px solid}
+.gr-block .f-id{color:var(--block);background:var(--block-bg);border-color:#E8C4C0}
+.gr-imp   .f-id{color:var(--imp);background:var(--imp-bg);border-color:#EBD6B4}
+.gr-adv   .f-id{color:var(--adv);background:var(--adv-bg);border-color:#C3DBCE}
+.f-t{flex:1;min-width:0}
+.f-t h4{margin:0 0 4px;font-size:15.5px;font-weight:600;line-height:1.4}
+.f-t p{margin:0;font-size:13.8px;color:var(--ink2)}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule2)}
+.cmp>div{padding:12px 18px}
+.cmp>div:first-child{border-right:1px solid var(--rule2);background:#FAFCFD}
+.cmp .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.cmp .v{font-size:13.5px;line-height:1.55}
+.cmp .v code{background:#EDF2F6;padding:1px 4px;border:1px solid var(--rule2)}
+.strike{color:var(--block)}
+.act{border-top:1px solid var(--rule2);padding:11px 18px;font-size:13.5px;
+  background:#FBFCFD;display:flex;gap:10px}
+.act .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink3);
+  flex:none;padding-top:2px;letter-spacing:.08em}
+
+
+/* ---- diagrams ---- */
+.figs{margin:36px 0 8px}
+.fig{background:var(--card);border:1px solid var(--rule);margin-bottom:14px}
+.fig-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:13px 18px;border-bottom:1px solid var(--rule2)}
+.fig-h h3{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:16.5px;margin:0}
+.fig-h .hint{font-size:12px;color:var(--ink3);font-family:"IBM Plex Mono",monospace}
+.fig svg{display:block;width:100%;height:auto;padding:6px 10px 12px}
+.nd{cursor:pointer}
+.nd rect{transition:stroke .18s,stroke-width .18s,opacity .18s}
+.nd:focus{outline:none}
+.nd:focus-visible rect{stroke:var(--ink);stroke-width:3}
+.nd:hover rect{stroke:var(--ink)}
+.nd.hl rect{stroke:var(--block);stroke-width:3}
+.nd.dim{opacity:.28}
+.flag{pointer-events:none}
+.sel-bar{display:none;align-items:center;gap:10px;background:var(--block-bg);
+  border:1px solid #E8C4C0;padding:9px 14px;margin:16px 0 0;font-size:13.5px}
+.sel-bar.on{display:flex}
+.sel-bar b{font-weight:600}
+.sel-bar button{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid #D9AFAB;
+  background:#fff;color:var(--block);cursor:pointer;margin-left:auto}
+.f{cursor:pointer}
+.f.pin{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+@media print{ .fig svg{padding:0} .sel-bar{display:none} }
+footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:14px;
+  font-size:12.5px;color:var(--ink3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:760px){
+  body{padding:24px 14px 48px}
+  .gates{grid-template-columns:1fr}
+  .gate{border-right:none;border-bottom:1px solid var(--rule)}
+  .gate:last-child{border-bottom:none}
+  .cmp{grid-template-columns:1fr}
+  .cmp>div:first-child{border-right:none;border-bottom:1px solid var(--rule2)}
+}
+@media print{
+  body{background:#fff;background-image:none;padding:0}
+  .filter{display:none}
+  .f{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header>
+  <div class="eyebrow">功能安全评审 · 概念阶段</div>
+  <h1>STO SIL3 固件概念设计<br>评审发现看板</h1>
+  <div class="meta">
+    <div>被评审 <b>sto-sil3-firmware-concept-design-exrev.html</b> · rev exrev-r2</div>
+    <div>基准 <b>TME85332 Rev A60 / 2026.0729</b></div>
+    <div>安全 MCU <b>STM32C031K4U6</b></div>
+  </div>
+</header>
+
+<div class="verdict">
+  <p class="lead">概念设计成立、方向正确,可进入下一阶段。</p>
+  <p>需要改的不是架构,而是基线对齐、数值前提落地、以及若干「待定」闭合。核心安全论证——力矩切除由硬件承载、固件仅记功于诊断覆盖与附加抑制——在 Rev A60 上依然站得住。</p>
+</div>
+
+<section class="track">
+  <div class="track-head">
+    <h2>放行闸门</h2>
+    <span>19 项发现 · 6 项阻断放行</span>
+  </div>
+  <div class="gates">
+    <div class="gate g-block">
+      <div class="bar"></div>
+      <div class="no">闸门 A</div>
+      <h3>硬件语义冻结</h3>
+      <div class="when">未闭合前,不得给 FMEDA 记功</div>
+      <div class="cnt"><b>6</b><span>项待闭合</span></div>
+      <div class="status">阻断中</div>
+    </div>
+    <div class="gate g-imp">
+      <div class="bar"></div>
+      <div class="no">闸门 B</div>
+      <h3>概念冻结</h3>
+      <div class="when">冻结概念设计前应闭合</div>
+      <div class="cnt"><b>5</b><span>项待闭合</span></div>
+      <div class="status">条件通过</div>
+    </div>
+    <div class="gate g-adv">
+      <div class="bar"></div>
+      <div class="no">闸门 C</div>
+      <h3>详细设计移交</h3>
+      <div class="when">落到详细设计与编码规则</div>
+      <div class="cnt"><b>8</b><span>项待承接</span></div>
+      <div class="status">可移交</div>
+    </div>
+  </div>
+</section>
+
+<section class="figs">
+<div class="track-head"><h2>发现落在哪里</h2><span>图与列表双向联动</span></div>
+
+<div class="fig">
+  <div class="fig-h"><h3>图 1 · 力矩切除的硬件路径</h3><span class="hint">点击器件 → 筛出相关发现</span></div>
+  <svg viewBox="0 0 1000 590" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>STO 力矩切除硬件路径</title>
+  <desc>六路 PWM 由 RZ/T2M 经 IC10、IC11 两级缓冲串联送至 CN8;CN5 需求经两路光耦分别控制两级的 OE1。</desc>
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#79899A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g stroke="#79899A" stroke-width="1.6" fill="none">
+    <line x1="292" y1="98" x2="346" y2="98" marker-end="url(#a1)"/>
+    <line x1="582" y1="98" x2="636" y2="98" marker-end="url(#a1)"/>
+    <path d="M872 98 L940 98 L940 508 L874 508" marker-end="url(#a1)"/>
+    <path d="M272 290 L300 290 L300 218 L326 218" marker-end="url(#a1)"/>
+    <path d="M272 326 L300 326 L300 398 L326 398" marker-end="url(#a1)"/>
+    <line x1="532" y1="218" x2="556" y2="218" marker-end="url(#a1)"/>
+    <line x1="532" y1="398" x2="556" y2="398" marker-end="url(#a1)"/>
+    <path d="M600 178 L600 158 L500 158 L500 140" marker-end="url(#a1)"/>
+    <path d="M762 380 L900 380 L900 152 L755 152 L755 140" marker-end="url(#a1)"/>
+  </g>
+  <g class="nd" data-node="rz" tabindex="0" role="button" aria-label="IC1 RZ T2M">
+    <rect x="60" y="60" width="230" height="76" rx="6" fill="#EDF2F6" stroke="#C6D2DD"/>
+    <text x="175" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">IC1 RZ/T2M</text>
+    <text x="175" y="116" text-anchor="middle" font-size="13.5" fill="#4C5D6D">6 路 PWM 源 · 非安全</text>
+  </g>
+  <g class="nd" data-node="ic10" tabindex="0" role="button" aria-label="IC10 第一级缓冲">
+    <rect x="350" y="60" width="230" height="76" rx="6" fill="#FCF1E0" stroke="#E0BE86"/>
+    <text x="465" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">IC10 · 第一级</text>
+    <text x="465" y="116" text-anchor="middle" font-size="13.5" fill="#7A5312">in 2-7 · out 13-18 · P5M_STO</text>
+  </g>
+  <g class="nd" data-node="ic11" tabindex="0" role="button" aria-label="IC11 第二级缓冲">
+    <rect x="640" y="60" width="230" height="76" rx="6" fill="#FCF1E0" stroke="#E0BE86"/>
+    <text x="755" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">IC11 · 第二级</text>
+    <text x="755" y="116" text-anchor="middle" font-size="13.5" fill="#7A5312">in 2-7 · out 13-18 · P5M</text>
+  </g>
+  <g class="nd" data-node="cn5" tabindex="0" role="button" aria-label="CN5 需求输入">
+    <rect x="60" y="270" width="210" height="76" rx="6" fill="#EDF2F6" stroke="#C6D2DD"/>
+    <text x="165" y="302" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">CN5</text>
+    <text x="165" y="326" text-anchor="middle" font-size="13.5" fill="#4C5D6D">STO 需求输入</text>
+  </g>
+  <g class="nd" data-node="opto" tabindex="0" role="button" aria-label="PC1 光耦通道A">
+    <rect x="330" y="180" width="200" height="76" rx="6" fill="#E6F1EB" stroke="#A9CCBB"/>
+    <text x="430" y="212" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">PC1 光耦</text>
+    <text x="430" y="236" text-anchor="middle" font-size="13.5" fill="#25604A">通道A 隔离</text>
+  </g>
+  <g class="nd" data-node="sto-en" tabindex="0" role="button" aria-label="STO1 EN">
+    <rect x="560" y="180" width="200" height="76" rx="6" fill="#E6F1EB" stroke="#A9CCBB"/>
+    <text x="660" y="212" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">STO1_EN</text>
+    <text x="660" y="236" text-anchor="middle" font-size="13.5" fill="#25604A">IC10 OE1 · pin1</text>
+  </g>
+  <g class="nd" data-node="opto" tabindex="0" role="button" aria-label="PC3 光耦通道B">
+    <rect x="330" y="360" width="200" height="76" rx="6" fill="#E6F1EB" stroke="#A9CCBB"/>
+    <text x="430" y="392" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">PC3 光耦</text>
+    <text x="430" y="416" text-anchor="middle" font-size="13.5" fill="#25604A">通道B 隔离</text>
+  </g>
+  <g class="nd" data-node="sto-en" tabindex="0" role="button" aria-label="STO2 EN">
+    <rect x="560" y="360" width="200" height="76" rx="6" fill="#E6F1EB" stroke="#A9CCBB"/>
+    <text x="660" y="392" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">STO2_EN</text>
+    <text x="660" y="416" text-anchor="middle" font-size="13.5" fill="#25604A">IC11 OE1 · pin1</text>
+  </g>
+  <g class="nd" data-node="cn8" tabindex="0" role="button" aria-label="CN8 栅驱动">
+    <rect x="640" y="470" width="234" height="76" rx="6" fill="#EDF2F6" stroke="#C6D2DD"/>
+    <text x="757" y="502" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">CN8 → 栅驱动</text>
+    <text x="757" y="526" text-anchor="middle" font-size="13.5" fill="#4C5D6D">PWM_UH … WL</text>
+  </g>
+  <g class="flag">
+    <text x="60" y="576" font-size="12.5" fill="#79899A" font-family="IBM Plex Mono, monospace">两级串联 · 供电域不同 · 任一级封波即可切除力矩 —— 此拓扑文档未体现(H3)</text>
+  </g>
+  </svg>
+</div>
+
+<div class="fig">
+  <div class="fig-h"><h3>图 2 · 安全 MCU 的全部感测与输出</h3><span class="hint">红框 = 存在评审发现</span></div>
+  <svg viewBox="0 0 1000 570" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>IC24 完整输入输出信号</title>
+  <desc>安全 MCU 的五类感测输入与三类输出,以及与 RZ/T2M 的 SPI 从机链路。</desc>
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#79899A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <g stroke="#79899A" stroke-width="1.6" fill="none">
+    <line x1="312" y1="100" x2="436" y2="268" marker-end="url(#a2)"/>
+    <line x1="312" y1="195" x2="436" y2="284" marker-end="url(#a2)"/>
+    <line x1="312" y1="290" x2="436" y2="300" marker-end="url(#a2)"/>
+    <line x1="312" y1="385" x2="436" y2="316" marker-end="url(#a2)"/>
+    <line x1="312" y1="480" x2="436" y2="332" marker-end="url(#a2)"/>
+    <line x1="575" y1="142" x2="575" y2="246" marker-end="url(#a2)"/>
+    <line x1="712" y1="285" x2="756" y2="205" marker-end="url(#a2)"/>
+    <line x1="712" y1="300" x2="756" y2="310" marker-end="url(#a2)"/>
+    <line x1="712" y1="315" x2="756" y2="415" marker-end="url(#a2)"/>
+  </g>
+  <g class="nd" data-node="spi" tabindex="0" role="button" aria-label="RZ T2M SPI 主机">
+    <rect x="440" y="60" width="270" height="82" rx="6" fill="#EDF2F6" stroke="#A81E17" stroke-dasharray="5 4"/>
+    <text x="575" y="93" text-anchor="middle" font-size="17" font-weight="600" fill="#16212B">IC1 RZ/T2M</text>
+    <text x="575" y="117" text-anchor="middle" font-size="13.5" fill="#A81E17">SPI 主机 · 非 UART(H1-a)</text>
+  </g>
+  <g class="nd" data-node="ic24" tabindex="0" role="button" aria-label="IC24 安全 MCU">
+    <rect x="440" y="250" width="270" height="100" rx="6" fill="#E8EBF6" stroke="#8A93C4"/>
+    <text x="575" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#16212B">IC24 STM32C031</text>
+    <text x="575" y="316" text-anchor="middle" font-size="13.5" fill="#3B4682">Safety-MCU · 仅诊断</text>
+  </g>
+  <g class="nd" data-node="sto-fb" tabindex="0" role="button" aria-label="STO 反馈">
+    <rect x="60" y="60" width="252" height="80" rx="6" fill="#E6F1EB" stroke="#A9CCBB"/>
+    <text x="186" y="93" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">STO 反馈</text>
+    <text x="186" y="116" text-anchor="middle" font-size="13" fill="#25604A">PA11/PA12 ← IC13</text>
+  </g>
+  <g class="nd" data-node="buf-fb" tabindex="0" role="button" aria-label="缓冲测试反馈">
+    <rect x="60" y="155" width="252" height="80" rx="6" fill="#E6F1EB" stroke="#A81E17" stroke-dasharray="5 4"/>
+    <text x="186" y="188" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">缓冲测试反馈</text>
+    <text x="186" y="211" text-anchor="middle" font-size="13" fill="#A81E17">PA0/PA5 · 与安全卡共享(H5)</text>
+  </g>
+  <g class="nd" data-node="pwr-dig" tabindex="0" role="button" aria-label="供电数字检测">
+    <rect x="60" y="250" width="252" height="80" rx="6" fill="#E6F1EB" stroke="#A81E17" stroke-dasharray="5 4"/>
+    <text x="186" y="283" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">供电数字检测</text>
+    <text x="186" y="306" text-anchor="middle" font-size="13" fill="#A81E17">PB5 实为 5V,非 3.3V(H1-e)</text>
+  </g>
+  <g class="nd" data-node="pwr-range" tabindex="0" role="button" aria-label="供电量程检测">
+    <rect x="60" y="345" width="252" height="80" rx="6" fill="#E6F1EB" stroke="#A81E17" stroke-dasharray="5 4"/>
+    <text x="186" y="378" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">供电量程检测</text>
+    <text x="186" y="401" text-anchor="middle" font-size="13" fill="#A81E17">3.3V 仅此一路,无数字(H4)</text>
+  </g>
+  <g class="nd" data-node="fs-gpio" tabindex="0" role="button" aria-label="FS GPIO">
+    <rect x="60" y="440" width="252" height="80" rx="6" fill="#FBEAE8" stroke="#A81E17" stroke-dasharray="5 4"/>
+    <text x="186" y="473" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">FS GPIO ← CN11</text>
+    <text x="186" y="496" text-anchor="middle" font-size="13" fill="#A81E17">PB8/PB9 · 文档未描述(H11)</text>
+  </g>
+  <g class="nd" data-node="out-stotest" tabindex="0" role="button" aria-label="STO 测试激励">
+    <rect x="758" y="165" width="222" height="80" rx="6" fill="#FBEDE9" stroke="#DDA898"/>
+    <text x="869" y="198" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">STO 测试激励</text>
+    <text x="869" y="221" text-anchor="middle" font-size="13" fill="#8A3A22">PA9/PA10 → Q1/Q2</text>
+  </g>
+  <g class="nd" data-node="out-buftest" tabindex="0" role="button" aria-label="缓冲测试激励">
+    <rect x="758" y="270" width="222" height="80" rx="6" fill="#FBEDE9" stroke="#DDA898"/>
+    <text x="869" y="303" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">缓冲测试激励</text>
+    <text x="869" y="326" text-anchor="middle" font-size="13" fill="#8A3A22">PA3/PA7 → 缓冲级</text>
+  </g>
+  <g class="nd" data-node="out-additive" tabindex="0" role="button" aria-label="附加抑制">
+    <rect x="758" y="375" width="222" height="80" rx="6" fill="#FCF1E0" stroke="#A81E17" stroke-dasharray="5 4"/>
+    <text x="869" y="404" text-anchor="middle" font-size="16.5" font-weight="600" fill="#16212B">附加抑制</text>
+    <text x="869" y="425" text-anchor="middle" font-size="13" fill="#A81E17">PB6/PB7 → OR 门(H2)</text>
+    <text x="869" y="444" text-anchor="middle" font-size="13" fill="#A81E17">PWM_PERMISSION 无脚(H10)</text>
+  </g>
+  <g class="flag">
+    <text x="60" y="556" font-size="12.5" fill="#79899A" font-family="IBM Plex Mono, monospace">五类感测输入 · 三类输出 · 六处存在评审发现</text>
+  </g>
+  </svg>
+</div>
+
+<div class="sel-bar" id="selbar"><b id="selname"></b><span id="selcnt"></span><button id="selclear">清除筛选</button></div>
+</section>
+
+<div class="filter">
+  <span>显示</span>
+  <button class="fbtn" data-f="all" aria-pressed="true">全部</button>
+  <button class="fbtn" data-f="gr-block" aria-pressed="false">仅阻断放行</button>
+  <button class="fbtn" data-f="hw" aria-pressed="false">仅硬件不匹配</button>
+</div>
+
+<!-- ============ GATE A ============ -->
+<section class="group gr-block" data-g="A">
+  <h3>闸门 A · 硬件语义冻结</h3>
+  <p class="note">这 6 项未签署前,任何诊断覆盖率数字都不应进入 FMEDA。</p>
+
+  <article class="f" data-nodes="spi ic24" data-hw="1">
+    <div class="f-top">
+      <div class="f-id">H1-a</div>
+      <div class="f-t">
+        <h4>RZ/T2M 与安全 MCU 之间没有 UART,实际走 SPI</h4>
+        <p>文档 §10 整节按「STM 主动推送状态与故障帧」设计,但现板 STM 是 SPI 从机,无法主动发起传输。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">文档假设</div><div class="v">UART 链路(USART1/2),<code>UART_TX</code> / <code>UART_RX</code>;STM 主动推送</div></div>
+      <div><div class="k">Rev A60 实际</div><div class="v">SPI:<code>PA1</code> SCK · <code>PA2</code> MOSI · <code>PA6</code> MISO · <code>PA4</code> NSS ← <code>IC1.P15</code>。<b>RZ 主机 / STM 从机</b>,与 ADC 共用 SPI0</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>二选一:文档改写为 SPI 主从加 RZ 轮询模型;或提硬件变更加一条真正的 UART(注意仅剩 4 个 NC 脚)。</div></div>
+  </article>
+
+  <article class="f" data-nodes="out-additive ic24" data-hw="1">
+    <div class="f-top">
+      <div class="f-id">H10</div>
+      <div class="f-t">
+        <h4><code>PWM_PERMISSION</code> 在 IC24 上没有物理引脚</h4>
+        <p>文档把它列为记功的本地附加抑制输出,但逐脚核对显示该网在安全 MCU 上不存在。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">文档假设</div><div class="v">记功的附加抑制输出(§1.3 / §4.2 / §5.1、FW-SR-02)</div></div>
+      <div><div class="k">Rev A60 实际</div><div class="v"><span class="strike">该网不存在、无引脚承载</span>。附加抑制实际只有 <code>STM_EN_1/2</code> 一路经 OR 到 OE2</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>定「删除」还是「分配到 NC 脚」(可选 <code>PA8</code>/<code>PC6</code>/<code>PA15</code>/<code>PB3</code>);若保留须纳入 FW-SR-02 的输出故障注入范围。</div></div>
+  </article>
+
+  <article class="f" data-nodes="sto-fb pwr-dig out-stotest" data-hw="1">
+    <div class="f-top">
+      <div class="f-id">H1 b–e</div>
+      <div class="f-t">
+        <h4>反馈、激励、供电三组网名与引脚需按现板重绑</h4>
+        <p>器件型号与位号全部匹配,结构映射是对的;对不上的是网名与引脚归属。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">文档写的</div><div class="v"><code>STO1_RZ_FB</code> · <code>GPIO_STO_TEST_1</code> · <code>P3.3M_DET</code>(PB5,3.3V 数字)</div></div>
+      <div><div class="k">Rev A60 实际</div><div class="v"><code>STO1_TEST_FB</code>(PA11)· <code>STM_STO1_TEST</code>(PA9)· <code>P5M_DET</code>(PB5,<b>5V</b> 数字)</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>按附录 A 的 32 脚真值表重绑,并签署引脚、极性、OE 有效电平、OR 门失效方向。</div></div>
+  </article>
+
+  <article class="f" data-nodes="out-additive ic10 ic11">
+    <div class="f-top">
+      <div class="f-id">H2</div>
+      <div class="f-t">
+        <h4>OE2 与 OR 门的归属是全文最重要的未证明项</h4>
+        <p>「附加抑制 only」这一记功全押在两点上,而 OE2 并非固件独占——它是固件与安全子板的 OR。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">待证明</div><div class="v">OE1 单独(<code>STO*_EN</code>)即可移除全部栅驱动,与固件无关</div></div>
+      <div><div class="k">风险</div><div class="v">OR 门(IC17/IC19)失效方向未定;安全 MCU 通道与安全子板通道的独立性未分析</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>OR/OE 真值表加输出故障注入,设为放行门禁里程碑;补两条通道的独立性与共因分析。</div></div>
+  </article>
+
+  <article class="f" data-nodes="ic10 ic11 sto-en opto">
+    <div class="f-top">
+      <div class="f-id">H3</div>
+      <div class="f-t">
+        <h4>1oo2 通道身份存在三套并行命名</h4>
+        <p>A/B、STO1/STO2、SF_MCU1/SF_MCU2 三套命名并存,读者需自行推断对应关系。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">缺什么</div><div class="v">一张端到端逐通道图:需求 → 使能 → OE1 → OE2 → 安全子板</div></div>
+      <div><div class="k">新增依据</div><div class="v">网表显示 IC10 与 IC11 是<b>串联</b>而非并联,且供电域不同(<code>P5M_STO</code> / <code>P5M</code>)——文档未体现</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>补端到端通道图,把三套命名统一映射到串联拓扑上。</div></div>
+  </article>
+
+  <article class="f" data-nodes="ic24">
+    <div class="f-top">
+      <div class="f-id">H6 · S1</div>
+      <div class="f-t">
+        <h4>安全 MCU 主频未声明,WCET 预算缺失</h4>
+        <p>这是实现侧最高风险:62.5 µs 基周期下,主频直接决定时序能否闭合。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">48 MHz(内部 HSI48)</div><div class="v">每 tick ≈3000 周期 · 利用率约 20–38% · <b>从容</b></div></div>
+      <div><div class="k">20 MHz(现板晶振)</div><div class="v">每 tick ≈1250 周期 · 利用率约 50–90% · <b>临界,须靠硬件卸载</b></div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>在 §7 定死 SYSCLK,给出每 tick 周期预算表;把 ADC 模拟看门狗、EXTI、DMA、定时器捕获全部用上以卸载关键路径。</div></div>
+  </article>
+</section>
+
+<!-- ============ GATE B ============ -->
+<section class="group gr-imp" data-g="B">
+  <h3>闸门 B · 概念冻结</h3>
+  <p class="note">不阻断当前阶段,但概念冻结前应闭合,否则会带进详细设计。</p>
+
+  <article class="f" data-nodes="pwr-range pwr-dig" data-hw="1">
+    <div class="f-top">
+      <div class="f-id">H4</div>
+      <div class="f-t">
+        <h4>3.3V 轨没有数字检测,「每轨双样性」声明不成立</h4>
+        <p>逐脚核对给出比初评更强的结论:双样性只在 5V 各轨成立。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">5V 各轨</div><div class="v">数字加量程两路齐备 —— <code>P5M_STO_DET</code> + <code>P5M_STO_DET2</code>,<code>P5M_DET</code> + <code>P5M_DET2</code></div></div>
+      <div><div class="k">3.3V 轨</div><div class="v"><span class="strike">仅 <code>P3.3M_DET2</code> 量程一路,无数字检测脚</span></div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>把双样性声明收窄到 5V 轨;3.3V 论证单一量程监测配合 BOR 是否足够,否则提硬件变更。</div></div>
+  </article>
+
+  <article class="f" data-nodes="buf-fb out-buftest" data-hw="1">
+    <div class="f-top">
+      <div class="f-id">H5</div>
+      <div class="f-t">
+        <h4>Buffer-test 引脚现板已定可闭合;但缓冲测试反馈是共享节点</h4>
+        <p>文档标 TBC 的四个引脚在 Rev A60 上完全确定,不必留白。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">可直接填入</div><div class="v"><code>PA3</code> / <code>PA7</code> 激励 · <code>PA0</code> / <code>PA5</code> 反馈</div></div>
+      <div><div class="k">新发现</div><div class="v"><code>IC10.11</code> 经 R470 同时通到 CN11 的 <code>SF_MCU1_BUF_TEST_FB</code> —— 反馈在安全 MCU 与安全子板间<b>共享</b>,影响独立性论证</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>填入四脚闭合 TBC;为「需求时刻验证缓冲输出无 PWM」分配感测输入;把共享反馈节点纳入独立性分析。</div></div>
+  </article>
+
+  <article class="f" data-nodes="fs-gpio" data-hw="1">
+    <div class="f-top">
+      <div class="f-id">H11</div>
+      <div class="f-t">
+        <h4>两根安全 GPIO 文档完全未描述</h4>
+        <p>它们通向安全子板而非 RZ/T2M,很可能属于安全卡握手或使能链。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">现板存在</div><div class="v"><code>PB8</code> = <code>GPI01_FS</code> · <code>PB9</code> = <code>GPI02_FS</code>,经 Q6/Q7 通到 <code>CN11</code></div></div>
+      <div><div class="k">文档</div><div class="v"><span class="strike">未提及</span>;MCU 间通信只写了 UART</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>明确用途与安全归属(是否记功、是否属通道握手),或显式排除并说明理由;与 H2、H3 一并闭合。</div></div>
+  </article>
+
+  <article class="f" data-nodes="ic24">
+    <div class="f-top">
+      <div class="f-id">S2</div>
+      <div class="f-t">
+        <h4>看门狗窗口与令牌集完成时刻的调度时序缺失</h4>
+        <p>「仅当存在新鲜完整令牌集才喂狗」逻辑正确,但缺少它落在窗口内的证明。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">喂太晚</div><div class="v">健康系统被误复位(nuisance reset)</div></div>
+      <div><div class="k">窗口放宽以迁就</div><div class="v">中等时序漂移不再被捕获,诊断覆盖率反而丢失</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>补时间线图:tick → 各模块发令牌时刻 → 令牌集完整 → 喂狗点,叠加 IWDG 窗口边界并计入 LSI 容差。</div></div>
+  </article>
+
+  <article class="f" data-nodes="ic24 out-additive">
+    <div class="f-top">
+      <div class="f-id">S5</div>
+      <div class="f-t">
+        <h4>建议显式采用定时器断路输入作硬件安全输出</h4>
+        <p>芯片支持 TIM1 BKIN,是 M0+ 上便宜且强的安全输出手段,目前只在 §11 隐含提及。</p>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><div class="k">收益</div><div class="v">hard-fault / parity / NMI 在<b>硬件层</b>把输出强制到安全态</div></div>
+      <div><div class="k">关键</div><div class="v">不依赖「已经故障的 CPU 还能跑代码」这一前提</div></div>
+    </div>
+    <div class="act"><div class="k">行动</div><div>在 §4.2 / §8 升为显式机制,与「闩锁直连输出驱动」的思路一致。</div></div>
+  </article>
+</section>
+
+<!-- ============ GATE C ============ -->
+<section class="group gr-adv" data-g="C">
+  <h3>闸门 C · 详细设计移交</h3>
+  <p class="note">不影响概念成立,承接到详细设计、编码规则与安全手册。</p>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">H7</div><div class="f-t">
+      <h4>12/16 within 1 ms 的确认窗在 DTI = 1 ms 时零余量</h4>
+      <p>62.5 µs × 16 恰好吃满最小 DTI,给采样抖动、ISR 抢占、硬件传播不留 slack。要么在 FMEDA 论证 PST 分配下仍有余量,要么在使用最快确认时限制 DTI 下限。</p></div></div>
+  </article>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">H8</div><div class="f-t">
+      <h4>启动自检范围是黑盒,且缺栈溢出监测</h4>
+      <p>建议枚举覆盖:核心寄存器、PC、寻址、Flash CRC、RAM march、栈。M0+ 无 MSPLIM,需用 canary 或填充图案加周期检查。</p></div></div>
+  </article>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">H9</div><div class="f-t">
+      <h4>Treact 的校核责任应写入安全手册</h4>
+      <p>数值完整性已用只读、CRC、量程校验、运行期拒收处理得当;缺的是「由谁在调试期对照 PST 分配校核」这一程序性措施。</p></div></div>
+  </article>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">S3</div><div class="f-t">
+      <h4>边沿中断与周期采样混用需明确规则</h4>
+      <p>EXTI 只置事件或唤醒,闩锁判定放在周期任务里做 n-of-m 确认;ISR 极简非阻塞,并防止噪声供电线上的 EXTI 风暴打满 CPU。</p></div></div>
+  </article>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">S4</div><div class="f-t">
+      <h4>使能回读必须取自真实硬件节点</h4>
+      <p>不能读 MCU 自己的输出锁存器,否则构成 stuck-pass。回读须从 OR 门输出或缓冲 OE 侧的节点取,这条应写进 §5.1 的引脚规则。</p></div></div>
+  </article>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">S6</div><div class="f-t">
+      <h4>令牌与故障记录的实现要点</h4>
+      <p>令牌用已知 RAM 区、用前校验反码、单调定时器时间戳,避免每 tick 动态构造。Flash 记录仅在进入安全态且供电稳定后写,故障 ISR 内绝不擦写;注意页擦除会停住取指,须论证或把例程放到 RAM 执行。</p></div></div>
+  </article>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">S7</div><div class="f-t">
+      <h4>工具链纪律是装得下的前提</h4>
+      <p>16 KB Flash 扣掉故障记录页只剩约 14 KB:必须 LL 或裸寄存器加 <code>-Os</code>,禁用完整 HAL;记功路径禁浮点(无 FPU,软浮点直接炸 WCET)、禁堆与 printf。</p></div></div>
+  </article>
+
+  <article class="f">
+    <div class="f-top"><div class="f-id">S8</div><div class="f-t">
+      <h4>故障注入钩子不得成为生产后门</h4>
+      <p>诊断覆盖率全靠故障注入证实,但测试插桩必须在生产固件中编译移除或在读保护下可证明失效——这与 FW-SR-18 的调试锁定存在张力,需定义插桩策略消解。</p></div></div>
+  </article>
+</section>
+
+<footer>
+  <div>核对方式:全文通读 + IC24 全 32 脚逐脚提网,与 <code>pstxnet.dat</code> 精确匹配</div>
+  <div>Rev A60 为唯一基准</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.fbtn');
+  var groups=document.querySelectorAll('.group');
+  var cards=document.querySelectorAll('.f');
+  var nds=document.querySelectorAll('.nd');
+  var bar=document.getElementById('selbar');
+  var nameEl=document.getElementById('selname');
+  var cntEl=document.getElementById('selcnt');
+  var clearBtn=document.getElementById('selclear');
+  var activeNode=null;
+
+  function keysOf(c){ return (c.dataset.nodes||'').split(' ').filter(Boolean); }
+  function clearHl(){ nds.forEach(function(n){n.classList.remove('hl','dim')}); }
+  function highlight(keys){
+    clearHl();
+    if(!keys.length) return;
+    nds.forEach(function(n){
+      if(keys.indexOf(n.dataset.node)>=0) n.classList.add('hl');
+      else n.classList.add('dim');
+    });
+  }
+  function applyFilter(){
+    var mode=document.querySelector('.fbtn[aria-pressed="true"]').dataset.f;
+    var shown=0;
+    cards.forEach(function(c){
+      var ok = mode==='all'
+        || (mode==='gr-block' && c.closest('.group').classList.contains('gr-block'))
+        || (mode==='hw' && c.dataset.hw==='1');
+      if(ok && activeNode) ok = keysOf(c).indexOf(activeNode)>=0;
+      c.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    groups.forEach(function(g){
+      var vis=false;
+      g.querySelectorAll('.f').forEach(function(c){ if(c.style.display!=='none') vis=true; });
+      g.style.display = vis ? '' : 'none';
+    });
+    return shown;
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      applyFilter();
+    });
+  });
+  nds.forEach(function(n){
+    function pick(){
+      var k=n.dataset.node;
+      activeNode = (activeNode===k) ? null : k;
+      cards.forEach(function(c){c.classList.remove('pin')});
+      if(activeNode){
+        highlight([activeNode]);
+        nameEl.textContent = n.getAttribute('aria-label') || activeNode;
+        cntEl.textContent = '\u2014 \u76f8\u5173\u53d1\u73b0 ' + applyFilter() + ' \u9879';
+        bar.classList.add('on');
+      } else {
+        clearHl(); bar.classList.remove('on'); applyFilter();
+      }
+    }
+    n.addEventListener('click',pick);
+    n.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); }
+    });
+  });
+  clearBtn.addEventListener('click',function(){
+    activeNode=null; clearHl(); bar.classList.remove('on'); applyFilter();
+  });
+  cards.forEach(function(c){
+    c.addEventListener('mouseenter',function(){ if(!activeNode) highlight(keysOf(c)); });
+    c.addEventListener('mouseleave',function(){ if(!activeNode) clearHl(); });
+    c.addEventListener('click',function(){
+      var k=keysOf(c); if(!k.length) return;
+      cards.forEach(function(x){x.classList.remove('pin')});
+      c.classList.add('pin');
+      highlight(k);
+      document.querySelector('.figs').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
+</script>
+</body>
+</html>

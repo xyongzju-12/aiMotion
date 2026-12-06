@@ -1,0 +1,92 @@
+[
+  {
+    "path": "reference\\AI Tuning for Servo Drive.pptx",
+    "bytes": 10991857,
+    "sha256": "d59d8dc8f856cff452788675b704fd41921b81f4432dfd2b00968ec1d38336e1"
+  },
+  {
+    "path": "reference\\LXM18H_Technical Update_20251105.pptx",
+    "bytes": 7326119,
+    "sha256": "186a35a34993bee771f1266505ffd4c97128044456cf5cfcb088b050765c519c"
+  },
+  {
+    "path": "reference\\LXM_ServoDrive_Roadmap_20260920.pptx",
+    "bytes": 702681,
+    "sha256": "923fabccd693021f57e32215e29adf63783803708c647fabe9895fde5e994234"
+  },
+  {
+    "path": "reference\\NextGen_LXM18H_Servo_Platform_FPGA_20260629.pptx",
+    "bytes": 215932,
+    "sha256": "ad285aa6b2a0fb77c83f4d00dafda271a49e3e1e71380f41c28f773bfecf1f11"
+  },
+  {
+    "path": "reference\\NextGen_Servo_Platform_Architecture_v4.1_20260428.pptx",
+    "bytes": 77436,
+    "sha256": "0d61111b0bb10e1e13348e32cc3f57badb8f3895b971f83ccb140539b2cd0986"
+  },
+  {
+    "path": "skills\\techpan\\references\\card1-fpga-platform-content.md",
+    "bytes": 7488,
+    "sha256": "135db8165a0bc610757fca9bba7166e6dfafa5e73f9b300baab1cd5a08ee1b4f"
+  },
+  {
+    "path": "skills\\techpan\\references\\techpan-card-content.md",
+    "bytes": 15865,
+    "sha256": "e2c828536b5428d53e3361ad6e8d74b0dcbc82ce71b9d94bd6c13882a1b4c2c6"
+  },
+  {
+    "path": "skills\\techpan\\references\\techpan-template-guide.md",
+    "bytes": 7147,
+    "sha256": "63dc2d3c036940a5e9ffbb35478e066ae97ee0cd61188ccfa39ebfb95f4fad7f"
+  },
+  {
+    "path": "skills\\techpan\\scripts\\generate_techpan.py",
+    "bytes": 16771,
+    "sha256": "d3397a074fefb6b328e89dc92121f1d0e05068328fd6c77d971277d25d294be2"
+  },
+  {
+    "path": "skills\\techpan\\SKILL.md",
+    "bytes": 12787,
+    "sha256": "33da223d3ac5bfbd067fd3e6a9114b55d3276fc884c89f173a60eea0c7faba09"
+  },
+  {
+    "path": "work\\extracted\\AI_Tuning_For_Servo_Drive_extracted.md",
+    "bytes": 2394,
+    "sha256": "534f5f7e921cdf1c1e097dbf771f0bd87175221c6511df8f6656fdbb99b0786e"
+  },
+  {
+    "path": "work\\extracted\\LXM18H_Technical_Update_extracted.md",
+    "bytes": 5344,
+    "sha256": "5f828e1ec22528c245fc7bc828ae2e71c6b0db7ab87ec4ff038d4645a2951628"
+  },
+  {
+    "path": "work\\extracted\\LXM_ServoDrive_Roadmap_extracted.md",
+    "bytes": 8661,
+    "sha256": "2b2961e34d8f3d561b0f81267cb0f5b0a7093ab6a5a57d25bceeea50aa65108f"
+  },
+  {
+    "path": "work\\extracted\\NextGen_LXM18H_FPGA_extracted.md",
+    "bytes": 7907,
+    "sha256": "ba8c74b40c93681925a0422de6c2397ca42105fddc3dc560a87fddbd97411a7d"
+  },
+  {
+    "path": "work\\extracted\\NextGen_Servo_Platform_Architecture_extracted.md",
+    "bytes": 12756,
+    "sha256": "565419d7fa90e4bed02edecc83816ea0b07769e1707ef30882a9436a7cef8d36"
+  },
+  {
+    "path": "work\\extracted\\Tecno_Card_Motion_PartX_extracted.md",
+    "bytes": 2477,
+    "sha256": "4ac971a7e6830e009d753dabaa3018edeb4a7902a3edd3307c34e37b9c5f7bae"
+  },
+  {
+    "path": "work\\Motion_Plan_Analysis_Summary.md",
+    "bytes": 10729,
+    "sha256": "354fc8b090ee325cb78c4671dcb1974f349f7222dd9947bf2bef27b34660dbcd"
+  },
+  {
+    "path": "work\\Tecno Card Motion_partX.pptx",
+    "bytes": 2197949,
+    "sha256": "f4b2a310f4da4d437ebe6fed65c072682c82989aa6bd7382f36120c4f5c7ab96"
+  }
+]

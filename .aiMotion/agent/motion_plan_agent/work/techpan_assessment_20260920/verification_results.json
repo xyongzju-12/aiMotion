@@ -1,0 +1,375 @@
+{
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "decks": [
+    {
+      "file": "AI Tuning for Servo Drive.pptx",
+      "slides": 2,
+      "pages": [
+        {
+          "slide": 1,
+          "embedded_images": 1
+        },
+        {
+          "slide": 2,
+          "embedded_images": 3
+        }
+      ]
+    },
+    {
+      "file": "LXM18H_Technical Update_20251105.pptx",
+      "slides": 21,
+      "pages": [
+        {
+          "slide": 1,
+          "embedded_images": 1
+        },
+        {
+          "slide": 2,
+          "embedded_images": 0
+        },
+        {
+          "slide": 3,
+          "embedded_images": 0
+        },
+        {
+          "slide": 4,
+          "embedded_images": 0
+        },
+        {
+          "slide": 5,
+          "embedded_images": 0
+        },
+        {
+          "slide": 6,
+          "embedded_images": 1
+        },
+        {
+          "slide": 7,
+          "embedded_images": 1
+        },
+        {
+          "slide": 8,
+          "embedded_images": 0
+        },
+        {
+          "slide": 9,
+          "embedded_images": 0
+        },
+        {
+          "slide": 10,
+          "embedded_images": 0
+        },
+        {
+          "slide": 11,
+          "embedded_images": 0
+        },
+        {
+          "slide": 12,
+          "embedded_images": 4
+        },
+        {
+          "slide": 13,
+          "embedded_images": 0
+        },
+        {
+          "slide": 14,
+          "embedded_images": 2
+        },
+        {
+          "slide": 15,
+          "embedded_images": 1
+        },
+        {
+          "slide": 16,
+          "embedded_images": 0
+        },
+        {
+          "slide": 17,
+          "embedded_images": 0
+        },
+        {
+          "slide": 18,
+          "embedded_images": 1
+        },
+        {
+          "slide": 19,
+          "embedded_images": 0
+        },
+        {
+          "slide": 20,
+          "embedded_images": 1
+        },
+        {
+          "slide": 21,
+          "embedded_images": 0
+        }
+      ]
+    },
+    {
+      "file": "LXM_ServoDrive_Roadmap_20260920.pptx",
+      "slides": 6,
+      "pages": [
+        {
+          "slide": 1,
+          "embedded_images": 0
+        },
+        {
+          "slide": 2,
+          "embedded_images": 4
+        },
+        {
+          "slide": 3,
+          "embedded_images": 0
+        },
+        {
+          "slide": 4,
+          "embedded_images": 0
+        },
+        {
+          "slide": 5,
+          "embedded_images": 0
+        },
+        {
+          "slide": 6,
+          "embedded_images": 0
+        }
+      ]
+    },
+    {
+      "file": "NextGen_LXM18H_Servo_Platform_FPGA_20260629.pptx",
+      "slides": 6,
+      "pages": [
+        {
+          "slide": 1,
+          "embedded_images": 6
+        },
+        {
+          "slide": 2,
+          "embedded_images": 5
+        },
+        {
+          "slide": 3,
+          "embedded_images": 13
+        },
+        {
+          "slide": 4,
+          "embedded_images": 5
+        },
+        {
+          "slide": 5,
+          "embedded_images": 13
+        },
+        {
+          "slide": 6,
+          "embedded_images": 4
+        }
+      ]
+    },
+    {
+      "file": "NextGen_Servo_Platform_Architecture_v4.1_20260428.pptx",
+      "slides": 9,
+      "pages": [
+        {
+          "slide": 1,
+          "embedded_images": 0
+        },
+        {
+          "slide": 2,
+          "embedded_images": 0
+        },
+        {
+          "slide": 3,
+          "embedded_images": 0
+        },
+        {
+          "slide": 4,
+          "embedded_images": 0
+        },
+        {
+          "slide": 5,
+          "embedded_images": 0
+        },
+        {
+          "slide": 6,
+          "embedded_images": 0
+        },
+        {
+          "slide": 7,
+          "embedded_images": 0
+        },
+        {
+          "slide": 8,
+          "embedded_images": 0
+        },
+        {
+          "slide": 9,
+          "embedded_images": 0
+        }
+      ]
+    },
+    {
+      "file": "Tecno Card Motion_partX.pptx",
+      "slides": 5,
+      "pages": [
+        {
+          "slide": 1,
+          "embedded_images": 2
+        },
+        {
+          "slide": 2,
+          "embedded_images": 1
+        },
+        {
+          "slide": 3,
+          "embedded_images": 0
+        },
+        {
+          "slide": 4,
+          "embedded_images": 0
+        },
+        {
+          "slide": 5,
+          "embedded_images": 0
+        }
+      ]
+    }
+  ],
+  "copy_comparison": [
+    {
+      "file": "references\\card1-fpga-platform-content.md",
+      "shared_exists": false,
+      "identical": false
+    },
+    {
+      "file": "references\\techpan-card-content.md",
+      "shared_exists": true,
+      "identical": true
+    },
+    {
+      "file": "references\\techpan-template-guide.md",
+      "shared_exists": true,
+      "identical": true
+    },
+    {
+      "file": "scripts\\generate_techpan.py",
+      "shared_exists": true,
+      "identical": true
+    },
+    {
+      "file": "SKILL.md",
+      "shared_exists": true,
+      "identical": false
+    }
+  ],
+  "cli_runs": [
+    {
+      "copy": "agent",
+      "exit_code": 1,
+      "stdout": "Parsed 5 cards from content file.\nGenerating Card 1: Servo Drive NG Platform — FPGA\n",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.venv\\Lib\\site-packages\\pptx\\slide.py\", line 254, in __getitem__\n    sldId = self._sldIdLst.sldId_lst[idx]\n            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^\nIndexError: list index out of range\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\motion_plan_agent\\skills\\techpan\\scripts\\generate_techpan.py\", line 455, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\motion_plan_agent\\skills\\techpan\\scripts\\generate_techpan.py\", line 439, in main\n    generator.generate_slide(\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        card_index=card[\"card_index\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        diagram_description=card.get(\"diagram_description\", \"\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\motion_plan_agent\\skills\\techpan\\scripts\\generate_techpan.py\", line 216, in generate_slide\n    slide = self._clone_slide(0)\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\motion_plan_agent\\skills\\techpan\\scripts\\generate_techpan.py\", line 108, in _clone_slide\n    source_slide = self.prs.slides[source_slide_index]\n                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.venv\\Lib\\site-packages\\pptx\\slide.py\", line 256, in __getitem__\n    raise IndexError(\"slide index out of range\")\nIndexError: slide index out of range\n"
+    },
+    {
+      "copy": "shared",
+      "exit_code": 1,
+      "stdout": "Parsed 5 cards from content file.\nGenerating Card 1: Servo Drive NG Platform — FPGA\n",
+      "stderr": "Traceback (most recent call last):\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.venv\\Lib\\site-packages\\pptx\\slide.py\", line 254, in __getitem__\n    sldId = self._sldIdLst.sldId_lst[idx]\n            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^\nIndexError: list index out of range\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\skill\\techpan\\scripts\\generate_techpan.py\", line 455, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\skill\\techpan\\scripts\\generate_techpan.py\", line 439, in main\n    generator.generate_slide(\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        card_index=card[\"card_index\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        diagram_description=card.get(\"diagram_description\", \"\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\skill\\techpan\\scripts\\generate_techpan.py\", line 216, in generate_slide\n    slide = self._clone_slide(0)\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\skill\\techpan\\scripts\\generate_techpan.py\", line 108, in _clone_slide\n    source_slide = self.prs.slides[source_slide_index]\n                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Workspace\\AI_MotionFW_Review\\.venv\\Lib\\site-packages\\pptx\\slide.py\", line 256, in __getitem__\n    raise IndexError(\"slide index out of range\")\nIndexError: slide index out of range\n"
+    }
+  ],
+  "parsing": [
+    {
+      "file": "techpan-card-content.md",
+      "cards": [
+        {
+          "id": 1,
+          "field_lengths": {
+            "title": 30,
+            "technology_description": 1029,
+            "potential_applications": 200,
+            "positive_impacts": 158,
+            "customer_benefits": 116,
+            "se_benefits": 107,
+            "diagram_description": 500
+          }
+        },
+        {
+          "id": 2,
+          "field_lengths": {
+            "title": 45,
+            "technology_description": 643,
+            "potential_applications": 98,
+            "positive_impacts": 102,
+            "customer_benefits": 90,
+            "se_benefits": 93,
+            "diagram_description": 500
+          }
+        },
+        {
+          "id": 3,
+          "field_lengths": {
+            "title": 9,
+            "technology_description": 460,
+            "potential_applications": 112,
+            "positive_impacts": 97,
+            "customer_benefits": 30,
+            "se_benefits": 103,
+            "diagram_description": 500
+          }
+        },
+        {
+          "id": 4,
+          "field_lengths": {
+            "title": 30,
+            "technology_description": 360,
+            "potential_applications": 83,
+            "positive_impacts": 106,
+            "customer_benefits": 38,
+            "se_benefits": 88,
+            "diagram_description": 500
+          }
+        },
+        {
+          "id": 5,
+          "field_lengths": {
+            "title": 26,
+            "technology_description": 483,
+            "potential_applications": 74,
+            "positive_impacts": 98,
+            "customer_benefits": 17,
+            "se_benefits": 71,
+            "diagram_description": 479
+          }
+        }
+      ]
+    },
+    {
+      "file": "card1-fpga-platform-content.md",
+      "cards": [
+        {
+          "id": 1,
+          "field_lengths": {
+            "title": 66,
+            "technology_description": 2084,
+            "potential_applications": 288,
+            "positive_impacts": 248,
+            "customer_benefits": 272,
+            "se_benefits": 287,
+            "diagram_description": 500
+          }
+        }
+      ]
+    }
+  ],
+  "api_probe": {
+    "slides_before": 5,
+    "slides_after_one_card": 6,
+    "new_slide_pictures": 0,
+    "out_of_bounds": [
+      {
+        "name": "TextBox 7",
+        "top": -32818,
+        "left": 5106753
+      }
+    ],
+    "diagram_placeholder": true
+  }
+}

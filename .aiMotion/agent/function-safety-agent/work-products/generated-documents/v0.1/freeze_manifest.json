@@ -1,0 +1,158 @@
+{
+  "version": "v0.1",
+  "status": "Frozen for read-only assessment, not approved safety baseline",
+  "files": [
+    {
+      "path": "architecture.png",
+      "sha256": "b600071229bca9cb7d689a645b87cfa80bce83d676a2b2b48b99f144c95d1123"
+    },
+    {
+      "path": "build_v01.py",
+      "sha256": "0e05d3105c873ce9730d77d85727860910b6f8d9ca3ded6bba7977357600d777"
+    },
+    {
+      "path": "device_verification.json",
+      "sha256": "32eb0bdd737ac5a442d976159f2254f1a8975aad1a007a219b6ad91bb4aafa0a"
+    },
+    {
+      "path": "generation_validation.json",
+      "sha256": "6f252e064985bffc45bc108d92d3ad8fa780fbadb31d646d72f08453ba213411"
+    },
+    {
+      "path": "LXM18H_STO_SC_FW_v0.1.docx",
+      "sha256": "9bbc9e853621fed78e5ea90a153a51eb5f5beb0dc285d06c66adba00464e9f5e"
+    },
+    {
+      "path": "LXM18H_STO_SC_FW_v0.1.md",
+      "sha256": "e1fb7a5ff53fad561f505e0bfcd8944221fd6bc1a58fe44f12f0a39c56f35868"
+    },
+    {
+      "path": "LXM18H_STO_SRS_FW_v0.1.docx",
+      "sha256": "4ffed449193b18f52254725acf4c992886ed5bab2e5dff056e4f95e4316dda59"
+    },
+    {
+      "path": "LXM18H_STO_SRS_FW_v0.1.md",
+      "sha256": "e9a9b3964ed61b17ce48c505f8546da32f14c3f38e9e5d270864db83fcef19ab"
+    },
+    {
+      "path": "preview/SC/page_001.emf",
+      "sha256": "ac0c826b737c666505db8c712a0181566ae80a3bdd14cb241f2bd4254a67f911"
+    },
+    {
+      "path": "preview/SC/page_001.png",
+      "sha256": "7f5b6a0139eb6bb77dce008ef5cf9e1426aa5e0c26425ee11b2bb0329bd0f371"
+    },
+    {
+      "path": "preview/SC/page_002.emf",
+      "sha256": "04353946ce035bf5a55a87b412d9b41b933d36a7f41cbf45c169d565351bf96f"
+    },
+    {
+      "path": "preview/SC/page_002.png",
+      "sha256": "e3d9dc1af8543470e3ccabfcbc8473aeef1db58c83f282deafa78e7aa87e668a"
+    },
+    {
+      "path": "preview/SC/page_003.emf",
+      "sha256": "302eba4d0c2ff465d0b0291c00b245513ad481c8f2a2b5f0739024daf4cbf629"
+    },
+    {
+      "path": "preview/SC/page_003.png",
+      "sha256": "1470fb9e53baf7693ee1f9970634281304448fcb531880d1be2f5eb68788f4c1"
+    },
+    {
+      "path": "preview/SC/page_004.emf",
+      "sha256": "5d58587be026dd7a1660eb372f275c3bd5d942281e7a5c82cee1b3c13fd1c655"
+    },
+    {
+      "path": "preview/SC/page_004.png",
+      "sha256": "5d281dc93ea246b659b0ea3b54bf6c19a4c1acdddd42c70e7fada3467d3e2e74"
+    },
+    {
+      "path": "preview/SC/page_010.emf",
+      "sha256": "b16a2176d9063ea6f44374f2e9c5fd09df41005fa79d6d3bbe220b40a99cfa7d"
+    },
+    {
+      "path": "preview/SC/page_010.png",
+      "sha256": "2f321a94a58b03280646f398839309211318713b32d7a640d7b994087fac9db3"
+    },
+    {
+      "path": "preview/SC/pages.json",
+      "sha256": "7091e6e3bc7a56463396c97f0269ebb2baa6d8c837e3dcf4f880d9c422103cf0"
+    },
+    {
+      "path": "preview/SRS/page_001.emf",
+      "sha256": "3961248dedba6e456595ed97386f77895c35a83af5c3329210ea0357edd570e8"
+    },
+    {
+      "path": "preview/SRS/page_001.png",
+      "sha256": "85d044cb94ac29e02fe8700bc1f7b7a9d700c8db7a66e1294e56c5a2575079b9"
+    },
+    {
+      "path": "preview/SRS/page_002.emf",
+      "sha256": "9d88d40b74f361b1d658c804a73764baf6baf5a27b1386fb6273fe3b62680c13"
+    },
+    {
+      "path": "preview/SRS/page_002.png",
+      "sha256": "b079993b3c40342e847a4acad330ca398eecc32e1c2f80ae861868284ec2c0d9"
+    },
+    {
+      "path": "preview/SRS/page_003.emf",
+      "sha256": "7325f80a916deec4b0dee32e6703b5a2cb13431de90a2d682a35303eefbbe3df"
+    },
+    {
+      "path": "preview/SRS/page_003.png",
+      "sha256": "a1fafd48c7f0d976b5c84706e9af62ce046fe7581b2bb96d9f16a1fde900f015"
+    },
+    {
+      "path": "preview/SRS/page_004.emf",
+      "sha256": "a4b72e492f4be5be29612ea5aa54ff8812262443e70f6b0f5b61ec9f2761d4ff"
+    },
+    {
+      "path": "preview/SRS/page_004.png",
+      "sha256": "4cac252368dec3ac095456700229e64d880af170a5db0d05dbfd21a4ec7e7747"
+    },
+    {
+      "path": "preview/SRS/page_012.emf",
+      "sha256": "83e25103d51e311ee6105cb3a7341c8895869a28bd33d397bfbb6c69dbed44d4"
+    },
+    {
+      "path": "preview/SRS/page_012.png",
+      "sha256": "d4ec0c4bad2c6b978b5065b376a63ac93c386710181a8ea58805f6c1ba162696"
+    },
+    {
+      "path": "preview/SRS/page_022.emf",
+      "sha256": "942c646802712b0069921b177eaab52b5aa808280fae1783fa56fc0341e795fc"
+    },
+    {
+      "path": "preview/SRS/page_022.png",
+      "sha256": "58ea6414e5a6cdc7ea64e219dd1c0a3150eb5b11d0f2c9ee8ee403e5539f7c3d"
+    },
+    {
+      "path": "preview/SRS/pages.json",
+      "sha256": "3663d13ecfe0409fe4857e34ea59fb76345c3f4cb5e6abc180a18d7444bb7ab0"
+    },
+    {
+      "path": "requirements.json",
+      "sha256": "16c4c1882f8759e03bc9a6e6727c0efeab75efcc4b4978f5889558376d1fd79f"
+    },
+    {
+      "path": "source_manifest.json",
+      "sha256": "812b6b92b1e0d6bcdc7e5ac7c9c5b3d606f2ecc9f03056a31f3b067c6994d6b5"
+    },
+    {
+      "path": "states.png",
+      "sha256": "144bb706a6be29c31089da7d94bc85ae3fc844edfebfbe41725afb639bd81e24"
+    },
+    {
+      "path": "template_alignment.json",
+      "sha256": "a9c77d9b2e3ffe0c9ca93222a4ccade16cfe05a38d51a87376fc7e25d8b0f1c0"
+    },
+    {
+      "path": "traceability.json",
+      "sha256": "1513f63cc52c851cacfc972be143d536d5ba203506e2a40aea0de90f5d8daadd"
+    },
+    {
+      "path": "traceability.md",
+      "sha256": "80356528e7c9e823a6b037d0bc767cc6064bdc6618af869adb7048124169882d"
+    }
+  ]
+}

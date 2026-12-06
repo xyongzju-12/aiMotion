@@ -1,0 +1,43 @@
+flowchart TB
+    subgraph L1["Layer 1 — STO hardware · diagnosed objects · credited actuation"]
+        direction LR
+        SUP["Supply monitors"]
+        OPTO["Opto input stages<br/>test loops A / B"]
+        ENA["Channel enable networks"]
+        BUF["Output buffers<br/>primary OE · secondary OE"]
+        BUFT["Buffer-test path"]
+        SUP -. powers .-> OPTO
+        OPTO --> ENA --> BUF
+        BUFT -. diagnoses .-> BUF
+    end
+    subgraph L2["Layer 2 — Safety-MCU · credited diagnostic firmware · SC 2"]
+        direction LR
+        GATE["Admission gate<br/>config CRC · options · reset cause"]
+        ACQ["Acquisition<br/>per-input filtering"]
+        ENG["Diagnostic engines A/B<br/>consistency · supply · buffer"]
+        TOK["Completion token set<br/>sole evidence path"]
+        SM["Diagnostic state machine"]
+        LATCH["Fault latch<br/>not self-clearing"]
+        OUT["Output driver<br/>safe defaults first"]
+        WDG["Windowed watchdog<br/>token-fed refresh"]
+        GATE --> SM
+        ACQ --> ENG --> TOK --> SM --> LATCH --> OUT
+        TOK --> WDG
+        WDG -. "reset re-enters via safe defaults" .-> OUT
+    end
+    subgraph L3["Layer 3 — RZ/T2M · outside the boundary · non-safety"]
+        direction LR
+        DISP["Status display · fault history"]
+        CMD["Re-enable and fault-reset requests<br/>permissive only · never a credited value"]
+    end
+    L1 == "F1 · sense and feedback — credited DC input" ==> L2
+    L2 -- "F2 · additive inhibit only — NOT the credited actuation" --> L1
+    L2 -- "F3 · status report — not credited" --> L3
+    L1 ~~~ L2
+    L2 ~~~ L3
+    classDef hw fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    classDef ns fill:#f4f6f8,stroke:#8a97a5,color:#333;
+    class SUP,OPTO,ENA,BUF,BUFT hw;
+    class GATE,ACQ,ENG,TOK,SM,LATCH,OUT,WDG sw;
+    class DISP,CMD ns;

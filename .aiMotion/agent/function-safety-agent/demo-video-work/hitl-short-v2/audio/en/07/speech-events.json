@@ -1,0 +1,134 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  7,
+        "Text":  "Version"
+    },
+    {
+        "Char":  8,
+        "At":  0.495,
+        "Length":  3,
+        "Text":  "two"
+    },
+    {
+        "Char":  12,
+        "At":  0.725,
+        "Length":  9,
+        "Text":  "preserves"
+    },
+    {
+        "Char":  22,
+        "At":  1.2249999999999999,
+        "Length":  9,
+        "Text":  "forty-one"
+    },
+    {
+        "Char":  32,
+        "At":  1.7899999999999998,
+        "Length":  12,
+        "Text":  "requirements"
+    },
+    {
+        "Char":  45,
+        "At":  2.4499999999999997,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  49,
+        "At":  2.5949999999999998,
+        "Length":  4,
+        "Text":  "adds"
+    },
+    {
+        "Char":  54,
+        "At":  2.9099999999999997,
+        "Length":  5,
+        "Text":  "three"
+    },
+    {
+        "Char":  61,
+        "At":  4.135,
+        "Length":  3,
+        "Text":  "All"
+    },
+    {
+        "Char":  65,
+        "At":  4.31,
+        "Length":  3,
+        "Text":  "six"
+    },
+    {
+        "Char":  69,
+        "At":  4.63,
+        "Length":  8,
+        "Text":  "findings"
+    },
+    {
+        "Char":  78,
+        "At":  5.185,
+        "Length":  6,
+        "Text":  "remain"
+    },
+    {
+        "Char":  85,
+        "At":  5.545,
+        "Length":  4,
+        "Text":  "open"
+    },
+    {
+        "Char":  91,
+        "At":  6.795,
+        "Length":  7,
+        "Text":  "Missing"
+    },
+    {
+        "Char":  99,
+        "At":  7.17,
+        "Length":  8,
+        "Text":  "evidence"
+    },
+    {
+        "Char":  108,
+        "At":  7.5649999999999995,
+        "Length":  6,
+        "Text":  "blocks"
+    },
+    {
+        "Char":  115,
+        "At":  7.9949999999999992,
+        "Length":  7,
+        "Text":  "release"
+    },
+    {
+        "Char":  124,
+        "At":  9.3899999999999988,
+        "Length":  8,
+        "Text":  "Proposed"
+    },
+    {
+        "Char":  133,
+        "At":  9.875,
+        "Length":  6,
+        "Text":  "owners"
+    },
+    {
+        "Char":  140,
+        "At":  10.229999999999999,
+        "Length":  5,
+        "Text":  "await"
+    },
+    {
+        "Char":  146,
+        "At":  10.52,
+        "Length":  5,
+        "Text":  "human"
+    },
+    {
+        "Char":  152,
+        "At":  10.885,
+        "Length":  12,
+        "Text":  "confirmation"
+    }
+]

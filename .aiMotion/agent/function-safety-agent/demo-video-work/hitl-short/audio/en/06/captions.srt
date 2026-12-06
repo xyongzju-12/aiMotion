@@ -1,0 +1,7 @@
+1
+00:00:00,100 --> 00:00:04,880
+The assessor role raises six findings without editing frozen version one.
+
+2
+00:00:04,880 --> 00:00:08,955
+This same-AI role review is not independent human assessment.

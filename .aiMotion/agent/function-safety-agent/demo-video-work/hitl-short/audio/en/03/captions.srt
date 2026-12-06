@@ -1,0 +1,7 @@
+1
+00:00:00,100 --> 00:00:04,755
+Planning fixes scope, inputs, assumptions, and deliverables.
+
+2
+00:00:04,755 --> 00:00:07,585
+Missing evidence remains a quality gate.

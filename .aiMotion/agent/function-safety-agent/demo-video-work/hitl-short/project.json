@@ -1,0 +1,772 @@
+{
+  "title": {
+    "zh": "人类在环：功能安全 AI 助手",
+    "en": "Human-in-the-Loop: Functional Safety AI"
+  },
+  "demo": false,
+  "max_seconds": 120,
+  "languages": {
+    "zh": {
+      "voice": "Chinese captions - no voiceover",
+      "rate": "+0%",
+      "caption_only": true
+    },
+    "en": {
+      "voice": "Microsoft Zira Desktop",
+      "rate": "+0%",
+      "local_rate": 0
+    }
+  },
+  "stages": [
+    {
+      "id": "context",
+      "label": {
+        "zh": "场景",
+        "en": "Context"
+      }
+    },
+    {
+      "id": "architecture",
+      "label": {
+        "zh": "架构",
+        "en": "Architecture"
+      }
+    },
+    {
+      "id": "planning",
+      "label": {
+        "zh": "规划",
+        "en": "Planning"
+      }
+    },
+    {
+      "id": "hardware",
+      "label": {
+        "zh": "硬件证据",
+        "en": "Hardware"
+      }
+    },
+    {
+      "id": "generation",
+      "label": {
+        "zh": "生成",
+        "en": "Generation"
+      }
+    },
+    {
+      "id": "assessment",
+      "label": {
+        "zh": "评审",
+        "en": "Assessment"
+      }
+    },
+    {
+      "id": "revision",
+      "label": {
+        "zh": "修订",
+        "en": "Revision"
+      }
+    },
+    {
+      "id": "human",
+      "label": {
+        "zh": "人类在环",
+        "en": "Human review"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "stage": "context",
+      "budget_seconds": 10,
+      "narration": {
+        "zh": "这次演示从一项全新的功能安全任务开始。工程师确定范围、审阅证据，并始终对决策和结果负责。",
+        "en": "One fresh functional safety task. The engineer defines scope, reviews evidence, and remains accountable for decisions and outcomes."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "人负责决策，AI 辅助工作",
+          "subtitle": "场景",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-01-slide1.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "人负责决策，AI 辅助工作",
+              "body": "Real evidence / current run",
+              "source": "slide1 / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "People own decisions. AI assists the work.",
+          "subtitle": "Context",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-01-slide1.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "People own decisions. AI assists the work.",
+              "body": "Real evidence / current run",
+              "source": "slide1 / current run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "02",
+      "stage": "architecture",
+      "budget_seconds": 12,
+      "narration": {
+        "zh": "一个主 Agent 负责规划、路由和质量门。四项直接调用的 Skill 支持硬件分析、设计、评审和标准解释；设计角色在修订时复用。",
+        "en": "One main agent routes four direct Skills: hardware analysis, design, assessment, and standards. Design is reused for revision."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "一个 Agent，四项直接调用的 Skill",
+          "subtitle": "架构",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-02-slide2.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "一个 Agent，四项直接调用的 Skill",
+              "body": "Real evidence / current run",
+              "source": "slide2 / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "One agent. Four direct Skills.",
+          "subtitle": "Architecture",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-02-slide2.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "One agent. Four direct Skills.",
+              "body": "Real evidence / current run",
+              "source": "slide2 / current run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "03",
+      "stage": "planning",
+      "budget_seconds": 8,
+      "narration": {
+        "zh": "先确认输入版本、安全边界、假设和交付物。历史产物不作重放；未满足的证据条件仍是质量门。",
+        "en": "Planning fixes scope, inputs, assumptions, and deliverables. Missing evidence remains a quality gate."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "先确认边界和输入基线",
+          "subtitle": "规划",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-03-plan.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "先确认边界和输入基线",
+              "body": "Real evidence / current run",
+              "source": "plan / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "Start with scope and a controlled baseline",
+          "subtitle": "Planning",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-03-plan.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "Start with scope and a controlled baseline",
+              "body": "Real evidence / current run",
+              "source": "plan / current run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "stage": "hardware",
+      "budget_seconds": 14,
+      "narration": {
+        "zh": "硬件 Skill 先确定性解析网表，再核对 PDF，追踪双通道 STO、诊断回路和共享资源。STM32 承担测试、监测和抑制接口；连接关系不证明安全等级。",
+        "en": "The hardware Skill parses netlists before checking PDFs. It traces STO, diagnostics, and shared resources. Connectivity alone proves no safety integrity."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "从真实 Skill 到硬件证据",
+          "subtitle": "硬件证据",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-04-skill.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "从真实 Skill 到硬件证据",
+              "body": "Real evidence / current run",
+              "source": "skill / current run"
+            },
+            {
+              "at": 4.47,
+              "image": "media/zh-04-hardware.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "从真实 Skill 到硬件证据",
+              "body": "Real evidence / current run",
+              "source": "hardware / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "From actual Skill instructions to hardware evidence",
+          "subtitle": "Hardware",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-04-skill.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "From actual Skill instructions to hardware evidence",
+              "body": "Real evidence / current run",
+              "source": "skill / current run"
+            },
+            {
+              "at": 4.47,
+              "image": "media/en-04-hardware.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "From actual Skill instructions to hardware evidence",
+              "body": "Real evidence / current run",
+              "source": "hardware / current run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "stage": "generation",
+      "budget_seconds": 24,
+      "narration": {
+        "zh": "先建立 Safety Concept 架构，再推导 SRS。使用 IC24 STM32C031K4U6，保留业主确认的 SC 2 分配；SIL 3 与 PL e 仍是目标。四十一条需求覆盖二十四个概念要素，并链接来源、验收、验证与阻塞项。双向追溯检查通过，但安全测试尚未执行。",
+        "en": "Safety Concept precedes SRS. The STM32 uses the owner-confirmed software capability two allocation. SIL three and PL e remain targets. Forty-one requirements link twenty-four concepts to evidence and verification. Trace checks pass; safety tests remain unexecuted."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "架构先行，需求可追溯",
+          "subtitle": "生成",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-05-concept.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "架构先行，需求可追溯",
+              "body": "Real evidence / current run",
+              "source": "concept / current run"
+            },
+            {
+              "at": 12,
+              "image": "media/zh-05-requirement.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "架构先行，需求可追溯",
+              "body": "Real evidence / current run",
+              "source": "requirement / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "Architecture first. Traceable requirements follow.",
+          "subtitle": "Generation",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-05-concept.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "Architecture first. Traceable requirements follow.",
+              "body": "Real evidence / current run",
+              "source": "concept / current run"
+            },
+            {
+              "at": 12,
+              "image": "media/en-05-requirement.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "Architecture first. Traceable requirements follow.",
+              "body": "Real evidence / current run",
+              "source": "requirement / current run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "stage": "assessment",
+      "budget_seconds": 12,
+      "narration": {
+        "zh": "评审角色只读挑战冻结的 v0.1，提出六项发现。这是同一 AI 的分角色检查，并非组织独立的人类评审；每项发现都要求闭环证据。",
+        "en": "The assessor role raises six findings without editing frozen version one. This same-AI role review is not independent human assessment."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "只读挑战，六项发现仍未关闭",
+          "subtitle": "评审",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-06-assessment.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "只读挑战，六项发现仍未关闭",
+              "body": "Real evidence / current run",
+              "source": "assessment / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "Read-only challenge. Six findings remain open.",
+          "subtitle": "Assessment",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-06-assessment.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "Read-only challenge. Six findings remain open.",
+              "body": "Real evidence / current run",
+              "source": "assessment / current run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "07",
+      "stage": "revision",
+      "budget_seconds": 14,
+      "narration": {
+        "zh": "v0.2 保留原四十一条需求，新增三条，并链接发现响应与变更表。文档一致性通过，但六项发现仍未关闭；缺失证据继续阻塞放行。所有负责人分配仍待人确认。",
+        "en": "Version two preserves forty-one requirements and adds three. All six findings remain open. Missing evidence blocks release. Proposed owners await human confirmation."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "修订文档，不削弱安全要求",
+          "subtitle": "修订",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-07-revision.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "修订文档，不削弱安全要求",
+              "body": "Real evidence / current run",
+              "source": "revision / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "Revise documents. Preserve safety obligations.",
+          "subtitle": "Revision",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-07-revision.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "Revise documents. Preserve safety obligations.",
+              "body": "Real evidence / current run",
+              "source": "revision / current run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "stage": "human",
+      "budget_seconds": 24,
+      "narration": {
+        "zh": "核心原则是 Human-in-the-Loop：人类始终对决策和结果负责。AI 辅助活动必须让人能够理解、追溯并解释。人审阅输入、行动、证据和未解决事项，再决定是否接受变更。生成草案不等于批准或认证。",
+        "en": "Human-in-the-Loop is the design principle. Humans remain accountable for decisions and outcomes. AI-assisted activities remain understandable, traceable, and explainable by humans. People review inputs, actions, evidence, and unresolved issues before accepting changes. Generated drafts are not approval or certification."
+      },
+      "visual": {
+        "zh": {
+          "type": "evidence",
+          "title": "Human-in-the-Loop / 人类在环",
+          "subtitle": "人类在环",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/zh-08-human.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "Human-in-the-Loop / 人类在环",
+              "body": "Concept illustration",
+              "source": "human / current run"
+            }
+          ]
+        },
+        "en": {
+          "type": "evidence",
+          "title": "Human-in-the-Loop",
+          "subtitle": "Human review",
+          "source": "Current run / 2026-10-08",
+          "cards": [],
+          "cues": [
+            {
+              "at": 0,
+              "image": "media/en-08-human.png",
+              "imageSize": [
+                1920,
+                1080
+              ],
+              "crop": [
+                0,
+                0,
+                1920,
+                1080
+              ],
+              "box": [
+                70,
+                230,
+                1780,
+                700
+              ],
+              "title": "Human-in-the-Loop",
+              "body": "Concept illustration",
+              "source": "human / current run"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

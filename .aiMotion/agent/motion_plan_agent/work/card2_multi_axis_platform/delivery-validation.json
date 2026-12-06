@@ -1,0 +1,28 @@
+{
+  "card1_preserved": true,
+  "card1_source_matches_visible_content": true,
+  "local_links_checked": 18,
+  "card2_slides": 1,
+  "editable_nodes": 7,
+  "editable_edges": 7,
+  "placeholder_check": "pass",
+  "regression_tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "independent_visual_review": "pass after fixes",
+  "artifacts": {
+    "Card2_Multi_Axis_Platform.pptx": {
+      "bytes": 38103,
+      "sha256": "8a4b061863cea487e43b9b06c4ed574bb016f9079702fed04a8a2504f8402a8e"
+    },
+    "rendered\\cards.pdf": {
+      "bytes": 163861,
+      "sha256": "ec68b926bd7298fd26130b70a8ce171e6cedec9f499cb76709f048e1c087593b"
+    },
+    "rendered\\slide-01.png": {
+      "bytes": 162361,
+      "sha256": "3d7725cbb832081bfb9359d38f6f2cfc8aa26302496b7c9cace32ef05c7e13ba"
+    }
+  }
+}

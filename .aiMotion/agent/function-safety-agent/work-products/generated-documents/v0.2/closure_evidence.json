@@ -1,0 +1,74 @@
+{
+  "EVD-INPUT": {
+    "finding_id": "FSA-STO-001",
+    "owner": "System / Hardware",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Approved interface specification, requirement links and boundary/fault test procedures.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-DTI": {
+    "finding_id": "FSA-STO-002",
+    "owner": "Firmware / FMEDA / V&V",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Approved test envelope, fault-specific interval analysis, WCET and worst-case target traces.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-VARIANT": {
+    "finding_id": "FSA-STO-003",
+    "owner": "Hardware / System / V&V",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Released BOM, continuity records, authority truth tables and drive-level fault results.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-FINAL": {
+    "finding_id": "FSA-STO-003",
+    "owner": "Hardware / System / V&V",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Released BOM, continuity records, authority truth tables and drive-level fault results.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-ALLOCATION": {
+    "finding_id": "FSA-STO-004",
+    "owner": "FSM / System",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Allocation record, scope reconciliation, standards register and reviewed software/validation tailoring.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-STANDARDS": {
+    "finding_id": "FSA-STO-004",
+    "owner": "FSM / System",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Allocation record, scope reconciliation, standards register and reviewed software/validation tailoring.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-INTEGRITY": {
+    "finding_id": "FSA-STO-005",
+    "owner": "FMEDA / Hardware / V&V",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Reviewed calculations, mission assumptions, DFA/CCF evidence and trace-linked fault/timing/environmental results.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-VALIDATION": {
+    "finding_id": "FSA-STO-005",
+    "owner": "FMEDA / Hardware / V&V",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Reviewed calculations, mission assumptions, DFA/CCF evidence and trace-linked fault/timing/environmental results.",
+    "actual_evidence": [],
+    "approval": null
+  },
+  "EVD-OWNERS": {
+    "finding_id": "FSA-STO-006",
+    "owner": "FSM",
+    "status": "OPEN - required evidence not supplied",
+    "required_closure_evidence": "Reviewed ownership register reflected consistently in the SRS and registry.",
+    "actual_evidence": [],
+    "approval": null
+  }
+}

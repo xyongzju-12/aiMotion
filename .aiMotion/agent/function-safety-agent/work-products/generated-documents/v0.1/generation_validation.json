@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "concept_elements": 24,
+  "requirements": 41,
+  "bidirectional_traceability": true,
+  "orphan_concepts": [],
+  "orphan_requirements": [],
+  "word_record_content_parity": true,
+  "templates_unchanged": true,
+  "source_hashes_unchanged": true,
+  "hardware_gaps_retained": 13,
+  "open_parameter_groups": 12,
+  "device_checks": "PASS",
+  "word_reopening": {
+    "SC": {
+      "page_count": 14,
+      "all_record_ids_present": true
+    },
+    "SRS": {
+      "page_count": 27,
+      "all_record_ids_present": true
+    }
+  },
+  "independent_assessment_performed": false,
+  "implementation_or_safety_tests_executed": false,
+  "gate": "CONDITIONAL draft review; BLOCKED safety-credit baseline/release"
+}

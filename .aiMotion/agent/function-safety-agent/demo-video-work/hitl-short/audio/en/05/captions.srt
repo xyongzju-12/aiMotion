@@ -1,0 +1,23 @@
+1
+00:00:00,100 --> 00:00:03,320
+Safety Concept precedes SRS.
+
+2
+00:00:03,320 --> 00:00:08,890
+The STM32 uses the owner-confirmed software capability two allocation.
+
+3
+00:00:08,890 --> 00:00:12,000
+SIL three and PL e remain targets.
+
+4
+00:00:12,000 --> 00:00:15,440
+Forty-one requirements link twenty-four concepts to evidence and
+
+5
+00:00:15,440 --> 00:00:17,140
+verification.
+
+6
+00:00:17,140 --> 00:00:21,540
+Trace checks pass; safety tests remain unexecuted.

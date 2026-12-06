@@ -1,0 +1,43 @@
+1. Plan the generation and review of a new firmware Safety Concept and SRS.
+Confirm the safety boundary, input baseline, assumptions, Skill sequence,
+deliverables, and quality gates. Provide the plan before execution.
+
+2. Use safety-sch-analyzer to extract hardware safety principles from:
+- .aiMotion/reference_base/Control_board/v3.0_0729
+- .aiMotion/reference_base/Power_board
+
+Follow the skill workflow: deterministic netlist parsing, then PDF verification.
+Deliver dual-channel STO paths, diagnostic loops, shared resources,
+safety-boundary diagrams, and an evidence table. Distinguish verified facts,
+inferences, and items requiring confirmation.
+Save outputs in work-products/hardware-analysis/.
+
+3. Use safety-expert to generate Safety Concept and SRS v0.1 from the owner
+requirements and this run's hardware evidence. Follow the templates in:
+.aiMotion/agent/function-safety-agent/work-products/concept_template/
+
+Establish the Safety Concept architecture first, derive the SRS, and
+cross-check bidirectional traceability. Link requirements to sources,
+concept sections, acceptance criteria, and verification methods.
+
+Apply IEC 61508-3 at systematic capability SC 2, as an owner-provided
+external-assessor-confirmed allocation; IEC 61508-2 for DC/SFF;
+IEC 61800-5-2 for STO; and EN ISO 13849-1 for PL e software/validation.
+Use IC24 STM32C031K4U6 as the Safety-MCU; verify device specifications.
+Treat SIL 3 / PL e as targets. Reuse template format, not legacy claims.
+
+4.Use safety-assessor to independently review the frozen Safety Concept
+and SRS v0.1 without modifying them.
+
+Check boundaries, hardware consistency, requirement verifiability,
+bidirectional traceability, and template alignment. For each finding,
+provide its ID, severity, affected section or requirement, evidence,
+corrective action, and required closure evidence.
+
+5. Use safety-expert to respond to each finding and generate Safety Concept
+and SRS v0.2, preserving v0.1. Deliver finding responses and a change table
+linked to finding IDs and affected sections or requirements.
+
+Maintain consistency and traceability. Do not weaken safety requirements
+to close findings. Keep unresolved items explicitly tracked as blockers.
+

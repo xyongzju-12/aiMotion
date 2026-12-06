@@ -1,0 +1,63 @@
+﻿{
+    "renderer":  "Microsoft PowerPoint",
+    "slides":  2,
+    "overflow_findings":  [
+                              {
+                                  "slide":  1,
+                                  "shape":  "Title 12",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  102,
+                                  "available_height":  60.7681884765625
+                              },
+                              {
+                                  "slide":  1,
+                                  "shape":  "Rectangle 10",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  33.6,
+                                  "available_height":  30.068425178527832
+                              },
+                              {
+                                  "slide":  1,
+                                  "shape":  "Rectangle 21",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  33.6,
+                                  "available_height":  30.068345069885254
+                              },
+                              {
+                                  "slide":  1,
+                                  "shape":  "Rectangle 22",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  33.6,
+                                  "available_height":  30.068425178527832
+                              },
+                              {
+                                  "slide":  1,
+                                  "shape":  "Rectangle 24",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  67.2,
+                                  "available_height":  65.638821601867676
+                              },
+                              {
+                                  "slide":  1,
+                                  "shape":  "Rectangle 65",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  33.6,
+                                  "available_height":  30.068425178527832
+                              },
+                              {
+                                  "slide":  1,
+                                  "shape":  "Rectangle 66",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  33.6,
+                                  "available_height":  30.068345069885254
+                              },
+                              {
+                                  "slide":  1,
+                                  "shape":  "Rectangle 67",
+                                  "issue":  "text-height-overflow",
+                                  "bound_height":  33.6,
+                                  "available_height":  30.068425178527832
+                              }
+                          ],
+    "visual_review":  "inspect PNGs separately"
+}

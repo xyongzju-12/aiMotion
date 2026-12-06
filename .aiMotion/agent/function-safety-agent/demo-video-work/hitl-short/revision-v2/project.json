@@ -1,0 +1,273 @@
+{
+  "title": {
+    "zh": "人类在环：功能安全 AI 助手",
+    "en": "Human-in-the-Loop: Functional Safety AI"
+  },
+  "demo": false,
+  "max_seconds": 120,
+  "languages": {
+    "zh": {
+      "voice": "Chinese captions - no voiceover",
+      "rate": "+0%",
+      "caption_only": true
+    },
+    "en": {
+      "voice": "Microsoft Zira Desktop",
+      "rate": "+0%",
+      "local_rate": 0
+    }
+  },
+  "stages": [
+    {
+      "id": "methodology",
+      "label": {
+        "zh": "方法论",
+        "en": "Methodology"
+      }
+    },
+    {
+      "id": "application",
+      "label": {
+        "zh": "应用示例",
+        "en": "Application"
+      }
+    },
+    {
+      "id": "planning",
+      "label": {
+        "zh": "1 规划",
+        "en": "1 Planning"
+      }
+    },
+    {
+      "id": "evidence",
+      "label": {
+        "zh": "2 证据",
+        "en": "2 Evidence"
+      }
+    },
+    {
+      "id": "design",
+      "label": {
+        "zh": "3 设计",
+        "en": "3 Design"
+      }
+    },
+    {
+      "id": "assessment",
+      "label": {
+        "zh": "4 评审",
+        "en": "4 Assessment"
+      }
+    },
+    {
+      "id": "delivery",
+      "label": {
+        "zh": "5 修订与交付",
+        "en": "5 Revision & Delivery"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "stage": "methodology",
+      "budget_seconds": 10,
+      "narration": {
+        "zh": "方法论将横向工作流与纵向工具链结合。人指导和审阅每个阶段；经过审阅的证据与经验支持下一轮迭代。",
+        "en": "The methodology combines one workflow and one toolchain. Humans guide each stage; reviewed evidence and lessons support the next iteration."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "AI 辅助运动控制固件开发方法论",
+          "subtitle": "方法论",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "AI-Assisted Motion Firmware Development Methodology",
+          "subtitle": "Methodology",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    },
+    {
+      "id": "02",
+      "stage": "application",
+      "budget_seconds": 14,
+      "narration": {
+        "zh": "这是方法论的一个应用示例。一个功能安全 Agent 直接调用四项 Skill，将硬件证据连接到概念设计与评审。目录树展示实际包结构。",
+        "en": "Here, the functional safety agent applies that methodology through four direct Skills. It connects hardware evidence to concept design and review."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "功能安全 Agent：从硬件逻辑到概念设计",
+          "subtitle": "应用示例",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "Function safety agent: from hardware logic to concept design",
+          "subtitle": "Application",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    },
+    {
+      "id": "03",
+      "stage": "planning",
+      "budget_seconds": 10,
+      "narration": {
+        "zh": "先确认输入版本、安全边界、假设和交付物。历史产物不作重放；未满足的证据条件仍是质量门。",
+        "en": "Planning fixes scope, inputs, assumptions, and deliverables. Missing evidence remains a quality gate."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "1 规划：确认边界和输入基线",
+          "subtitle": "1 规划",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "1 Planning: scope and a controlled baseline",
+          "subtitle": "1 Planning",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    },
+    {
+      "id": "04",
+      "stage": "evidence",
+      "budget_seconds": 16,
+      "narration": {
+        "zh": "硬件 Skill 先确定性解析网表，再核对 PDF，追踪双通道 STO、诊断回路和共享资源。STM32 承担测试、监测和抑制接口；连接关系不证明安全等级。",
+        "en": "The hardware Skill parses netlists before checking PDFs. It traces STO, diagnostics, and shared resources. Connectivity alone proves no safety integrity."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "2 证据：来源、硬件逻辑与边界",
+          "subtitle": "2 证据",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "2 Evidence: sources, hardware logic and boundaries",
+          "subtitle": "2 Evidence",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    },
+    {
+      "id": "05",
+      "stage": "design",
+      "budget_seconds": 28,
+      "narration": {
+        "zh": "先建立 Safety Concept 架构，再推导 SRS。使用 IC24 STM32C031K4U6，保留业主确认的 SC 2 分配；SIL 3 与 PL e 仍是目标。四十一条需求覆盖二十四个概念要素，并链接来源、验收、验证与阻塞项。双向追溯检查通过，但安全测试尚未执行。",
+        "en": "Safety Concept precedes SRS. The STM32 uses the owner-confirmed software capability two allocation. SIL three and PL e remain targets. Forty-one requirements link twenty-four concepts to evidence and verification. Trace checks pass; safety tests remain unexecuted."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "3 设计：架构先行，需求可追溯",
+          "subtitle": "3 设计",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "3 Design: architecture first, traceable requirements follow",
+          "subtitle": "3 Design",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    },
+    {
+      "id": "06",
+      "stage": "assessment",
+      "budget_seconds": 16,
+      "narration": {
+        "zh": "评审角色只读挑战冻结的 v0.1，提出六项发现。这是同一 AI 的分角色检查，并非组织独立的人类评审；每项发现都要求闭环证据。",
+        "en": "The assessor role raises six findings without editing frozen version one. This same-AI role review is not independent human assessment."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "4 评审：只读挑战与发现",
+          "subtitle": "4 评审",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "4 Assessment: read-only challenge and findings",
+          "subtitle": "4 Assessment",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    },
+    {
+      "id": "07",
+      "stage": "delivery",
+      "budget_seconds": 12,
+      "narration": {
+        "zh": "v0.2 保留原四十一条需求，新增三条，并链接发现响应与变更表。文档一致性通过，但六项发现仍未关闭；缺失证据继续阻塞放行。所有负责人分配仍待人确认。",
+        "en": "Version two preserves forty-one requirements and adds three. All six findings remain open. Missing evidence blocks release. Proposed owners await human confirmation."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "5 修订与交付：保留安全要求",
+          "subtitle": "5 修订与交付",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "5 Revision and Delivery: preserve safety obligations",
+          "subtitle": "5 Revision & Delivery",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    },
+    {
+      "id": "08",
+      "stage": "delivery",
+      "budget_seconds": 12,
+      "narration": {
+        "zh": "Human-in-the-Loop 贯穿全过程：人指导和审阅规划、证据、设计、评审、修订与交付。人类始终对决策和结果负责。AI 辅助活动必须让人能够理解、追溯并解释。生成草案不等于批准或认证。",
+        "en": "Human-in-the-Loop applies throughout. People guide and review every stage, from planning through delivery. Humans remain accountable for decisions and outcomes. AI-assisted activities remain understandable, traceable, and explainable by humans. Generated drafts are not approval or certification."
+      },
+      "visual": {
+        "zh": {
+          "type": "cards",
+          "title": "Human-in-the-Loop / 人类在环",
+          "subtitle": "5 修订与交付",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        },
+        "en": {
+          "type": "cards",
+          "title": "Human-in-the-Loop",
+          "subtitle": "5 Revision & Delivery",
+          "source": "Current run / 2026-10-08",
+          "cards": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+flowchart LR
+    classDef root fill:#181F24,stroke:#181F24,color:#FFFFFF
+    classDef agent fill:#009530,stroke:#009530,color:#FFFFFF
+    classDef skill fill:#007090,stroke:#007090,color:#FFFFFF
+    classDef layer fill:#F6B038,stroke:#F6B038,color:#181F24
+    classDef knowledge fill:#6E48A0,stroke:#6E48A0,color:#FFFFFF
+    classDef sibling fill:#E6EDE8,stroke:#A8B8AD,color:#181F24
+
+    Root["agents/motor_control_agent"]:::root
+    Orchestrator["motor-control-agent.agent.md\nAlgorithm analyst / theorist / innovator"]:::agent
+    Readme["README.md\nPackage guide"]:::sibling
+
+    CodeArch["code_architecture_agent\n(structural ground truth)"]:::sibling
+    FuncSafety["function-safety-agent\n(safety authority)"]:::sibling
+
+    %% Layer 1 - loop control
+    L1["Layer 1 - Loop Control"]:::layer
+    Curr["skills/current-loop-control\nFOC current PI / decoupling / EMF FF"]:::skill
+    PosVel["skills/position-velocity-loop\nspeed 62.5us + position 250us cascade"]:::skill
+    Obs["skills/observer\nspeed/disturbance/back-EMF observer"]:::skill
+    FW["skills/field-weakening\nvoltage-limit ellipse / Id demag"]:::skill
+    FF["skills/feedforward-filter\nFF + PT1/PT2/lead-lag/notch"]:::skill
+
+    %% Layer 2 - identification & tuning
+    L2["Layer 2 - Identification & Tuning"]:::layer
+    Inertia["skills/inertia-identification\nonline RLS + wake-and-shake"]:::skill
+    Rigid["skills/rigidity-setting\nrigidity level -> gain/bandwidth"]:::skill
+    ATG["skills/auto-tuning-atg\none-touch tuning orchestrator"]:::skill
+
+    %% Layer 3 - suppression & compensation
+    L3["Layer 3 - Suppression & Compensation"]:::layer
+    Reson["skills/resonance-suppression\nhigh-freq adaptive notch + FFT"]:::skill
+    MidFreq["skills/mid-freq-vibration\nmid-freq anti-resonance"]:::skill
+    Friction["skills/friction-compensation\nCoulomb/viscous/Stribeck"]:::skill
+
+    %% Layer 4 - parameter support
+    L4["Layer 4 - Parameter Support (cross-cutting)"]:::layer
+    Param["skills/motor-control-parameter\nindex/scaling/default consistency"]:::skill
+
+    Reference["reference\nread-only source evidence"]:::knowledge
+    WorkProducts["work-products\nderivations / Bode / proposals"]:::knowledge
+
+    Root --> Orchestrator
+    Root --> Readme
+    Root --> Reference
+    Root --> WorkProducts
+
+    CodeArch -. "structure ground truth" .-> Orchestrator
+    Orchestrator -. "defer safety changes" .-> FuncSafety
+
+    Orchestrator --> L1
+    Orchestrator --> L2
+    Orchestrator --> L3
+    Orchestrator --> L4
+
+    L1 --> Curr
+    L1 --> PosVel
+    L1 --> Obs
+    L1 --> FW
+    L1 --> FF
+    L2 --> Inertia
+    L2 --> Rigid
+    L2 --> ATG
+    L3 --> Reson
+    L3 --> MidFreq
+    L3 --> Friction
+    L4 --> Param
+
+    %% control-signal collaboration (dashed)
+    Curr -. "iq/id ref -> PWM" .-> PosVel
+    PosVel -. "torque ref" .-> Curr
+    Obs -. "estimated speed/pos" .-> PosVel
+    Obs -. "back-EMF" .-> FW
+    FW -. "Id demag cmd" .-> Curr
+    FF -. "shaped ref / FF torque" .-> PosVel
+
+    Inertia -. "J estimate" .-> Rigid
+    Rigid -. "base gains" .-> ATG
+    ATG -. "invokes" .-> Inertia
+    ATG -. "invokes" .-> Rigid
+    ATG -. "invokes" .-> FF
+    ATG -. "invokes" .-> Reson
+
+    Reson -. "notch band" .-> Curr
+    MidFreq -. "damping" .-> PosVel
+    Friction -. "comp torque" .-> PosVel
+
+    %% every numeric change routes through parameters
+    Curr -. "gains" .-> Param
+    PosVel -. "gains" .-> Param
+    Obs -. "bandwidth" .-> Param
+    FF -. "coeffs" .-> Param
+    Reson -. "notch freq/depth" .-> Param
+    ATG -. "tuned set" .-> Param
+
+    Reference -. "feeds" .-> Orchestrator
+    WorkProducts -. "produced by" .-> Orchestrator

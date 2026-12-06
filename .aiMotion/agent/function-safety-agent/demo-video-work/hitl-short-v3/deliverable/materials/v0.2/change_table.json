@@ -1,0 +1,188 @@
+{
+  "version": "v0.2",
+  "changes": [
+    {
+      "id": "CHG-001",
+      "finding_id": "FSA-STO-001",
+      "sections": [
+        "SC 2.1",
+        "SRS 2.2/3.2/7"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-001",
+        "STO-SC_FW-024"
+      ],
+      "requirement_ids": [
+        "STO-SRS_FW-S-001",
+        "STO-SRS_FW-S-002",
+        "STO-SRS_FW-NS-002",
+        "STO-SRS_FW-S-017"
+      ],
+      "change": "Add a controlled external STO input-contract requirement and an approval gate; do not place firmware filtering in the hardware demand-response path.",
+      "closure_evidence_ids": [
+        "EVD-INPUT"
+      ],
+      "status": "Proposed correction; finding Open"
+    },
+    {
+      "id": "CHG-002",
+      "finding_id": "FSA-STO-002",
+      "sections": [
+        "SC 4.5/4.6",
+        "SRS 4.2"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-015",
+        "STO-SC_FW-016",
+        "STO-SC_FW-011"
+      ],
+      "requirement_ids": [
+        "STO-SRS_FW-DIAG-001",
+        "STO-SRS_FW-DIAG-002",
+        "STO-SRS_FW-DIAG-003",
+        "STO-SRS_FW-DIAG-004",
+        "STO-SRS_FW-DIAG-005",
+        "STO-SRS_FW-DIAG-011",
+        "STO-SRS_FW-DIAG-017"
+      ],
+      "change": "Specify a per-fault state/test/deadline matrix and inhibited-before-expiry constraint. Keep RUN injection prohibited until approved and validated; do not substitute a longer DTI.",
+      "closure_evidence_ids": [
+        "EVD-DTI"
+      ],
+      "status": "Proposed correction; finding Open"
+    },
+    {
+      "id": "CHG-003",
+      "finding_id": "FSA-STO-003",
+      "sections": [
+        "SC 4.7",
+        "SRS 4.1/4.3/4.2/5"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-017",
+        "STO-SC_FW-007",
+        "STO-SC_FW-021"
+      ],
+      "requirement_ids": [
+        "STO-SRS_FW-S-005",
+        "STO-SRS_FW-S-006",
+        "STO-SRS_FW-DIAG-016",
+        "STO-SRS_FW-FFI-005"
+      ],
+      "change": "Link the approved assembly and final-gate evidence separately to inhibition requirements; retain unknown driver, bias, mating and card-authority states as blockers.",
+      "closure_evidence_ids": [
+        "EVD-VARIANT",
+        "EVD-FINAL"
+      ],
+      "status": "Proposed correction; finding Open"
+    },
+    {
+      "id": "CHG-004",
+      "finding_id": "FSA-STO-004",
+      "sections": [
+        "SC 1.2/2.2.2",
+        "SRS 2.1"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-002",
+        "STO-SC_FW-022"
+      ],
+      "requirement_ids": [
+        "STO-SRS_FW-S-008"
+      ],
+      "change": "Retain the owner-confirmed SC 2 allocation and identify missing allocation scope/restrictions, standards editions, EN adoption and software/validation tailoring records.",
+      "closure_evidence_ids": [
+        "EVD-ALLOCATION",
+        "EVD-STANDARDS"
+      ],
+      "status": "Proposed correction; finding Open"
+    },
+    {
+      "id": "CHG-005",
+      "finding_id": "FSA-STO-005",
+      "sections": [
+        "SC 3.7/6.3",
+        "SRS 6/4.2"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-010",
+        "STO-SC_FW-023",
+        "STO-SC_FW-003"
+      ],
+      "requirement_ids": [
+        "STO-SRS_FW-S-016",
+        "STO-SRS_FW-DIAG-005",
+        "STO-SRS_FW-DIAG-014",
+        "STO-SRS_FW-DIAG-015"
+      ],
+      "change": "Separate planned verification cases from executed evidence; keep IEC DC/SFF/PFH and PL e calculations, shared-resource/fan DFA and fault/environmental validation as release gates.",
+      "closure_evidence_ids": [
+        "EVD-INTEGRITY",
+        "EVD-VALIDATION"
+      ],
+      "status": "Proposed correction; finding Open"
+    },
+    {
+      "id": "CHG-006",
+      "finding_id": "FSA-STO-006",
+      "sections": [
+        "SC 6.2",
+        "All SRS records"
+      ],
+      "concept_ids": [
+        "STO-SC_FW-022"
+      ],
+      "requirement_ids": [
+        "STO-SRS_FW-S-001",
+        "STO-SRS_FW-S-002",
+        "STO-SRS_FW-S-003",
+        "STO-SRS_FW-S-004",
+        "STO-SRS_FW-S-005",
+        "STO-SRS_FW-S-006",
+        "STO-SRS_FW-S-007",
+        "STO-SRS_FW-S-008",
+        "STO-SRS_FW-S-009",
+        "STO-SRS_FW-S-010",
+        "STO-SRS_FW-S-011",
+        "STO-SRS_FW-S-012",
+        "STO-SRS_FW-S-013",
+        "STO-SRS_FW-S-014",
+        "STO-SRS_FW-S-015",
+        "STO-SRS_FW-S-016",
+        "STO-SRS_FW-DIAG-001",
+        "STO-SRS_FW-DIAG-002",
+        "STO-SRS_FW-DIAG-003",
+        "STO-SRS_FW-DIAG-004",
+        "STO-SRS_FW-DIAG-005",
+        "STO-SRS_FW-DIAG-006",
+        "STO-SRS_FW-DIAG-007",
+        "STO-SRS_FW-DIAG-008",
+        "STO-SRS_FW-DIAG-009",
+        "STO-SRS_FW-DIAG-010",
+        "STO-SRS_FW-DIAG-011",
+        "STO-SRS_FW-DIAG-012",
+        "STO-SRS_FW-DIAG-013",
+        "STO-SRS_FW-DIAG-014",
+        "STO-SRS_FW-DIAG-015",
+        "STO-SRS_FW-DIAG-016",
+        "STO-SRS_FW-FFI-001",
+        "STO-SRS_FW-FFI-002",
+        "STO-SRS_FW-FFI-003",
+        "STO-SRS_FW-FFI-004",
+        "STO-SRS_FW-FFI-005",
+        "STO-SRS_FW-NS-001",
+        "STO-SRS_FW-NS-002",
+        "STO-SRS_FW-NS-003",
+        "STO-SRS_FW-NS-004",
+        "STO-SRS_FW-S-017",
+        "STO-SRS_FW-DIAG-017",
+        "STO-SRS_FW-NS-005"
+      ],
+      "change": "Assign proposed accountable owner and approval-owner roles to every requirement; require human review of ownership rather than declaring assignment approved.",
+      "closure_evidence_ids": [
+        "EVD-OWNERS"
+      ],
+      "status": "Proposed correction; finding Open"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+flowchart LR
+    classDef root fill:#181F24,stroke:#181F24,color:#FFFFFF
+    classDef agent fill:#009530,stroke:#009530,color:#FFFFFF
+    classDef persona fill:#00734A,stroke:#00734A,color:#FFFFFF
+    classDef skill fill:#007090,stroke:#007090,color:#FFFFFF
+    classDef layer fill:#F6B038,stroke:#F6B038,color:#181F24
+    classDef knowledge fill:#6E48A0,stroke:#6E48A0,color:#FFFFFF
+    classDef sibling fill:#E6EDE8,stroke:#A8B8AD,color:#181F24
+
+    Root["agents/code_agent/tuning_agent"]:::root
+    Orchestrator["tuning-agent.agent.md\nAuto-tuning flow orchestrator"]:::agent
+    Readme["README.md\nPackage guide"]:::sibling
+
+    %% sibling agents in the fleet
+    CodeArch["code_architecture_agent\n(structural ground truth)"]:::sibling
+    MotorCtrl["motor_control_agent\n(control laws & sub-algorithms)"]:::sibling
+    FuncSafety["function-safety-agent\n(safety authority)"]:::sibling
+    Param["motor_control_agent/\nmotor-control-parameter\n(param write target)"]:::sibling
+
+    %% three regimes
+    R["Skills by automation regime"]:::layer
+    OneTouch["skills/one-touch-tuning\nstatic: rigidity level -> gains"]:::skill
+    Auto["skills/auto-tuning\nsequenced: excite->ID->rigidity->FF->suppress->validate"]:::skill
+    Adaptive["skills/adaptive-tuning\ncontinuous: online notch/inertia/gain"]:::skill
+    Persona["servo-adaptive-tuning-expert.agent.md\nembedded persona: stability proof / guards / RT budget"]:::persona
+
+    Root --> Orchestrator
+    Root --> Readme
+
+    %% fleet relationships
+    CodeArch -. "structure ground truth" .-> Orchestrator
+    MotorCtrl -. "control laws invoked per stage" .-> Orchestrator
+    Orchestrator -. "defer safety-relevant tuning" .-> FuncSafety
+
+    %% regime routing
+    Orchestrator --> R
+    R --> OneTouch
+    R --> Auto
+    R --> Adaptive
+    Adaptive --> Persona
+
+    %% regime escalation (dashed)
+    OneTouch -. "needs identification -> escalate" .-> Auto
+    Auto -. "needs live adaptation -> escalate" .-> Adaptive
+    Adaptive -. "deep stability / RT budget" .-> Persona
+
+    %% each stage invokes a motor_control_agent sub-algorithm
+    Auto -. "invokes: inertia-id / rigidity / feedforward / resonance" .-> MotorCtrl
+    Adaptive -. "wraps: resonance / inertia / mid-freq" .-> MotorCtrl
+    OneTouch -. "uses: rigidity-setting map" .-> MotorCtrl
+
+    %% every numeric change routes through parameters
+    OneTouch -. "gains" .-> Param
+    Auto -. "tuned set" .-> Param
+    Adaptive -. "adapted params" .-> Param
+    Persona -. "adapted params" .-> Param

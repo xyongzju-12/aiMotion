@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "LXM18H-CODE-REVIEW-RULES",
+  "result_policy": {
+    "allowed": ["PASS", "FAIL", "NOT_RUN", "NOT_APPLICABLE", "NEEDS_REVIEW", "NO_CANDIDATE"],
+    "candidate_scan_is_proof": false,
+    "not_run_is_pass": false,
+    "severity_from_rule_level_only": false
+  },
+  "rules": [
+    {
+      "id": "MOD-001",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "New control modules follow the team module skeleton",
+      "applicability": ["new firmware control module"],
+      "verification": {"mode": "REVIEW", "procedure": "Compare header/source, public surface, and build entry with ModuleName.hpp/.cpp."},
+      "evidence_required": ["new files", "build integration", "reference comparison"],
+      "source_refs": [".aiMotion/reference_base/Coding_Standard/Servo_Drive_FW_modular_Design_Guidance_v2.2.docx", ".aiMotion/reference_base/Coding_Standard/ModuleName.hpp", ".aiMotion/reference_base/Coding_Standard/ModuleName.cpp"]
+    },
+    {
+      "id": "MOD-002",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "Lifecycle order and state guards are explicit",
+      "applicability": ["module with Init, Start, Calculate, or Stop lifecycle"],
+      "verification": {"mode": "REVIEW", "procedure": "Trace Init -> Start -> Calculate -> Stop plus repeated and invalid calls; verify initialized/started guards."},
+      "evidence_required": ["state variables", "entry guards", "error and reset paths"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "MOD-003",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "A-class and B-class parameter timing is preserved",
+      "applicability": ["module configuration parameter change"],
+      "verification": {"mode": "REVIEW", "procedure": "Trace parameter binding, copies, Init, and Calculate reads; compare effective-time annotation."},
+      "evidence_required": ["parameter declaration", "binding and copy sites", "effective-time behavior"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "MOD-004",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "Input, configuration, and output access boundaries are enforced",
+      "applicability": ["module public interface change"],
+      "verification": {"mode": "REVIEW", "procedure": "Inspect visibility and all output write references; OutputVar remains private/read-only externally."},
+      "evidence_required": ["class declaration", "getters", "write-reference search"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "MOD-005",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "Calculate validates bound inputs before side effects",
+      "applicability": ["real-time Calculate path or pointer binding change"],
+      "verification": {"mode": "REVIEW", "procedure": "Inspect the top of Calculate, every dereference, early return, and output state after rejection."},
+      "evidence_required": ["pointer checks", "first side effect", "rejected-call output behavior"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md", ".aiMotion/reference_base/Coding_Standard/ModuleName.cpp"]
+    },
+    {
+      "id": "MOD-006",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "Cross-context data has an explicit synchronization contract",
+      "applicability": ["ISR, task, DMA, or multi-core shared state"],
+      "verification": {"mode": "REVIEW", "procedure": "List writers/readers and execution contexts; verify volatile/atomicity/critical section and required memory barrier."},
+      "evidence_required": ["all access sites", "execution contexts", "platform synchronization primitive"],
+      "source_refs": [".github/copilot-instructions.md", ".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "MOD-007",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "State and resource ownership is single and lifecycle-complete",
+      "applicability": ["persistent state or resource change"],
+      "verification": {"mode": "REVIEW", "procedure": "Find every writer and reset; verify Init, Stop, fault, and restart behavior cannot retain unintended stale state."},
+      "evidence_required": ["owner", "all write sites", "reset and fault paths"],
+      "source_refs": [".aiMotion/reference_base/Coding_Standard/Servo_Drive_FW_modular_Design_Guidance_v2.2.docx"]
+    },
+    {
+      "id": "MOD-008",
+      "category": "MODULARITY",
+      "level": "MUST",
+      "title": "Dependency, generated-code, and build boundaries stay consistent",
+      "applicability": ["interface, include, generated input/output, or build file change"],
+      "verification": {"mode": "REVIEW", "procedure": "Trace changed interfaces to callers and targets; verify generator source and generated outputs belong to the same revision."},
+      "evidence_required": ["impact chain", "build target entries", "generation provenance when applicable"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "STD-001",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Changed C and C++ files pass repository clang-format",
+      "applicability": ["changed *.c, *.cpp, *.h, *.hpp"],
+      "verification": {"mode": "TOOL", "procedure": "Run once per changed file from repository root.", "command": ["clang-format", "--style=file", "--dry-run", "--Werror", "<changed-file>"]},
+      "evidence_required": ["tool version", "file list", "command", "exit code"],
+      "source_refs": [".clang-format", ".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "STD-002",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Headers have pragma-once and a unique include guard",
+      "applicability": ["new or changed project header"],
+      "verification": {"mode": "REVIEW", "procedure": "Inspect the complete header and search the repository for guard collisions."},
+      "evidence_required": ["header prologue", "header epilogue", "guard uniqueness search"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "STD-003",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Changed identifiers follow team naming and abbreviation rules",
+      "applicability": ["new or renamed C/C++ identifier"],
+      "verification": {"mode": "REVIEW", "procedure": "Classify each changed declaration and compare prefix, semantics, and abbreviation with the naming table."},
+      "evidence_required": ["declaration location", "identifier category", "expected form"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "STD-004",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Changed public APIs carry complete contract documentation",
+      "applicability": ["new or behaviorally changed public API"],
+      "verification": {"mode": "REVIEW", "procedure": "Compare signature with Doxygen brief, parameter direction/unit, preconditions, notes, timing and protection behavior."},
+      "evidence_required": ["API declaration", "Doxygen block", "behavioral contract"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "STD-005",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Runtime dynamic memory is prohibited",
+      "applicability": ["added C/C++ lines"],
+      "verification": {"mode": "CANDIDATE_SCAN", "procedure": "Inspect lexical hits in code context; comments, strings, declarations, and unrelated identifiers are not proof.", "patterns": ["\\b(?:new|delete|malloc|calloc|realloc|free)\\b"]},
+      "evidence_required": ["changed line", "resolved symbol or language construct", "allocation lifetime"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "STD-006",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Exceptions, RTTI, and dynamic polymorphism are prohibited",
+      "applicability": ["added C++ lines"],
+      "verification": {"mode": "CANDIDATE_SCAN", "procedure": "Inspect lexical hits in syntax context.", "patterns": ["\\b(?:try|catch|throw|dynamic_cast|typeid|virtual)\\b"]},
+      "evidence_required": ["changed line", "syntax context"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "STD-007",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Type-erased callbacks, capturing lambdas, and recursion are prohibited",
+      "applicability": ["callback or call-graph change"],
+      "verification": {"mode": "REVIEW", "procedure": "Scan for std::function and lambda captures, then inspect the bounded call graph for direct or indirect recursion."},
+      "evidence_required": ["callback type", "capture list", "call graph when applicable"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "STD-008",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Mutable global state is prohibited",
+      "applicability": ["new namespace, file-static, or external state"],
+      "verification": {"mode": "REVIEW", "procedure": "Inspect linkage, mutability, initialization order, access points, and owner."},
+      "evidence_required": ["definition", "linkage", "writers and initialization"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "STD-009",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "ISR paths remain bounded and non-blocking",
+      "applicability": ["ISR or interrupt-reachable change"],
+      "verification": {"mode": "REVIEW", "procedure": "Trace the ISR call chain and reject mutex, delay, allocation, blocking I/O, or unbounded work."},
+      "evidence_required": ["ISR entry", "bounded call chain", "worst-case behavior"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "STD-010",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "MISRA and Coverity claims require scoped pipeline evidence",
+      "applicability": ["firmware C/C++ change"],
+      "verification": {"mode": "TOOL", "procedure": "Obtain the approved analyzer report for the exact SHA and applicable target; reconcile deviations."},
+      "evidence_required": ["tool and ruleset version", "exact SHA/target", "findings", "approved deviations"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "STD-011",
+      "category": "PROGRAMMING_STANDARD",
+      "level": "MUST",
+      "title": "Changed behavior has tests and retains safety routing",
+      "applicability": ["behavioral firmware change"],
+      "verification": {"mode": "REVIEW", "procedure": "Map behavior and boundaries to executed tests; preserve separate safety routing where triggered."},
+      "evidence_required": ["behavior-to-test map", "execution result", "safety route status"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "SYN-001",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Language modes are C11 and C++17",
+      "applicability": ["C/C++ source or build configuration change"],
+      "verification": {"mode": "TOOL", "procedure": "Compile the affected product target and tests with recorded language flags and compiler version."},
+      "evidence_required": ["compiler version", "language flags", "target", "exit code"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "SYN-002",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Post-C++17 syntax is not introduced",
+      "applicability": ["added C++ lines"],
+      "verification": {"mode": "CANDIDATE_SCAN", "procedure": "Inspect hits and confirm with the configured C++17 product compiler.", "patterns": ["\\b(?:concept|requires|co_await|co_yield|co_return)\\b", "^\\s*(?:export\\s+)?module\\b", "^\\s*import\\s+[A-Za-z_]"]},
+      "evidence_required": ["changed line", "compiler mode and result"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "SYN-003",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "C++ null pointers use nullptr",
+      "applicability": ["added C++ pointer expression"],
+      "verification": {"mode": "CANDIDATE_SCAN", "procedure": "Inspect NULL hits and integer-zero expressions in pointer type context.", "patterns": ["\\bNULL\\b"]},
+      "evidence_required": ["changed expression", "static pointer type"],
+      "source_refs": [".github/copilot-instructions.md", ".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "SYN-004",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Unsafe casts are prohibited",
+      "applicability": ["added C++ cast expression"],
+      "verification": {"mode": "CANDIDATE_SCAN", "procedure": "Inspect reinterpret_cast hits and manually inspect C-style casts using AST/compiler diagnostics.", "patterns": ["\\breinterpret_cast\\s*<"]},
+      "evidence_required": ["source and target types", "range, alignment, and aliasing reasoning"],
+      "source_refs": [".github/copilot-instructions.md", ".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "SYN-005",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Control expressions have boolean semantics",
+      "applicability": ["changed if, while, or for condition"],
+      "verification": {"mode": "REVIEW", "procedure": "Resolve the static type and ensure comparisons are explicit and semantically bounded."},
+      "evidence_required": ["condition", "operand types", "boundary behavior"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "SYN-006",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Initialization, lifetime, and return paths are defined",
+      "applicability": ["local variable, pointer, reference, or return-flow change"],
+      "verification": {"mode": "REVIEW", "procedure": "Trace def-use and every return path; reject uninitialized reads and references/pointers to locals."},
+      "evidence_required": ["definition", "all reads", "lifetime and return paths"],
+      "source_refs": [".github/copilot-instructions.md", ".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "SYN-007",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Array and pointer access has a range proof",
+      "applicability": ["changed indexing, pointer arithmetic, or dereference"],
+      "verification": {"mode": "REVIEW", "procedure": "Trace length provenance and prove lower/upper bounds for normal, empty, and maximum inputs."},
+      "evidence_required": ["index or pointer expression", "length source", "boundary cases"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "SYN-008",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Division and floating-point results are guarded",
+      "applicability": ["changed division or floating-point expression"],
+      "verification": {"mode": "REVIEW", "procedure": "Verify divisor checks, finite/range handling, units, saturation, and zero/extreme inputs."},
+      "evidence_required": ["expression", "input range and units", "zero/non-finite behavior"],
+      "source_refs": [".github/copilot-instructions.md"]
+    },
+    {
+      "id": "SYN-009",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Conversions preserve width, sign, enum, and bool semantics",
+      "applicability": ["changed assignment, comparison, arithmetic, cast, or call argument"],
+      "verification": {"mode": "REVIEW", "procedure": "Resolve promoted/source/destination types and test extrema for narrowing, wrap, and comparison inversion."},
+      "evidence_required": ["types", "range assumptions", "extreme-value result"],
+      "source_refs": [".github/instructions/servo-cpp-naming.instructions.md"]
+    },
+    {
+      "id": "SYN-010",
+      "category": "SYNTAX_BOUNDARY",
+      "level": "MUST",
+      "title": "Variadics and unsafe preprocessor paths are prohibited",
+      "applicability": ["changed include, macro, or conditional compilation"],
+      "verification": {"mode": "CANDIDATE_SCAN", "procedure": "Inspect stdarg hits, then review macro expansion and every affected product configuration.", "patterns": ["<stdarg\\.h>", "\\bva_(?:list|start|arg|end|copy)\\b"]},
+      "evidence_required": ["changed directive or macro", "expanded form", "configuration coverage"],
+      "source_refs": [".github/copilot-instructions.md"]
+    }
+  ]
+}

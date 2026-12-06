@@ -1,0 +1,44 @@
+# 04_LXM18DeviceDefaultCalibration.ble
+write 1 11    1413829460  #login, test
+
+# Calabrarion gains for Vdc, Iu, Iv
+write 7181 6  1000      # uiIuGainFactor;  
+write 7182 6  1000      # uiIvGainFactor;  
+write 7183 6  1000      # uiVdcGainFactor; 
+
+# Calabrarion gains for Analog input /analog output
+write 7198 6  1000      # lAnalogIn0_slop1;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7199 6  1000      # lAnalogIn0_slop2;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7200 6  1000      # lAnalogIn1_slop1;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7201 6  1000      # lAnalogIn1_slop2;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7702 6  0         # lAnalogIn0_offset1;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7704 6  0         # lAnalogIn0_offset2;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7706 6  0         # lAnalogIn1_offset1;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7708 6  0         # lAnalogIn1_offset2;  defalut value for analog_0 gain calibration (digits), manufacturing test
+write 7210 6  1000      # lAnalogOut0_slop1;  defalut value for analogout_0 gain calibration (digits), manufacturing test
+write 7211 6  1000      # lAnalogOut0_slop2;  defalut value for analogout_0 gain calibration (digits), manufacturing test
+write 7212 6  1000      # lAnalogOut1_slop1;  defalut value for analogout_1 gain calibration (digits), manufacturing test
+write 7213 6  1000      # lAnalogOut1_slop2;  defalut value for analogout_1 gain calibration (digits), manufacturing test
+write 7214 6  0         # lAnalogOut0_offset1;  defalut value for analogout_1 gain calibration (digits), manufacturing test
+write 7215 6  0         # lAnalogOut0_offset2;  defalut value for analogout_1 gain calibration (digits), manufacturing test
+write 7216 6  0         # lAnalogOut1_offset1;  defalut value for analogout_0 gain calibration (digits), manufacturing test
+write 7217 6  0         # lAnalogOut1_offset2;  defalut value for analogout_1 gain calibration (digits), manufacturing test
+
+
+# Keep legacy Lxm32M settings
+write 7101 6  16384      # uiSinOffset; 
+write 7102 6  16384      # uiCosOffset; 
+write 7100 6  16384      # uiSinCosGain; 
+write 7019 6  16384      # uiSinOffset2;
+write 7020 6  16384      # uiCosOffset2;  
+write 7018 6  16384      # uiSinCosGain2; 
+write 7097 6  16384      # uiIuOffset; 
+write 7098 6  16384      # uiIvOffset; 
+write 7033 6  16384      # uiI_sc_uv; 
+write 7082 6  16384      # uiAna1Offset; 
+write 7083 6  16384      # uiAna2Offset; 
+write 7138 6  16384      # uiAna1Gain; 
+write 7139 6  16384      # uiAna2Gain;
+
+write 4 3  1  # SAVE
+

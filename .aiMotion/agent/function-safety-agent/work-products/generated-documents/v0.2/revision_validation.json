@@ -1,0 +1,28 @@
+{
+  "status": "PASS - document consistency only",
+  "version": "v0.2",
+  "original_requirements_preserved": 41,
+  "new_requirements": 3,
+  "total_requirements": 44,
+  "concept_elements": 24,
+  "bidirectional_traceability": true,
+  "original_normative_acceptance_verification_unchanged": true,
+  "no_original_blocker_removed": true,
+  "owners_proposed": 44,
+  "owners_human_confirmed": 0,
+  "responses_accepted": 6,
+  "findings_open": 6,
+  "findings_closed": 0,
+  "original_hardware_gaps_open": 13,
+  "original_parameter_groups_open": 12,
+  "added_input_contract_open": true,
+  "v01_frozen_hashes_verified": 38,
+  "word_content_parity": true,
+  "word_pages": {
+    "SC": 15,
+    "SRS": 36
+  },
+  "safety_tests_executed": false,
+  "independent_human_review_performed": false,
+  "gate": "CONDITIONAL draft review; BLOCKED safety-credit baseline / implementation release / certification"
+}

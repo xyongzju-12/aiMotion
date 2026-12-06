@@ -1,0 +1,11 @@
+1
+00:00:00,100 --> 00:00:02,970
+One fresh functional safety task.
+
+2
+00:00:02,970 --> 00:00:06,970
+The engineer defines scope, reviews evidence, and remains accountable for
+
+3
+00:00:06,970 --> 00:00:09,130
+decisions and outcomes.

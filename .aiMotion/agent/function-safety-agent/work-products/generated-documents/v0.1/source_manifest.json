@@ -1,0 +1,51 @@
+{
+  "version": "v0.1",
+  "historical_work_products_used": false,
+  "inputs": [
+    {
+      "path": ".aiMotion/reference_base/MCU/STM32C031.pdf",
+      "sha256": "adfe6b300e49fd9175a5076d79e6988eda91bf43c32b58a1e6d167c04c33b102"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.1/LXM18H_STO_SC_FW_v0.1.md",
+      "sha256": "e1fb7a5ff53fad561f505e0bfcd8944221fd6bc1a58fe44f12f0a39c56f35868"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/work-products/generated-documents/v0.1/requirements.json",
+      "sha256": "16c4c1882f8759e03bc9a6e6727c0efeab75efcc4b4978f5889558376d1fd79f"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/work-products/hardware-analysis/hardware-safety-analysis.md",
+      "sha256": "04db242328a7fc34b289b1bcbadf3fe4f9589476204ece4e0835889ad9948810"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/work-products/hardware-analysis/evidence/source_manifest.json",
+      "sha256": "8388432c25e4dfddee2cb2ca122149b1c3943212dcaa0038387d00f9c1e44677"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/work-products/concept_template/LXM18H_STO_SC_FW_template.docx",
+      "sha256": "dc5fbb50752407d59a05e4280208eb67a445cbcc84eac88a9d4316ad591acf2b"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/work-products/concept_template/LXM18H_STO_SRS_FW_template.docx",
+      "sha256": "0dc189690d506e7f4559f8d0b69156fa3af168e8a2c3177e6ae59145721d14e9"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/skills/safety-standard/references/iec-61508-servo-sto-map.md",
+      "sha256": "15289ab168bf87a177e1326d6452df7e74fa8eebad3cbb5ad7e864ccf0fe5629"
+    },
+    {
+      "path": ".aiMotion/agent/function-safety-agent/skills/safety-standard/references/iso-13849-servo-sto-map.md",
+      "sha256": "b692f435d6b0e7ceea5f319d514b868e7f808328663bf28db3903729f982e7ef"
+    }
+  ],
+  "owner_statements": {
+    "OWN-01": "Generate fresh Safety Concept and SRS; reuse template format, not legacy claims.",
+    "OWN-02": "Use IC24 STM32C031K4U6 as Safety-MCU and verify specifications.",
+    "OWN-03": "Treat SIL 3 and PL e as targets, not achieved claims.",
+    "OWN-04": "IEC 61508-3 software systematic capability SC 2 is owner-provided and external-assessor-confirmed; decision record not inspected in this run.",
+    "OWN-05": "Apply IEC 61508-2 DC/SFF, IEC 61800-5-2 STO, and EN ISO 13849-1 software/validation.",
+    "OWN-06": "Establish concept architecture first; cross-check bidirectional source/concept/requirement/acceptance/verification traceability."
+  },
+  "restricted_datasheet_copied": false
+}

@@ -1,0 +1,16 @@
+file 'zh/01/segment.mp4'
+duration 11.0
+file 'zh/02/segment.mp4'
+duration 11.333333333333334
+file 'zh/03/segment.mp4'
+duration 9.433333333333334
+file 'zh/04/segment.mp4'
+duration 14.033333333333333
+file 'zh/05/segment.mp4'
+duration 23.433333333333334
+file 'zh/06/segment.mp4'
+duration 10.833333333333334
+file 'zh/07/segment.mp4'
+duration 14.4
+file 'zh/08/segment.mp4'
+duration 23.6

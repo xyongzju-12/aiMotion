@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "review_dimension": "tests",
+  "specialist": "Test Reviewer",
+  "evidence_manifest": "",
+  "repository": "",
+  "before_sha": "0000000000000000000000000000000000000000",
+  "after_sha": "0000000000000000000000000000000000000000",
+  "status": "COMPLETE",
+  "findings": [],
+  "assessments": []
+}

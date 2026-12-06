@@ -1,0 +1,206 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "review-input.schema.json",
+    "title": "Tier 0 Code Review Input",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "created_at_utc",
+        "repository",
+        "repository_path",
+        "review_root",
+        "review_role",
+        "run_id",
+        "evidence_root",
+        "review_output_root",
+        "remote",
+        "before_branch",
+        "before_ref",
+        "before_sha",
+        "before_snapshot",
+        "after_branch",
+        "after_ref",
+        "after_sha",
+        "after_snapshot",
+        "source_worktree_dirty",
+        "source_worktree_head",
+        "source_worktree_ref",
+        "replacement_performed",
+        "comparison",
+        "verification",
+        "status",
+        "warnings"
+    ],
+    "properties": {
+        "review_role": {
+            "type": "string",
+            "enum": ["Developer", "Reviewer"],
+            "default": "Developer"
+        },
+        "run_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+        },
+        "evidence_root": {
+            "type": "string",
+            "minLength": 1
+        },
+        "review_output_root": {
+            "type": "string",
+            "minLength": 1
+        },
+        "schema_version": {
+            "type": "string",
+            "const": "1.0"
+        },
+        "created_at_utc": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "repository": {
+            "type": "string",
+            "minLength": 1
+        },
+        "repository_path": {
+            "type": "string",
+            "minLength": 1
+        },
+        "review_root": {
+            "type": "string",
+            "minLength": 1
+        },
+        "remote": {
+            "type": "string",
+            "minLength": 1
+        },
+        "before_branch": {
+            "type": "string",
+            "minLength": 1
+        },
+        "before_ref": {
+            "type": "string",
+            "minLength": 1
+        },
+        "before_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+        },
+        "before_snapshot": {
+            "type": "string",
+            "minLength": 1
+        },
+        "after_branch": {
+            "type": "string",
+            "minLength": 1
+        },
+        "after_ref": {
+            "type": "string",
+            "minLength": 1
+        },
+        "after_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+        },
+        "after_snapshot": {
+            "type": "string",
+            "minLength": 1
+        },
+        "source_worktree_dirty": {
+            "type": "boolean"
+        },
+        "source_worktree_head": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_worktree_ref": {
+            "type": "string"
+        },
+        "replacement_performed": {
+            "type": "boolean"
+        },
+        "comparison": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "direction",
+                "mode",
+                "commit_range",
+                "ancestry_verified",
+                "changed_file_count",
+                "diff_stat"
+            ],
+            "properties": {
+                "direction": {
+                    "type": "string",
+                    "const": "before_to_after"
+                },
+                "mode": {
+                    "type": "string",
+                    "const": "linear_range"
+                },
+                "commit_range": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}\\.\\.[0-9a-f]{40}$"
+                },
+                "ancestry_verified": {
+                    "type": "boolean",
+                    "const": true
+                },
+                "changed_file_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "diff_stat": {
+                    "type": "string"
+                }
+            }
+        },
+        "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "before_sha_verified",
+                "after_sha_verified",
+                "before_clean",
+                "after_clean",
+                "source_worktree_unchanged",
+                "metadata_valid"
+            ],
+            "properties": {
+                "before_sha_verified": {
+                    "type": "boolean"
+                },
+                "after_sha_verified": {
+                    "type": "boolean"
+                },
+                "before_clean": {
+                    "type": "boolean"
+                },
+                "after_clean": {
+                    "type": "boolean"
+                },
+                "source_worktree_unchanged": {
+                    "type": "boolean"
+                },
+                "metadata_valid": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "READY_FOR_REVIEW",
+                "READY_WITH_WARNING",
+                "BLOCKED"
+            ]
+        },
+        "warnings": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    }
+}

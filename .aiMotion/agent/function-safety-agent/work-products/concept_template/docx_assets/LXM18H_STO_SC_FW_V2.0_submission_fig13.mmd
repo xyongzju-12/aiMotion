@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant RZ as RZ/T2M (master, non-safety)
+    participant FW as Safety-MCU (slave, credited core)
+    Note over FW: fault confirmed → outputs already safe → latched
+    Note over FW: register image updated (version · type · sequence · length · payload · CRC)
+    RZ->>FW: poll
+    FW-->>RZ: register image
+    RZ->>RZ: HMI / EtherCAT display, history log
+    Note over RZ,FW: an unpolled event is a reporting loss — never a safety loss

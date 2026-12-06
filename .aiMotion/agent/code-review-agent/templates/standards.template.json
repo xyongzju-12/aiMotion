@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "review_dimension": "standards",
+  "specialist": "Standards Reviewer",
+  "evidence_manifest": "",
+  "repository": "",
+  "before_sha": "0000000000000000000000000000000000000000",
+  "after_sha": "0000000000000000000000000000000000000000",
+  "status": "COMPLETE",
+  "findings": [],
+  "checks": [
+    {
+      "check_id": "C02",
+      "status": "GAP",
+      "summary": "Begin detailed description: what was actually verified, not just that the check was performed.",
+      "evidence": [
+        {
+          "source": "before/src/component.c",
+          "detail": "Specific code evidence with exact file:line and rationale.",
+          "authority": "CODE"
+        }
+      ],
+      "finding_ids": [],
+      "impact": "Impact of this gap on the review outcome.",
+      "closure": "What is needed to close this gap."
+    }
+  ]
+}

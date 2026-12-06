@@ -1,0 +1,224 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  17,
+        "Text":  "Human-in-the-Loop"
+    },
+    {
+        "Char":  18,
+        "At":  0.965,
+        "Length":  2,
+        "Text":  "is"
+    },
+    {
+        "Char":  21,
+        "At":  1.105,
+        "Length":  3,
+        "Text":  "the"
+    },
+    {
+        "Char":  25,
+        "At":  1.2049999999999998,
+        "Length":  6,
+        "Text":  "design"
+    },
+    {
+        "Char":  32,
+        "At":  1.6099999999999999,
+        "Length":  9,
+        "Text":  "principle"
+    },
+    {
+        "Char":  43,
+        "At":  3.05,
+        "Length":  6,
+        "Text":  "Humans"
+    },
+    {
+        "Char":  50,
+        "At":  3.51,
+        "Length":  6,
+        "Text":  "remain"
+    },
+    {
+        "Char":  57,
+        "At":  3.8449999999999998,
+        "Length":  11,
+        "Text":  "accountable"
+    },
+    {
+        "Char":  69,
+        "At":  4.415,
+        "Length":  3,
+        "Text":  "for"
+    },
+    {
+        "Char":  73,
+        "At":  4.58,
+        "Length":  9,
+        "Text":  "decisions"
+    },
+    {
+        "Char":  83,
+        "At":  5.1499999999999995,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  87,
+        "At":  5.2799999999999994,
+        "Length":  8,
+        "Text":  "outcomes"
+    },
+    {
+        "Char":  97,
+        "At":  6.84,
+        "Length":  11,
+        "Text":  "AI-assisted"
+    },
+    {
+        "Char":  109,
+        "At":  7.6049999999999995,
+        "Length":  10,
+        "Text":  "activities"
+    },
+    {
+        "Char":  120,
+        "At":  8.24,
+        "Length":  6,
+        "Text":  "remain"
+    },
+    {
+        "Char":  127,
+        "At":  8.605,
+        "Length":  14,
+        "Text":  "understandable"
+    },
+    {
+        "Char":  143,
+        "At":  9.59,
+        "Length":  9,
+        "Text":  "traceable"
+    },
+    {
+        "Char":  154,
+        "At":  10.305,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  158,
+        "At":  10.415,
+        "Length":  11,
+        "Text":  "explainable"
+    },
+    {
+        "Char":  170,
+        "At":  11.035,
+        "Length":  2,
+        "Text":  "by"
+    },
+    {
+        "Char":  173,
+        "At":  11.245,
+        "Length":  6,
+        "Text":  "humans"
+    },
+    {
+        "Char":  181,
+        "At":  12.69,
+        "Length":  6,
+        "Text":  "People"
+    },
+    {
+        "Char":  188,
+        "At":  13.01,
+        "Length":  6,
+        "Text":  "review"
+    },
+    {
+        "Char":  195,
+        "At":  13.379999999999999,
+        "Length":  5,
+        "Text":  "every"
+    },
+    {
+        "Char":  201,
+        "At":  13.655,
+        "Length":  5,
+        "Text":  "stage"
+    },
+    {
+        "Char":  208,
+        "At":  14.584999999999999,
+        "Length":  8,
+        "Text":  "planning"
+    },
+    {
+        "Char":  218,
+        "At":  15.19,
+        "Length":  8,
+        "Text":  "evidence"
+    },
+    {
+        "Char":  228,
+        "At":  15.819999999999999,
+        "Length":  6,
+        "Text":  "design"
+    },
+    {
+        "Char":  236,
+        "At":  16.435,
+        "Length":  10,
+        "Text":  "assessment"
+    },
+    {
+        "Char":  248,
+        "At":  17.189999999999998,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  252,
+        "At":  17.3,
+        "Length":  8,
+        "Text":  "delivery"
+    },
+    {
+        "Char":  262,
+        "At":  18.71,
+        "Length":  6,
+        "Text":  "Drafts"
+    },
+    {
+        "Char":  269,
+        "At":  19.085,
+        "Length":  3,
+        "Text":  "are"
+    },
+    {
+        "Char":  273,
+        "At":  19.185,
+        "Length":  3,
+        "Text":  "not"
+    },
+    {
+        "Char":  277,
+        "At":  19.435,
+        "Length":  8,
+        "Text":  "approval"
+    },
+    {
+        "Char":  286,
+        "At":  19.895,
+        "Length":  2,
+        "Text":  "or"
+    },
+    {
+        "Char":  289,
+        "At":  20.04,
+        "Length":  13,
+        "Text":  "certification"
+    }
+]

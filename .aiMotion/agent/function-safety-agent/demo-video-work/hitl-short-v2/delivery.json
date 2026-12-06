@@ -1,0 +1,11 @@
+{
+  "directory": "deliverables/Short/Human-in-the-Loop功能安全协作-简约版-v2",
+  "package": "deliverables/Short/Human-in-the-Loop功能安全协作-简约版-v2.zip",
+  "videos": {
+    "zh": "Human-in-the-Loop功能安全协作-简约版-v2-中文.mp4",
+    "en": "Human-in-the-Loop功能安全协作-简约版-v2-English.mp4"
+  },
+  "sha256_files": 52,
+  "zip_integrity": "Passed",
+  "offline_references": "Passed"
+}

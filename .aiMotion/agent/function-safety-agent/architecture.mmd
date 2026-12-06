@@ -1,0 +1,53 @@
+flowchart LR
+    classDef root fill:#181F24,stroke:#181F24,color:#FFFFFF
+    classDef agent fill:#009530,stroke:#009530,color:#FFFFFF
+    classDef skill fill:#007090,stroke:#007090,color:#FFFFFF
+    classDef contract fill:#F6B038,stroke:#F6B038,color:#181F24
+    classDef knowledge fill:#6E48A0,stroke:#6E48A0,color:#FFFFFF
+    classDef compat fill:#E6EDE8,stroke:#A8B8AD,color:#181F24
+
+    Root["agents/function-safety-agent"]:::root
+    Orchestrator["function-safety-agent.agent.md\nOrchestration agent"]:::agent
+    Readme["README.md\nPackage guide"]:::compat
+
+    StandardSkill["skills/safety-standard\nStandards interpretation"]:::skill
+    StandardRefs["safety-standard/references\nIEC and ISO guidance"]:::knowledge
+    StandardExamples["safety-standard/examples\nAssessor and expert examples"]:::knowledge
+
+    SchSkill["skills/safety-sch-analyzer\nSchematic / netlist evidence extraction"]:::skill
+    SchScripts["safety-sch-analyzer/scripts\nDeterministic PST netlist parser"]:::knowledge
+
+    ExpertSkill["skills/safety-expert\nDesign-side workflow"]:::skill
+    ExpertAgent["servo-safety-expert.agent.md\nFull expert contract"]:::contract
+
+    AssessorSkill["skills/safety-assessor\nIndependent assessment workflow"]:::skill
+    AssessorAgent["servo-safety-assessor.agent.md\nFull assessor contract"]:::contract
+
+    Reference["reference\nShared source evidence"]:::knowledge
+    WorkProducts["work-products\nGenerated end-to-end outputs"]:::knowledge
+
+    Root --> Orchestrator
+    Root --> Readme
+    Root --> Reference
+    Root --> WorkProducts
+
+    Orchestrator --> StandardSkill
+    Orchestrator --> SchSkill
+    Orchestrator --> ExpertSkill
+    Orchestrator --> AssessorSkill
+
+    StandardSkill --> StandardRefs
+    StandardSkill --> StandardExamples
+    SchSkill --> SchScripts
+    ExpertSkill --> ExpertAgent
+    AssessorSkill --> AssessorAgent
+
+    SchSkill -. "extract evidence" .-> ExpertSkill
+    SchSkill -. "extract evidence" .-> AssessorSkill
+    AssessorSkill -. "challenge" .-> ExpertSkill
+    ExpertSkill -. "ask standards" .-> StandardSkill
+    AssessorSkill -. "ask standards" .-> StandardSkill
+    SchSkill -. "ask standards" .-> StandardSkill
+
+    Reference -. "feeds" .-> SchSkill
+    WorkProducts -. "produced by" .-> ExpertSkill

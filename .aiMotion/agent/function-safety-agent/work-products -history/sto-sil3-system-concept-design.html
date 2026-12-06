@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>STO SIL3 / PL e System Concept Design (Control + Power + Diagnostic MCU)</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            margin: 40px auto;
+            max-width: 1180px;
+            line-height: 1.55;
+            color: #202428;
+            background: #ffffff;
+        }
+
+        h1 {
+            font-size: 30px;
+            border-bottom: 3px solid #2f5d7c;
+            padding-bottom: 10px;
+            color: #1c3d52;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-top: 40px;
+            border-bottom: 1px solid #d9e2ea;
+            padding-bottom: 6px;
+            color: #234;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-top: 26px;
+            color: #2f5d7c;
+        }
+
+        h4 {
+            font-size: 16px;
+            margin-top: 22px;
+            color: #3f6f4d;
+        }
+
+        code {
+            background: #f4f6f8;
+            border: 1px solid #e2e8ee;
+            border-radius: 4px;
+            padding: 1px 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.92em;
+            color: #b3261e;
+        }
+
+        pre {
+            background: #f6f8fa;
+            border: 1px solid #d9e2ea;
+            border-radius: 6px;
+            padding: 14px;
+            overflow-x: auto;
+        }
+
+        pre.mermaid {
+            background: #fbfdff;
+            border: 1px solid #e3edf5;
+            text-align: center;
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 16px 0 24px;
+            font-size: 0.92em;
+        }
+
+        th,
+        td {
+            border: 1px solid #cfd8e3;
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eaf2f8;
+            font-weight: 700;
+            color: #234;
+        }
+
+        tr:nth-child(even) td {
+            background: #fafcfd;
+        }
+
+        ul,
+        ol {
+            padding-left: 28px;
+        }
+
+        blockquote {
+            border-left: 4px solid #b8860b;
+            background: #fffaf0;
+            margin: 16px 0;
+            padding: 10px 18px;
+            color: #4d3d10;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .note {
+            color: #5a6470;
+        }
+
+        .status {
+            background: #eef6ee;
+            border: 1px solid #bcd9bf;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 14px 0;
+        }
+
+        .crit {
+            color: #b3261e;
+            font-weight: 700;
+        }
+
+        .ok {
+            color: #2e7d46;
+            font-weight: 700;
+        }
+
+        strong {
+            color: #1c3d52;
+        }
+
+        @media print {
+            body {
+                margin: 18mm;
+                max-width: none;
+            }
+
+            pre {
+                white-space: pre-wrap;
+            }
+        }
+    </style>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.6/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            securityLevel: 'loose',
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#eaf2f8', primaryBorderColor: '#2f5d7c', primaryTextColor: '#12303f',
+                lineColor: '#5a6470', fontFamily: 'Segoe UI, Arial, sans-serif', fontSize: '14px'
+            },
+            flowchart: { curve: 'basis', htmlLabels: true, nodeSpacing: 45, rankSpacing: 55 }
+        });
+    </script>
+</head>
+
+<body>
+
+<h1>STO SIL3 / PL e System Concept Design (Control + Power + Diagnostic MCU)</h1>
+<blockquote>
+<p>Author role: Servo Safety Expert (design-side), <code>safety-expert</code> skill. Standards frame: IEC 61508-1/-2/-3, IEC 61800-5-2 (STO), EN ISO 13849-1 (PL e / Cat 3). <strong>Hardware baseline: control board <code>v3.0_0729</code> (<code>TME85332</code> Rev A60) + power board 3 kW.</strong> Status: <strong>Concept design (target SIL 3 / PL e).</strong> This is an internal design-readiness work product. It does <strong>not</strong> claim achieved SIL 3, PL e, Category 3, PFH/SFF/DCavg/CCF values, certification readiness, or design freeze. All quantitative results remain FMEDA / FTA / DFA / V&amp;V outputs and closure obligations.</p>
+</blockquote>
+<blockquote>
+<p><strong>Revision note.</strong> This revision re-bases the concept on the <strong>v3.0_0729</strong> control board and aligns it with the firmware concept (<code>sto-sil3-firmware-concept-design-exrev.md</code>) and the accepted third-party peer-review findings. Owner decisions and confirmations are design inputs here: <strong>D-1</strong> external crystal <strong>48 MHz</strong> (<code>SYSCLK = HSE 48 MHz</code>); <strong>D-2</strong> <code>PA9</code>/<code>PA10</code>/<code>PA11</code>/<code>PA12</code> are four independent pads used <strong>without</strong> SYSCFG remap; <strong>D-3</strong> <code>P3.3M_DET2</code> is the designated <code>P3.3M</code> monitoring channel; <strong>D-4</strong> the firmware reaction is <strong>not credited</strong> in the STO reaction budget. The software systematic capability is <strong>SC 2 (assessor-confirmed)</strong>, replacing the SC 3 assumption of the first issue.</p>
+<p><strong>Timing re-base (supersedes the earlier provisional figures).</strong> The system STO reaction requirement is <strong><code>T_STO_resp,max</code> &lt; 100 ms</strong>; the owner-confirmed <strong>typical</strong> hardware response is <strong>33 ms</strong>; the <code>OE</code> effective level is <strong>2 V</strong> and the enable-network effective series capacitance is <strong>5 µF</strong>. The previously stated <code>&lt; 500 ms</code> requirement and the <code>≈ 135–195 ms</code> / <code>τ ≈ 377 ms</code> RC derivation are <strong>withdrawn</strong>: the time constant implied by the corrected component values cannot be reconciled with the confirmed 33 ms, so this concept states <strong>no RC figure of its own</strong> and refers the quantitative derivation to the hardware analysis evidence (OQ-12). Timing is now organised into the three separated classes of §8.</p>
+</blockquote>
+<h2>0. Source Evidence and Traceability</h2>
+<table>
+<thead><tr><th>#</th><th>Input work product</th><th>Layer</th><th>Role in this concept</th></tr></thead>
+<tbody>
+<tr><td>I1</td><td><code>control-board-v2-0707-functional-safety-standard-review-opinion.md</code></td><td>Standard review (findings STD-V2-001…009)</td><td>Defines the closure gaps this concept must address</td></tr>
+<tr><td>I2</td><td><code>control-board-v2-0707-independent-safety-review-opinion.md</code></td><td>Assessor review</td><td>Independent challenge set (cross-checked)</td></tr>
+<tr><td>I3</td><td><code>power-board-3kw-netlist-safety-logic.md</code></td><td>Power stage</td><td>Torque-producing chain, gate-drive supply, S2 boundary</td></tr>
+<tr><td>I4</td><td><code>control-board-sto-stm32c031-datasheet-analysis.md</code></td><td>Diagnostic MCU</td><td>STM32C031 diagnostic/self-monitoring capability</td></tr>
+<tr><td>I5</td><td><code>control-board-netlist-safety-logic.md</code></td><td>Control stage</td><td>Dual STO channel, PWM buffer inhibit, feedback loops</td></tr>
+<tr><td>I6</td><td><code>control-board-sto-diagnostic-concept-design.md</code> (v3)</td><td>Control diagnostics</td><td>DC-only firmware boundary (D1–D8)</td></tr>
+<tr><td>I7</td><td><code>control-board-functional-safety-block-design.md</code></td><td>Architecture</td><td>HFT = 1 pure-hardware actuation decision</td></tr>
+<tr><td><strong>I8</strong></td><td><code>control-board-v3-0729-functional-safety-analysis.md</code> (r2)</td><td><strong>Control stage, v3.0_0729</strong></td><td>Current hardware baseline: net renames, sheet renumbering, supply-monitor re-allocation, assembly variants. <strong>Its <code>STO*_EN</code> RC timing figures are superseded by I11</strong></td></tr>
+<tr><td><strong>I9</strong></td><td><code>sto-firmware-3rd-review-expert-response.md</code></td><td>Peer-review disposition</td><td>Accepted third-party findings and their evidence basis</td></tr>
+<tr><td><strong>I10</strong></td><td><code>sto-sil3-firmware-concept-design-exrev.md</code></td><td>Firmware layer</td><td>SC 2 firmware concept, <code>FW-SR-01…23</code>, Class A/B/C timing separation</td></tr>
+<tr><td><strong>I11</strong></td><td>Owner-confirmed hardware timing inputs (hardware analysis evidence)</td><td><strong>Hardware / system confirmation</strong></td><td><code>OE</code> effective level <strong>2 V</strong>; enable-network effective series capacitance <strong>5 µF</strong>; <code>T_STO_resp,typ</code> <strong>33 ms</strong>; system requirement <strong>&lt; 100 ms</strong>. Supersedes the I8 RC-derived reaction figures</td></tr>
+<tr><td><strong>I12</strong></td><td><code>sto-sil3-firmware-concept-design-exrev-independent-assessment-2026-08-05.md</code></td><td>Independent assessment</td><td>Timing-budget standards review; source of the Class A/B/C separation and the budget-shortfall rule</td></tr>
+</tbody></table>
+<p><strong>Source limitation.</strong> Control-board and power-board logic derive from PST-netlist connectivity with partial PDF confirmation. Signal direction, enable polarity, and safety intent are inferred where marked. The single highest-priority physical confirmation (§12, OQ-1) — that removing <code>CTL_PWM_*</code> at the S2/CN8 boundary removes IGBT gate drive and motor torque — is <strong>not yet measured</strong>. This concept is written to be assessable, not to assert unproven results.</p>
+<hr>
+<h2>1. STO Safety Function Definition (closes STD-V2-001 scope, STD-V2-009 seed)</h2>
+<table>
+<thead><tr><th>Attribute</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td><strong>Safety function</strong></td><td>Safe Torque Off (STO) per IEC 61800-5-2: prevent the drive from delivering torque-producing energy to the motor.</td></tr>
+<tr><td><strong>Demand source</strong></td><td>External safety controller / machine safety circuit via hard-wired STO interface <code>CN5</code> (two independent channels, P24S-referenced).</td></tr>
+<tr><td><strong>Safe state</strong></td><td>No torque-producing current in the motor: all six inverter IGBTs (<code>IGBT1</code> FP50R06W2E3) and the brake-chopper IGBT held OFF because the isolated gate drivers (<code>UCC23513</code> ×7) receive no drive signal.</td></tr>
+<tr><td><strong>Demand mode</strong></td><td>High-demand / continuous mode (servo drive) → PFH route (IEC 61508).</td></tr>
+<tr><td><strong>Target integrity</strong></td><td><strong>SIL 3</strong> (IEC 61508) / <strong>PL e, Category 3</strong> (ISO 13849-1), architecture <strong>1oo2, HFT = 1</strong>.</td></tr>
+<tr><td><strong>Response time</strong></td><td>STO demand at <code>CN5</code> → gate-drive removal at <code>GATE_*</code> within <strong><code>T_STO_resp,max</code> ≤ 100 ms (system requirement)</strong>. This is a <strong>hardware-only</strong> budget (D-4): the owner-confirmed <strong>typical</strong> reference is <strong>33 ms</strong>, and the value declared to the user shall be the <strong>worst-case maximum</strong> over the specified tolerance, supply and temperature range — <strong>never</strong> the typical figure. Firmware reaction is <strong>not</strong> part of it (§8).</td></tr>
+<tr><td><strong>Reset / restart</strong></td><td>STO is <strong>not</strong> auto-recovering: removal of demand alone must <strong>not</strong> restart motion. Restart requires an explicit, separately-generated enable (automatic restart prevention — machine-level, safety-manual obligation).</td></tr>
+<tr><td><strong>Exclusions (not provided by STO)</strong></td><td>No electrical isolation, no braking, no controlled/quick stop, no holding torque, no protection against external/gravitational load, no motor disconnect. STO alone does not prevent coasting or vertical-axis fall.</td></tr>
+</tbody></table>
+<hr>
+<h2>2. Safety Boundary and Wave Scope (closes STD-V2-002)</h2>
+<h3>2.1 Wave partition</h3>
+<ul>
+<li><strong>Wave 1 (this concept) = pure-hardware STO.</strong> Torque removal is achieved by hardware only. Firmware provides <strong>diagnostic coverage (DC) only</strong> and is on the DC path, never on the torque-removal path (I6/I7, decisions D1–D4).</li>
+<li><strong>Wave 2 (out of scope here)</strong> = safety-card functions (FSoE, SS1, SS2, SOS, SLS, SDI, SSM, SBC). <code>CN11 Safety PCBA</code> and any Safety_MCU (<code>IC24</code>) advanced functions belong to Wave 2 and must not couple into the Wave 1 credited chain (see §2.3).</li>
+</ul>
+<h3>2.2 Elements INSIDE the credited Wave 1 STO boundary</h3>
+<table>
+<thead><tr><th>Sub-function</th><th>Elements (evidence)</th></tr></thead>
+<tbody>
+<tr><td>STO input / demand</td><td><code>CN5</code>, channel-A conditioning (<code>R67/R66</code>), channel-B conditioning (<code>R96/R101</code>), <code>P24S</code>, <code>0VS</code></td></tr>
+<tr><td>Channel isolation</td><td><code>PC1</code>/<code>PC2</code> (ch A), <code>PC3</code>/<code>PC4</code> (ch B) optocouplers</td></tr>
+<tr><td>Enable generation</td><td><code>STO1_EN</code>, <code>STO2_EN</code></td></tr>
+<tr><td>Final inhibit (control)</td><td><code>IC10</code> and <code>IC11</code> (74HCT541) OE1 gating; PWM buffer chain <code>GPIO_PWM_* → IC10 → IC11 → PWM_* → CN8</code></td></tr>
+<tr><td>Control↔power boundary</td><td><code>CN8</code> (control) ↔ <strong><code>S2</code></strong> (power, 44-pin) mating pair; nets <code>CTL_PWM_UH/UL/VH/VL/WH/WL/BRK</code></td></tr>
+<tr><td>Isolated gate drive</td><td><code>UCC23513</code> ×7 (<code>PC8/9/10</code> high-side, <code>PC13/14/15/16</code> low-side+brake)</td></tr>
+<tr><td>Torque execution</td><td><code>GATE_*</code> networks → <code>IGBT1</code> (FP50R06W2E3 EasyPIM)</td></tr>
+</tbody></table>
+<blockquote>
+<p><strong>CN8 ↔ S2 identity.</strong> The control-board PWM output connector <code>CN8</code> and the power-board input connector <code>S2</code> are the mating pair; control-side <code>PWM_*</code> = power-side <code>CTL_PWM_*</code>. This concept treats the pair as one boundary interface and requires both pinouts to be reconciled (OQ-5).</p>
+</blockquote>
+<h3>2.3 Boundary decision for the ambiguous elements (STD-V2-002 closure)</h3>
+<table>
+<thead><tr><th>Element</th><th>Decision</th><th>Rationale</th><th>Residual obligation</th></tr></thead>
+<tbody>
+<tr><td><code>SF_MCU1_EN</code> / <code>SF_MCU2_EN</code> → <code>IC10.OE2</code> / <code>IC11.OE2</code></td><td><strong>Diagnostic-only, additive-safe.</strong> May command <strong>only toward</strong> the no-torque state; is <strong>not required</strong> to reach safe state (OE1 STO path is sufficient and independent).</td><td>A stuck/failed <code>SF_MCU*_EN</code> cannot release torque because OE1 (STO channel) independently disables the buffer. Additive inhibits are permitted; additive <strong>enables</strong> are not credited.</td><td>FMEDA must confirm <code>SF_MCU*_EN</code> has no state that <strong>forces</strong> <code>IC10/IC11</code> output enabled against an STO demand (OE truth table, OQ-2).</td></tr>
+<tr><td><code>CN11 Safety PCBA</code></td><td><strong>Outside Wave 1 credited chain</strong> (Wave 2 interface).</td><td>Keeps IEC 61508-3 Wave 1 exclusion clean and prevents boundary drift.</td><td>Verify no <code>CN11</code> fault can force <code>SF_MCU*_EN</code> to an enable that overrides STO (isolation/DFA). Note that <code>CN11</code> also feeds the second input of the <code>IC17</code>/<code>IC19</code> OR gates and, through <code>GPI01_FS</code>/<code>GPI02_FS</code> and <code>Q6</code>/<code>Q7</code>, can <strong>remove</strong> the Safety-MCU's additive-inhibit authority — neither path touches <code>OE1</code>.</td></tr>
+<tr><td><code>GPI01_FS</code> / <code>GPI02_FS</code> arbitration net</td><td><strong>Not credited.</strong> Read-only input to the Safety-MCU.</td><td>The net is shared by <code>IC24</code> (<code>PB8</code>/<code>PB9</code>), <code>CN11</code> and the bases of <code>Q6</code>/<code>Q7</code>, whose collectors clamp <code>STM_EN_1/2</code>. <code>R334</code>/<code>R335</code> are marked <strong>NC</strong>, so the non-safety RZ/T2M is <strong>not</strong> connected to it.</td><td>Firmware must keep <code>PB8</code>/<code>PB9</code> input-only (FW-SR-21); <code>R334</code>/<code>R335</code> must be enforced as <strong>safety do-not-populate</strong> (§6).</td></tr>
+<tr><td><code>IC24 Safety_MCU</code></td><td><strong>Not credited for Wave 1 STO actuation.</strong> Diagnostic/coordination only.</td><td>Wave 1 integrity is hardware-borne (HFT = 1); Safety_MCU failure affects availability, not safe-state integrity.</td><td>If FMEDA later credits <code>IC24</code>/STM32C031 for DC, IEC 61508-3 <strong>SC 2</strong> software evidence applies (already scoped, §5).</td></tr>
+<tr><td><code>STM32C031</code> STO diagnostic MCU</td><td><strong>Credited for DC only</strong> (I4/I6/I10). Never in torque-removal path.</td><td>Dynamic time-correlated tests + windowed watchdog bound its failure direction to "diagnostic unavailable", not "torque released".</td><td>Full software lifecycle <strong>SC 2</strong> (§5) + stuck-pass substantiation.</td></tr>
+<tr><td><code>IC64</code> → <code>SPI_MISO0_FS</code></td><td><strong>Build-variant constraint, not a credited element.</strong></td><td><code>IC64</code> is a non-tristate buffer that permanently drives the safety SPI <code>MISO</code> net toward <code>CN11</code>; it contends with <code>IC24.PA6</code>.</td><td><code>IC24</code> and the external Safety PCBA are <strong>mutually exclusive build variants</strong>; the target configuration must be declared before FMEDA.</td></tr>
+<tr><td>EDM readback</td><td><strong>Not present in this design.</strong></td><td>No external device monitoring exists on the v3 board; channel consistency is obtained by comparing the two channel observations instead (I10, FW-SR-05).</td><td>Any document text implying an EDM or an <code>STO*_EN</code> readback must be corrected.</td></tr>
+</tbody></table>
+<p><strong>Boundary rule:</strong> no element remains "ambiguous". Every element is now either <em>credited actuation (hardware)</em>, <em>credited DC (with SC 2 software obligations)</em>, or <em>excluded/monitoring</em>.</p>
+<hr>
+<h2>3. End-to-End Torque-Removal Chain (closes STD-V2-001 — the final no-torque argument)</h2>
+<p>The v2-0707 review's Critical finding STD-V2-001 was that no-torque was only argued to <code>CN8</code>. This concept closes the argument <strong>through the power stage to the motor</strong> by integrating I3.</p>
+<pre class="mermaid">
+flowchart LR
+    demand["STO demand at CN5&lt;br/&gt;(2 channels, P24S ref)"]
+    subgraph ctl["Control board (Wave 1 hardware)"]
+      chA["PC1/PC2 opto A -&gt; STO1_EN"]
+      chB["PC3/PC4 opto B -&gt; STO2_EN"]
+      buf["IC10 + IC11 74HCT541&lt;br/&gt;OE1 = STO inhibit"]
+      pwm["PWM_* removed"]
+    end
+    boundary["CN8 &lt;-&gt; S2 boundary&lt;br/&gt;CTL_PWM_* de-asserted"]
+    subgraph pwr["Power board (Wave 1 hardware)"]
+      opto["UCC23513 x7 LEDs&lt;br/&gt;not driven"]
+      gate["GATE_* no drive"]
+      igbt["IGBT1 6-pack + brake OFF"]
+    end
+    motor["No torque-producing&lt;br/&gt;current in motor"]
+    demand --&gt; chA --&gt; buf
+    demand --&gt; chB --&gt; buf
+    buf --&gt; pwm --&gt; boundary --&gt; opto --&gt; gate --&gt; igbt --&gt; motor
+</pre>
+<h3>3.1 Torque-removal causal claim (primary, credited)</h3>
+<p><strong>Claim.</strong> An STO demand on <strong>either</strong> channel drives <code>STO1_EN</code> or <code>STO2_EN</code> to the inhibit state, which disables the <code>IC10</code>/<code>IC11</code> output buffers, so <code>CTL_PWM_*</code> at <code>S2</code> stop toggling. Each <code>UCC23513</code> gate driver is an <strong>opto-input isolated driver whose secondary output follows its primary LED current</strong>; with no primary drive the secondary holds the IGBT gate at the OFF level. With all seven IGBTs OFF, no torque-producing current flows. This is the <strong>credited</strong> STO mechanism and it is <strong>independent of the gate-drive supply and of <code>P24S</code></strong>.</p>
+<h3>3.2 Secondary / defence-in-depth mechanisms (NOT independently credited yet)</h3>
+<table>
+<thead><tr><th>Mechanism</th><th>Effect</th><th>Credit status</th></tr></thead>
+<tbody>
+<tr><td>Gate-drive supply collapse (<code>TR1</code>/<code>IC2</code> UC2844/<code>Q1</code> SMPS)</td><td>Loss of <code>P16H/I/J/F</code> → no gate drive</td><td><strong>Not credited</strong> as an STO channel — single SMPS is a CCF concern (§6), not an independent channel. Confirm behaviour only.</td></tr>
+<tr><td><code>P24S</code> (safety 24 V, <code>S2.43</code>) removal</td><td>May remove control-side/gate-drive energy</td><td><strong>Causality unproven</strong> (OQ-1). Not credited until measured. Do <strong>not</strong> claim P24S cutoff as a torque-removal channel without evidence.</td></tr>
+</tbody></table>
+<blockquote>
+<p><strong>Why the primary claim does not depend on <code>P24S</code>.</strong> Because <code>UCC23513</code> outputs follow their primary LED current, removing the PWM stimulus is sufficient to hold the IGBTs off regardless of whether gate-drive supply or <code>P24S</code> remain present. <code>P24S</code> and SMPS behaviour are <strong>defence-in- depth</strong>, and their independence/CCF must not be over-credited (STD-V2-008). If measurement (OQ-1) shows torque removal actually <strong>relies</strong> on supply collapse, the architecture must be re-analysed, because a single SMPS is not a 1oo2 element.</p>
+</blockquote>
+<hr>
+<h2>4. Architecture and SRP/CS Decomposition (closes STD-V2-004)</h2>
+<h3>4.1 1oo2 / HFT = 1 reliability model</h3>
+<pre class="mermaid">
+flowchart LR
+    subgraph chA["Channel A (STO1)"]
+      a1["CN5.3 input A"] --&gt; a2["PC1/PC2 opto A"] --&gt; a3["STO1_EN"] --&gt; a4["IC10 OE1"]
+    end
+    subgraph chB["Channel B (STO2)"]
+      b1["CN5.4 input B"] --&gt; b2["PC3/PC4 opto B"] --&gt; b3["STO2_EN"] --&gt; b4["IC11 OE1"]
+    end
+    a4 --&gt; comb["Series buffer inhibit&lt;br/&gt;IC10 -&gt; IC11 -&gt; PWM_*"]
+    b4 --&gt; comb
+    comb --&gt; shared["Shared final path:&lt;br/&gt;S2 -&gt; UCC23513 -&gt; IGBT1 -&gt; motor"]
+</pre>
+<p>Each channel can <strong>independently</strong> inhibit torque (either buffer disabled removes PWM). This is the 1oo2 (de-energize-to-safe) structure required for HFT = 1. The <strong>final power path</strong> (S2 → UCC23513 → IGBT1 → motor) is <strong>physically shared</strong> and is therefore a <strong>DFA/CCF subject</strong>, not a redundant element (§6).</p>
+<h3>4.2 SRP/CS subsystem table (ISO 13849)</h3>
+<table>
+<thead><tr><th>SRP/CS block</th><th>Members</th><th>Channel(s)</th><th>Diagnostics applied</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>SB1 Input</strong></td><td><code>CN5</code>, input conditioning A/B</td><td>A + B (2ch)</td><td>Supply monitors (<code>P5M_STO_DET</code>, <code>P5M_STO_DET2</code>); consistency</td><td>External wiring is machine-builder responsibility</td></tr>
+<tr><td><strong>SB2 Isolation</strong></td><td><code>PC1/PC2</code>, <code>PC3/PC4</code></td><td>A + B (2ch)</td><td><code>STO*_TEST</code> dynamic loop; A/B consistency</td><td>CTR degradation, stuck output are key modes</td></tr>
+<tr><td><strong>SB3 Enable logic</strong></td><td><code>STO1_EN</code>, <code>STO2_EN</code> (incl. the RC network that sets the reaction time)</td><td>A + B (2ch)</td><td>A/B consistency at <code>STO*_TEST_FB</code> — <strong>indirect</strong>, there is no <code>STO*_EN</code> readback and no EDM</td><td>Additive <code>SF_MCU*_EN</code> excluded from credit</td></tr>
+<tr><td><strong>SB4 Final inhibit</strong></td><td><code>IC10</code>, <code>IC11</code> (OE1) + PWM buffer chain</td><td>Series (both must pass to allow torque)</td><td><code>STM_BUF_TEST_*</code> buffer test + demand-time "no PWM" verification</td><td>OE-stuck-enabled is the key dangerous mode; only detectable at a demand or a proof test</td></tr>
+<tr><td><strong>SB5 Boundary</strong></td><td><code>CN8</code>↔<code>S2</code> connector pair, <code>CTL_PWM_*</code></td><td>Shared</td><td>Connector integrity (design/DFA)</td><td>Single connector = CCF (§6)</td></tr>
+<tr><td><strong>SB6 Gate drive</strong></td><td><code>UCC23513</code> ×7, <code>GATE_*</code> networks</td><td>Shared</td><td>OC (<code>IC4</code>), measurement (<code>IC3/PC17/PC18</code>)</td><td>Driver output-stuck-on is key mode</td></tr>
+<tr><td><strong>SB7 Power switch</strong></td><td><code>IGBT1</code> FP50R06W2E3</td><td>Shared</td><td>OC / desat (to confirm)</td><td>Short-circuit failure modes to FMEDA</td></tr>
+<tr><td><strong>SBD Diagnostic</strong></td><td>STM32C031 (<code>IC24</code>), windowed IWDG, TIM1 break</td><td>DC layer</td><td>Self-diagnostics (I4/I10)</td><td>Credited for DC only, <strong>SC 2</strong> software</td></tr>
+</tbody></table>
+<p>MTTFd (per channel), DCavg (from SBD diagnostics mapped to SB1–SB7 DU modes), CCF score, and PFHd/PFH follow from FMEDA on this decomposition (closure obligation, §7).</p>
+<hr>
+<h2>5. Diagnostic Concept and Software Credit (closes STD-V2-003, STD-V2-007)</h2>
+<h3>5.1 Credit decision</h3>
+<ul>
+<li><strong>Actuation:</strong> hardware only (SB1–SB7). <strong>No software is credited to reach the safe state</strong>, and per <strong>D-4</strong> no software contribution is counted in the STO reaction time <code>T_STO_resp</code> — the firmware's detect/confirm/react chain is slower and less deterministic than the hardware path, so crediting it could not improve the reaction argument and would pull the firmware into the actuation role.</li>
+<li><strong>Diagnostic coverage:</strong> <strong>credited</strong> and provided by the STM32C031 STO diagnostic MCU alone. The RZ/T2M is <strong>not</strong> in the diagnostic loop and provides no credited liveness (I10 §10). Because DC is credited, this firmware is developed under <strong>IEC 61508-3 SC 2</strong> (assessor-confirmed — one level below the SIL 3 hardware safety function, justified by its non-actuation, diagnostic-only role) and ISO 13849 software/validation (SW-SRS, architecture, coding standard, structural-coverage tests, tool qualification, validation).</li>
+</ul>
+<h3>5.2 STM32C031 diagnostic suitability (from I4)</h3>
+<table>
+<thead><tr><th>STO diagnostic need</th><th>STM32C031 mechanism (I4 evidence)</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>5 V rail plausibility (<code>P5M_STO_DET2</code>, <code>P5M_DET2</code>)</td><td>12-bit ADC + <strong>analog watchdog</strong> (HW window, IRQ on breach, p20)</td><td>Periodic supply-range diagnostic without polling</td></tr>
+<tr><td>3.3 V rail plausibility (<code>P3.3M_DET2</code>, D-3)</td><td>ADC + <strong><code>VREFINT</code></strong> absolute reference</td><td><code>VREF+</code> <strong>is</strong> <code>P3.3M</code>, so the divided input alone is ratiometric and constant; the rail value is obtained from <code>VREFINT</code> and <code>P3.3M_DET2</code> supplies signal-path plausibility (I10, FW-SR-20). <code>IC2</code> remains the hardware undervoltage backstop</td></tr>
+<tr><td>Edge-critical supply detect (<code>P5M_STO_DET</code>, <code>P5M_DET</code>)</td><td>EXTI latches sub-clock pulses (p19)</td><td>High-priority falling-edge capture. <strong>In v3 both digital detectors are on 5 V rails</strong></td></tr>
+<tr><td>Program-flow / stuck-pass defence</td><td><strong>Windowed IWDG (LSI)</strong> + evidence-conditional refresh + LSI/system-clock cross-measurement</td><td>Required program-flow supervision. WWDG is <strong>not</strong> in the baseline; it stays available if the FMEDA needs a second, sysclk-domain watchdog</td></tr>
+<tr><td>Local safe-state on internal fault</td><td>SRAM parity / CPU hard-fault / CSS → <strong>TIM1 timer break</strong> (Table 4, p16). <code>STM_EN_1</code> = <code>PB6</code> = <code>TIM1_CH3</code>, <code>STM_EN_2</code> = <code>PB7</code> = <code>TIM1_CH4</code>, idle states set to inhibit</td><td><strong>Adopted</strong> as a CPU-independent hardware-forced <strong>additive inhibit</strong> (I10, FW-SR-19). Still <strong>not credited</strong> for DC until RM0490 confirmation + fault injection</td></tr>
+<tr><td>Clock integrity</td><td>HSE 48 MHz + <strong>CSS</strong>, HSI fallback, LSI for IWDG (D-1)</td><td>Three diverse clock sources; CSS trip raises the TIM1 break and latches a fault</td></tr>
+<tr><td>Status reporting to RZ/T2M</td><td><strong>SPI1 slave</strong> (RZ/T2M is master)</td><td>Master-polled display/log only — <strong>non-safety, no liveness credit</strong></td></tr>
+</tbody></table>
+<p><strong>Caveats (I4).</strong> Datasheet is <strong>preliminary (DS13867 Rev 1) and NDA</strong>; <strong>no register maps</strong> (defer to RM0490); STM32C031 is a <strong>general-purpose (non-lockstep, parity-not-ECC)</strong> MCU. No DC/SFF value may be assumed from these mechanisms — each must be substantiated in FMEDA and validated.</p>
+<h3>5.3 Diagnostic-to-failure-mode mapping seed (STD-V2-007)</h3>
+<table>
+<thead><tr><th>SRP/CS block</th><th>Dangerous-undetected (DU) mode</th><th>Diagnostic</th><th>Detection window / reaction</th></tr></thead>
+<tbody>
+<tr><td>SB2 opto A/B</td><td>Stuck output, CTR loss</td><td><code>STM_STO*_TEST</code> dynamic loop → <code>STO*_TEST_FB</code></td><td>Within <code>Tdiag_OPTO</code>; react <code>Treact</code> (§8)</td></tr>
+<tr><td>SB3 enable</td><td><code>STO1_EN</code>/<code>STO2_EN</code> stuck allow</td><td>A/B consistency between the two <code>STO*_TEST_FB</code> observations (no EDM, no <code>STO*_EN</code> readback)</td><td>Within <code>Tdiag_CONSIST</code></td></tr>
+<tr><td>SB4 buffer</td><td><code>IC10</code>/<code>IC11</code> OE stuck-enabled, output stuck-active</td><td><code>STM_BUF_TEST_*</code> buffer test + demand-time "no PWM" verification + PWM plausibility</td><td>Startup + <code>Tdiag_BUF</code>; <strong>OE-stuck-enabled is only revealed at a real demand or at the proof test</strong></td></tr>
+<tr><td>SB1/SB6 supply</td><td><code>P5M_STO</code>/<code>P5M</code> out of range</td><td>ADC analog watchdog + digital monitors</td><td>EXTI/IRQ, near-immediate</td></tr>
+<tr><td>SB1/SB6 supply</td><td><code>P3.3M</code> out of range</td><td><code>VREFINT</code> absolute measurement + <code>P3.3M_DET2</code> plausibility (FW-SR-20); <code>IC2</code> hardware backstop</td><td>Within <code>Tdiag_SUPPLY</code></td></tr>
+<tr><td>SBD MCU</td><td>Halt / stuck-pass</td><td>Windowed IWDG with evidence-conditional refresh + timebase cross-measurement</td><td>Within the <strong>stated watchdog maximum detection time</strong> derived from the IWDG window at worst-case LSI tolerance (§8.2)</td></tr>
+<tr><td>SBD MCU</td><td>SRAM parity / CPU lockup / CSS trip</td><td>TIM1 break → hardware-forced additive inhibit (FW-SR-19)</td><td>Immediate, CPU-independent</td></tr>
+</tbody></table>
+<p>Every diagnostic here yields DC <strong>only after</strong> test interval, thresholds, pass/fail timing, stuck-pass analysis, and fault-injection results are supplied (FMEDA/V&amp;V, §7).</p>
+<hr>
+<h2>6. DFA / CCF Analysis (closes STD-V2-008)</h2>
+<table>
+<thead><tr><th>CCF / dependent-failure item</th><th>Source</th><th>Affected claim</th><th>Required mitigation evidence</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>Single <code>CN8</code>↔<code>S2</code> connector carries all <code>CTL_PWM_*</code> + <code>P24S</code> + <code>0VS</code></td><td>I3 §2, I5</td><td>Boundary integrity, channel independence</td><td>Connector reliability, pin-fault (open/short/adjacent-short) analysis, vibration/crimp, keep-out</td><td><strong>High</strong></td></tr>
+<tr><td>Single SMPS <code>TR1</code>+<code>IC2</code>(UC2844)+<code>Q1</code> produces <strong>all</strong> gate-drive rails</td><td>I3 §3.1</td><td>Do not credit supply collapse as an independent STO channel</td><td>FMEDA supply-fault injection; confirm primary STO (PWM removal) is supply-independent (§3.1)</td><td><strong>High</strong></td></tr>
+<tr><td>Low-side + brake share <strong><code>P16F/N8F</code></strong> rail (3 IGBTs + brake)</td><td>I3 §3.1</td><td>Common-mode loss/enable of 3 low-side legs</td><td>Supply partitioning/DFA; effect analysis on simultaneous low-side behaviour</td><td><strong>High</strong></td></tr>
+<tr><td><code>P24S</code> shared safety 24 V, causality to torque unproven</td><td>I3 §5, I5</td><td>STO channel independence, supply CCF</td><td>OQ-1 measurement; do not over-credit <code>P24S</code></td><td><strong>High</strong></td></tr>
+<tr><td>Shared supplies/grounds <code>P5M_STO</code>, <code>P5M</code>, <code>P3.3M</code>, <code>0VS</code>, <code>0VM</code></td><td>I1 §5, I5</td><td>Channel independence</td><td>Layout/grounding/EMC/EFT/surge/ESD review</td><td>Medium</td></tr>
+<tr><td><strong>Shared feedback buffer <code>IC13</code> (<code>74LVC2G17</code>, <code>P5M_STO</code>) carries both channel observations</strong></td><td>I8, I10</td><td>Both diagnostic loops lose their return leg together</td><td>HW-FMEDA/DFA cut-set; firmware sees it only as both-channel loss or <code>P5M_STO</code> fault</td><td><strong>High</strong></td></tr>
+<tr><td><strong>Shared reset domain: <code>IC2</code> (SGM809B) resets both the RZ/T2M and the Safety-MCU; <code>CN11.6 FUSA_RST</code> also reaches the Safety-MCU</strong></td><td>I8</td><td>Simultaneous loss of the diagnostic layer and the main controller</td><td>Reset-cause qualification (FW-SR-17); confirm <code>IC2</code> output stage and the one-way <code>D15</code> path</td><td>Medium</td></tr>
+<tr><td><strong>Assembly variants: "NC" 0 Ω / 10 kΩ parts that would bypass credited elements if fitted</strong> — <code>R57</code>…<code>R63</code> (bypass the second series buffer <code>IC11</code>, HFT 1→0), <code>R455</code>/<code>R456</code> (bypass the <code>IC17</code>/<code>IC19</code> OR), <code>R507</code>/<code>R508</code> (brake OR), <code>R334</code>/<code>R335</code> (connect the non-safety RZ/T2M to the arbitration net)</td><td>I8 §6.8</td><td>Silent loss of redundancy or of the arbitration boundary</td><td>Enforce a <strong>safety do-not-populate list</strong> in the BOM + AOI + first-article and end-of-line test</td><td><strong>High</strong></td></tr>
+<tr><td>Common logic family (74HCT541 both channels; 74LVC ORs)</td><td>I5</td><td>Systematic/common-component CCF</td><td>Diversity or ISO 13849 CCF scoring justification</td><td>Medium</td></tr>
+<tr><td>Shared diagnostic MCU (STM32C031) for both channels' DC</td><td>I4/I6</td><td>DC common-mode (stuck-pass)</td><td>Dynamic-timing diversity + windowed IWDG with evidence-conditional refresh; stuck-pass residual-rate FMEDA</td><td>Medium</td></tr>
+<tr><td>Shared thermal zone of <code>IGBT1</code> 6-pack</td><td>I3</td><td>Final power-path CCF</td><td>Thermal/derating analysis</td><td>Medium</td></tr>
+</tbody></table>
+<p>CCF must be <strong>substantiated</strong>, not just listed: ISO 13849-1 Annex F scoring (target ≥ 65) and/or IEC 61508 β-factor rationale, backed by layout/separation/diversity evidence.</p>
+<hr>
+<h2>7. Quantitative Targets and Closure Obligations (STD-V2-005, STD-V2-006)</h2>
+<p><strong>No values are asserted.</strong> The following are <strong>targets</strong> and the evidence that must produce them.</p>
+<table>
+<thead><tr><th>Quantity</th><th>Target</th><th>Evidence to produce it</th></tr></thead>
+<tbody>
+<tr><td>Architecture</td><td>1oo2, HFT = 1</td><td>§4 decomposition + single-fault analysis</td></tr>
+<tr><td>PFH (IEC 61508)</td><td>≤ 1e-7 /h (SIL 3, high-demand)</td><td>FMEDA with failure-rate source (e.g. SN 29500 / IEC 62380 / field data) + mission profile</td></tr>
+<tr><td>SFF</td><td>≥ 99 % (Type B, HFT = 1, Route 1H) <em>or</em> Route 2H reliability data</td><td>FMEDA safe/dangerous split + DC</td></tr>
+<tr><td>DCavg (ISO 13849)</td><td>≥ 90 % (Category 3 / PL e)</td><td>§5.3 diagnostics mapped to DU modes, validated</td></tr>
+<tr><td>MTTFd (per channel)</td><td>High (per ISO 13849 Table)</td><td>Component counts + failure rates per channel</td></tr>
+<tr><td>CCF score</td><td>≥ 65 (Annex F)</td><td>§6 mitigations with evidence</td></tr>
+<tr><td>Proof-test interval (PTI)</td><td>Application input</td><td>Latent-fault coverage (§8) + safety manual</td></tr>
+<tr><td>Process safety time (PST) / machine stopping performance</td><td>Application input (system owner)</td><td>Upstream allocation of <code>T_STO_resp</code> from the machine's stopping performance / safety distance per EN ISO 13855 (§8.1)</td></tr>
+<tr><td>Maximum STO demand rate + mission profile</td><td>Application input (system owner)</td><td>Governs the <strong>Class B</strong> diagnostic interval and therefore the admissibility of the DC credit (§8.2)</td></tr>
+</tbody></table>
+<p>Mission profile, service life, and proof-test interval are <strong>system/FSM inputs</strong> required before calculation.</p>
+<hr>
+<h2>8. Timing and Response</h2>
+<p>Three classes of time are used and are <strong>deliberately kept apart</strong>: <strong>Class A</strong> is the safety-function time, carried by hardware and credited; <strong>Class B</strong> is the diagnostic time, for which the firmware is credited with diagnostic coverage only; <strong>Class C</strong> are non-interference constraints that exist so that Class B activity can never disturb Class A. <strong>No value from one class may be used to relax another class</strong>, and no analysis, tuning, optimisation or measurement result may transfer timing credit from Class A to Class B — any such transfer re-opens the SC 2 allocation of §5 and re-classifies the firmware as an actuation channel.</p>
+<h3>8.1 Class A — safety-function timing (hardware, credited)</h3>
+<table>
+<thead><tr><th>Quantity</th><th>Definition and measurement boundary</th><th>Value</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><code>T_STO_resp,max</code></td><td>From the <code>CN5</code> demand crossing the guaranteed-off input threshold, to removal of the last active gate drive at <code>GATE_*</code></td><td><strong>≤ 100 ms (system requirement)</strong></td><td>Worst-case measurement report (VV-11)</td></tr>
+<tr><td><code>T_STO_resp,typ</code></td><td>Same boundary, nominal conditions</td><td><strong>33 ms</strong> — modelled / simulated / calculated reference; <strong>shall not be published as the declared STO response time</strong></td><td>Hardware analysis evidence (I11)</td></tr>
+<tr><td>Worst-case corner</td><td>Enable-network tolerance, <code>OE</code> effective-level tolerance, supply tolerance, temperature range</td><td><strong>To be confirmed</strong></td><td>Hardware tolerance analysis (OQ-9)</td></tr>
+<tr><td>Upstream allocation</td><td>The drive's share of the machine's overall stopping performance / safety distance (EN ISO 13855)</td><td>System input</td><td>Machine-level safety requirement (OQ-6)</td></tr>
+</tbody></table>
+<p><strong>Confirmed hardware inputs.</strong> These are <strong>design inputs</strong> to this concept, not results derived in it:</p>
+<table>
+<thead><tr><th>Class A input</th><th>Confirmed value / status</th><th>Where the evidence lives</th></tr></thead>
+<tbody>
+<tr><td><code>OE</code> effective level</td><td><strong>2 V</strong></td><td>Hardware analysis work product (I11)</td></tr>
+<tr><td>Enable-network effective series capacitance</td><td><strong>5 µF</strong></td><td>Hardware analysis work product, corrected network values (I11)</td></tr>
+<tr><td><code>T_STO_resp,typ</code></td><td><strong>33 ms</strong></td><td>Hardware analysis work product (I11)</td></tr>
+<tr><td>System reaction requirement</td><td><strong>&lt; 100 ms</strong></td><td>System safety requirement specification</td></tr>
+</tbody></table>
+<blockquote>
+<p><strong>Margin status and the withdrawn RC derivation.</strong> The confirmed <strong>33 ms</strong> typical leaves roughly a <strong>3×</strong> margin to the <strong>&lt; 100 ms</strong> requirement. Margin may only be claimed against the <strong>worst-case maximum</strong>, which is <strong>not yet measured</strong>, so the Class A margin is <strong>provisional</strong> and the worst-case corner is a closure-critical unknown. The time constant implied by the corrected component values and the confirmed typical response are <strong>not yet reconciled</strong> (<strong>OQ-12</strong>); publishing a recomputed figure would re-create that inconsistency, so this concept deliberately states <strong>no RC or attenuation figure of its own</strong>. The enable-network component values nevertheless remain <strong>change-controlled safety-relevant hardware parameters</strong>.</p>
+</blockquote>
+<p>The firmware contributes <strong>nothing</strong> to this class (D-4, §5.1).</p>
+<h3>8.2 Class B — diagnostic timing (firmware, credited for DC only)</h3>
+<p>The firmware neither actuates nor accelerates torque removal, so its diagnostic interval is <strong>not</strong> governed by the STO reaction time. It is governed by the conditions under which a DC credit is admissible in an HFT = 1 / Category 3 architecture: a dangerous fault in one channel shall be revealed <strong>before the next demand</strong> and <strong>before a second independent fault can accumulate</strong>.</p>
+<table>
+<thead><tr><th>Quantity</th><th>Rule</th><th>Owner / input</th></tr></thead>
+<tbody>
+<tr><td>DTI</td><td>Sampling + n-out-of-m confirmation + decision are <strong>all</strong> inside the DTI</td><td>Firmware (<code>Tdiag_*</code>, I10 §7)</td></tr>
+<tr><td>Diagnostic reaction</td><td>Confirmed detection → additive inhibit asserted + fault latched; worst-case value established by <strong>measurement</strong></td><td>Firmware</td></tr>
+<tr><td>Demand-rate adequacy</td><td>The fault shall be revealed <strong>before the next STO demand</strong>, with an order-of-magnitude margin to the assumed maximum demand rate</td><td>System: maximum demand rate + mission profile (OQ-6)</td></tr>
+<tr><td>Fault-accumulation bound</td><td>Detection + reaction + repair or shutdown shall fit the multiple-fault tolerance assumed in the reliability model</td><td>System: <strong>MTTR</strong> + post-detection policy, safety manual</td></tr>
+<tr><td>PFH consistency</td><td>The DTI used here shall be the <strong>same interval</strong> used in the PFH / PFHd calculation</td><td>FMEDA (§7)</td></tr>
+<tr><td>Latent-fault coverage</td><td>DU modes not covered online → defined <strong>PTI</strong> + safety-manual maintenance, consistent with the assumed mission time</td><td>System / FSM (OQ-6)</td></tr>
+<tr><td>Watchdog liveness</td><td>Safety-MCU halt / runaway revealed within a <strong>stated maximum detection time</strong>, derived from the IWDG window at the <strong>worst-case LSI tolerance in both directions</strong> — <em>not</em> stated against PST</td><td>Firmware; no peer heartbeat exists</td></tr>
+</tbody></table>
+<h3>8.3 Class C — non-interference constraints (Class B shall never disturb Class A)</h3>
+<table>
+<thead><tr><th>Constraint</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Test pulse vs demand filter</td><td>Test pulse ≈ 200 µs ≪ the 10 ms real-demand qualification filter (I10, FW-SR-16)</td></tr>
+<tr><td>Structural attenuation</td><td>The <code>STO*_EN</code> network is a low-pass whose time constant is <strong>orders of magnitude longer</strong> than a test pulse, so the excursion a test pulse can produce at <code>OE1</code> stays far below the confirmed <strong>2 V</strong> <code>OE</code> effective level. This is a <strong>hardware</strong> property, independent of any firmware filter; the numeric attenuation and its tolerance sensitivity live in the hardware analysis evidence and are not restated here</td></tr>
+<tr><td>A/B skew</td><td>Hardware channel skew (opto CTR spread + enable-network tolerance) shall be bounded and shall be smaller than the firmware mismatch-detection window</td></tr>
+<tr><td>Diagnostic activity</td><td>No diagnostic action may delay, mask or override a valid STO demand (VV-12, FW-SR-02)</td></tr>
+</tbody></table>
+<blockquote>
+<p><strong>Budget-shortfall rule.</strong> If the <strong>Class B</strong> budget cannot be met, the <strong>DC credit shall be reduced in the FMEDA</strong> — the safety requirement shall not be relaxed. If the <strong>Class A</strong> budget cannot be met, a <strong>hardware change request</strong> shall be raised. Neither class may be closed by borrowing margin from the other.</p>
+</blockquote>
+<p><code>PST</code>, <code>PTI</code>, the assumed maximum STO demand rate and the mission profile are <strong>system inputs</strong> (system / FSM owner, OQ-6). Firmware <code>Tdiag_*</code>, <code>Tsettle_*</code> and the diagnostic reaction time (I10 §7) are sized to satisfy §8.2 only. Apart from the Class A figures above, no numeric timing value is asserted here.</p>
+<hr>
+<h2>9. Reset / Restart and Fault Reaction</h2>
+<ul>
+<li><strong>Automatic restart prevention:</strong> removal of STO demand must not by itself restart motion; an explicit, separately generated enable is required (machine-level; safety-manual obligation).</li>
+<li><strong>Fault reaction:</strong> any confirmed diagnostic mismatch, supply fault, or watchdog timeout → latch fault, hold the internal PWM permission disabled (<code>STM_EN_1/2</code> = inhibit), keep the drive in the no-torque state, log fault code + timestamp + control quantities to NVM (per repo safety constitution §4), require a controlled reset.</li>
+<li><strong>Safe defaults:</strong> the internal PWM permission defaults to DISABLED on power-up/reset; the <code>STM_EN_*</code> hardware pull-ups and the TIM1 idle states hold the same direction before the CPU runs; every diagnostic fault keeps it disabled. There is no <code>PWM_PERMISSION</code> pin on this board — the permission is an internal state expressed through <code>STM_EN_1</code>/<code>STM_EN_2</code>.</li>
+</ul>
+<hr>
+<h2>10. Safety Manual Assumptions (closes STD-V2-009 seed)</h2>
+<table>
+<thead><tr><th>Topic</th><th>Integration obligation</th></tr></thead>
+<tbody>
+<tr><td>STO limits</td><td>STO is not isolation, not braking, not controlled stop, not holding torque; does not prevent coasting or vertical-load fall.</td></tr>
+<tr><td>External wiring</td><td>Two independent STO channels from a certified safety controller; dual-channel demand is the credited HFT = 1 state.</td></tr>
+<tr><td>Restart</td><td>Machine must provide automatic restart prevention; STO demand removal alone must not restart.</td></tr>
+<tr><td>Proof test</td><td>Perform STO proof test at the defined PTI; procedure to be provided (fault-injection style, §11).</td></tr>
+<tr><td>Environment / EMC</td><td>Installation (e.g. IP54 cabinet), grounding, cable routing, EMC/EFT/surge conditions per drive specification.</td></tr>
+<tr><td>Vertical / stored energy</td><td>External brake / mechanical measures required for suspended loads; STO does not hold load.</td></tr>
+<tr><td>Residual risks</td><td>List residual dangerous failures and exclusions; do not over-credit the drive STO boundary.</td></tr>
+</tbody></table>
+<hr>
+<h2>11. Verification and Validation Plan (seeds; closes STD-V2 V&amp;V gaps)</h2>
+<table>
+<thead><tr><th>V&amp;V case</th><th>Method</th><th>Pass criterion</th><th>Closes</th></tr></thead>
+<tbody>
+<tr><td><strong>VV-1 Final no-torque (system)</strong></td><td>Assert STO at <code>CN5</code>; force <code>CTL_PWM_*</code> active at S2; measure <code>GATE_*</code> and motor current</td><td>No IGBT gate drive; no torque-producing motor current</td><td>STD-V2-001, OQ-1</td></tr>
+<tr><td>VV-2 Single-fault ch A</td><td>Force <code>STO1_EN</code> inhibit, <code>STO2_EN</code> allow (and reverse)</td><td>Torque removed on single-channel demand</td><td>HFT = 1</td></tr>
+<tr><td>VV-3 <code>SF_MCU*_EN</code> fault</td><td>Drive <code>SF_MCU*_EN</code> to every state under STO demand</td><td>Cannot force buffer output enabled against STO</td><td>STD-V2-002, OQ-2</td></tr>
+<tr><td>VV-4 Supply-collapse dependency</td><td>Cut gate-drive SMPS / <code>P24S</code> with PWM forced active</td><td>Characterise (must confirm primary STO is supply-independent)</td><td>STD-V2-008, OQ-1</td></tr>
+<tr><td>VV-5 Low-side shared rail</td><td>Remove <code>P16F</code></td><td>Characterise common-mode effect on 3 low-side + brake</td><td>STD-V2-008</td></tr>
+<tr><td>VV-6 Opto diagnostic</td><td>Inject CTR loss / stuck output; run <code>STO_TEST</code></td><td>Detected within <code>Tdiag_OPTO</code>; reaction ≤ <code>Treact</code></td><td>STD-V2-007</td></tr>
+<tr><td>VV-7 Supply monitors</td><td>Force <code>P5M_STO</code>/<code>P3.3M</code> out of range</td><td>ADC analog-watchdog IRQ + digital monitor low; safe reaction</td><td>STD-V2-007</td></tr>
+<tr><td>VV-8 Diagnostic-MCU halt</td><td>Halt STM32C031 / stall scheduler</td><td>Watchdog reset to safe default within the <strong>stated watchdog maximum detection time</strong> (§8.2); <strong>torque stays removed</strong></td><td>STD-V2-003</td></tr>
+<tr><td>VV-9 Connector fault</td><td>Open/short/adjacent-short S2/CN8 PWM + P24S pins</td><td>No dangerous torque enable</td><td>STD-V2-008</td></tr>
+<tr><td>VV-10 EMC/environment</td><td>EFT/surge/ESD/thermal per profile</td><td>No loss of STO safe state</td><td>STD-V2-006/008</td></tr>
+<tr><td><strong>VV-11 STO reaction time</strong></td><td>Remove the <code>CN5</code> demand; oscilloscope on <code>STO1_EN</code>/<code>STO2_EN</code> and on <code>GATE_*</code>. Repeat over the <strong>tolerance, supply and temperature corners</strong> to establish the worst case</td><td><code>T_STO_resp,max</code> ≤ <strong>100 ms</strong> at the worst-case corner; the nominal measurement is consistent with the confirmed <strong>33 ms</strong> typical reference. The measured worst case — not the typical — becomes the declared response time (§8.1)</td><td>D-4, §1, OQ-9</td></tr>
+<tr><td><strong>VV-12 Test-pulse non-interference</strong></td><td>Inject 200 µs, 1 ms and 10 ms test pulses while running</td><td><code>STO*_EN</code> excursion stays far below the confirmed <strong>2 V</strong> <code>OE</code> effective level; PWM uninterrupted; no torque disturbance</td><td>I10 FW-SR-04/16</td></tr>
+<tr><td><strong>VV-13 TIM1 hardware-forced inhibit</strong></td><td>Inject an SRAM parity error, force CPU lockup, stop the HSE</td><td><code>PB6</code>/<code>PB7</code> reach the inhibit level with the CPU unresponsive; PWM removed at <code>CN8</code></td><td>I10 FW-SR-19</td></tr>
+<tr><td><strong>VV-14 <code>P3.3M</code> monitoring</strong></td><td>Bias <code>P3.3M</code> to 3.0 / 3.3 / 3.6 V</td><td><code>VREFINT</code>-derived value tracks the rail; out-of-window latches <code>SUPPLY_FAULT</code>; <code>P3.3M_DET2</code> stays mid-scale</td><td>D-3, FW-SR-20</td></tr>
+<tr><td><strong>VV-15 Arbitration pins</strong></td><td>Attempt to drive <code>PB8</code>/<code>PB9</code>; raise <code>GPI0x_FS</code> from <code>CN11</code></td><td>Firmware never drives them and detects a wrong pin mode; <code>OE1</code> path unaffected by the clamp</td><td>FW-SR-21</td></tr>
+<tr><td><strong>VV-16 Assembly variants</strong></td><td>AOI / first-article / end-of-line inspection</td><td><code>R57</code>…<code>R63</code>, <code>R455</code>, <code>R456</code>, <code>R507</code>, <code>R508</code>, <code>R334</code>, <code>R335</code> are <strong>unpopulated</strong></td><td>§6</td></tr>
+</tbody></table>
+<p>Each case traces to an SRS requirement and an FMEDA/FTA node.</p>
+<hr>
+<h2>12. Residual Risks and Open Questions</h2>
+<table>
+<thead><tr><th>ID</th><th>Open question</th><th>Impact if unresolved</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td><strong>OQ-1</strong></td><td>Does removing <code>CTL_PWM_*</code> at S2 (or cutting <code>P24S</code>) actually remove IGBT gate drive and motor torque?</td><td>Whole no-torque claim (STD-V2-001) unproven; may reveal supply-dependency (not 1oo2)</td><td>Power HW / V&amp;V</td></tr>
+<tr><td>OQ-2</td><td>OE truth table of <code>IC10</code>/<code>IC11</code> for all <code>STO*_EN</code> × <code>SF_MCU*_EN</code> combinations</td><td>Boundary credit of <code>SF_MCU*_EN</code></td><td>Control HW / FMEDA</td></tr>
+<tr><td>OQ-3</td><td>Are <code>RY1</code>/<code>RY2</code> (power board) safety-related (motor disconnect / dynamic brake)?</td><td>Additional safety functions may be miscredited</td><td>Power HW / safety-assessor</td></tr>
+<tr><td>OQ-4</td><td>Is <code>IC4</code> (AMC23C12) OC protection credited? Thresholds/latch/reaction?</td><td>Hardware protection DC</td><td>Power HW / FMEDA</td></tr>
+<tr><td>OQ-5</td><td>Reconcile <code>CN8</code>(control) ↔ <code>S2</code>(power) pinout including netlist rename warnings</td><td>Boundary correctness</td><td>Both HW owners</td></tr>
+<tr><td>OQ-6</td><td>PST, PTI, <strong>maximum STO demand rate</strong>, mission profile, service life, <strong>MTTR / post-detection policy</strong></td><td>All quantitative targets (§7) blocked; without the demand rate and MTTR the <strong>Class B</strong> DC credit (§8.2) cannot be closed</td><td>System / FSM</td></tr>
+<tr><td><del>OQ-7</del></td><td><del>Is <code>TIM1 BKIN</code> to be credited as a local actuator, or monitor-only?</del> <strong>Resolved:</strong> adopted as a CPU-independent <strong>hardware-forced additive inhibit</strong> (<code>PB6</code> = <code>TIM1_CH3</code>, <code>PB7</code> = <code>TIM1_CH4</code>, idle = inhibit), <strong>not</strong> credited as an actuation channel. DC credit still pending RM0490 confirmation + fault injection.</td><td>—</td><td>Firmware safety (FW-SR-19)</td></tr>
+<tr><td><strong>OQ-8</strong></td><td>Which build variant is the target product: on-board Safety-MCU <code>IC24</code>, or the external Safety PCBA via <code>CN11</code>? <code>IC64</code> permanently drives <code>SPI_MISO0_FS</code> and <code>Q6</code>/<code>Q7</code> can strip <code>IC24</code>'s inhibit authority, so the two are mutually exclusive</td><td>Determines who owns <code>OE2</code>, the DC allocation, and the whole §2.3 boundary table</td><td>System safety / HW</td></tr>
+<tr><td><strong>OQ-9</strong></td><td>Establish <code>T_STO_resp,max</code> by <strong>worst-case measurement</strong> over the tolerance, supply and temperature corners, and confirm the <strong>&lt; 100 ms</strong> requirement against the machine-level hazard analysis / stopping-performance allocation. The enable-network component values remain change-controlled safety-relevant parameters</td><td>The Class A margin stays <strong>provisional</strong> and no response time may be declared; if the requirement is ever tightened below the hardware capability, firmware would have to be credited → SC 2 allocation void</td><td>System / FSM + Control HW</td></tr>
+<tr><td><strong>OQ-12</strong></td><td>Reconcile the time constant implied by the corrected enable-network values (effective series capacitance <strong>5 µF</strong>) with the confirmed <strong>33 ms</strong> typical response, and document the reconciliation in the hardware analysis work product</td><td>§8.1 Class A evidence chain is incomplete; until then no RC or attenuation figure may be published in any concept document</td><td>Control HW</td></tr>
+<tr><td><strong>OQ-10</strong></td><td>Confirm the <code>IC17</code>/<code>IC19</code> OR truth table and the <code>OE1</code> × <code>OE2</code> combination table by measurement (still the single most load-bearing unproven item)</td><td><code>SF_MCU*_EN</code> boundary credit, FW-SR-02</td><td>Control HW / FMEDA</td></tr>
+<tr><td><strong>OQ-11</strong></td><td>Is the <code>VREFINT</code> calibration accuracy sufficient for the required <code>P3.3M</code> window? If not, an independent 3.3 V window comparator must be re-added</td><td>3.3 V rail DC</td><td>Firmware safety / HW</td></tr>
+</tbody></table>
+<hr>
+<h2>13. Handover</h2>
+<ul>
+<li><strong>safety-assessor:</strong> independently challenge the §3 primary causal claim (supply-independence), the §2.3 boundary decisions, and the §6 CCF sufficiency; verify no over-credit of <code>P24S</code>, single SMPS, <code>RY1/RY2</code>, or diagnostics.</li>
+<li><strong>safety-standard:</strong> confirm IEC 61800-5-2 evidence expectation for power-stage torque removal, and IEC 61508 / ISO 13849 treatment of a <strong>mixed signal-channel (1oo2) + shared power-path</strong> architecture (how DCavg/CCF/HFT are argued across the shared SB5–SB7 blocks).</li>
+<li><strong>FMEDA / reliability:</strong> execute §4 decomposition → §7 quantities; map §5.3 diagnostics to DU modes.</li>
+<li><strong>Control hardware:</strong> close <strong>OQ-12</strong> (reconcile the enable-network time constant with the confirmed 33 ms) and own the worst-case <code>T_STO_resp</code> measurement of <strong>OQ-9</strong> / VV-11.</li>
+<li><strong>Firmware safety:</strong> own the <strong>SC 2</strong> software evidence for the credited DC firmware (<code>sto-sil3-firmware-concept-design-exrev.md</code>) and close OQ-11.</li>
+</ul>
+<hr>
+<h2>14. Standard-Review Closure Cross-Reference</h2>
+<table>
+<thead><tr><th>Review finding (I1)</th><th>Status in this concept</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>STD-V2-001 STO safe state not complete</td><td><strong>Scoped closed</strong> (argument to motor + VV-1) — pending OQ-1 measurement</td><td>§1, §3, §11</td></tr>
+<tr><td>STD-V2-002 Boundary not closed (<code>SF_MCU*</code>, <code>CN11</code>, <code>IC24</code>)</td><td><strong>Closed by decision</strong> (all ambiguous elements classified)</td><td>§2.3</td></tr>
+<tr><td>STD-V2-003 IEC 61508-3 software applicability</td><td><strong>Decided</strong> (DC credited → <strong>SC 2</strong> obligations)</td><td>§5</td></tr>
+<tr><td>STD-V2-004 SRP/CS decomposition incomplete</td><td><strong>Provided</strong> (SB1–SB7 + SBD)</td><td>§4.2</td></tr>
+<tr><td>STD-V2-005 Category 3 / PL e evidence absent</td><td><strong>Targets + closure path</strong> (no value asserted)</td><td>§7</td></tr>
+<tr><td>STD-V2-006 IEC 61508 SIL3 evidence absent</td><td><strong>Targets + closure path</strong> (no value asserted)</td><td>§7</td></tr>
+<tr><td>STD-V2-007 Diagnostics not mapped</td><td><strong>Mapping seed</strong> provided</td><td>§5.3</td></tr>
+<tr><td>STD-V2-008 CCF/DFA not established</td><td><strong>Analysis + evidence obligations</strong></td><td>§6</td></tr>
+<tr><td>STD-V2-009 Safety manual only seeded</td><td><strong>Assumptions defined</strong></td><td>§10</td></tr>
+</tbody></table>
+<p>&lt;/content&gt; &lt;/invoke&gt;</p>
+
+</body>
+
+</html>

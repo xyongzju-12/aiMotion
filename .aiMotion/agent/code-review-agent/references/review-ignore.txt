@@ -1,0 +1,11 @@
+# Literal paths relative to the source repository root; one entry per line.
+# Matching ignores case and includes the named file/directory and its descendants.
+.aiMotion
+.claude
+.github
+.venv
+.vscode
+Tools
+ReleaseFiles
+Test Report
+reference

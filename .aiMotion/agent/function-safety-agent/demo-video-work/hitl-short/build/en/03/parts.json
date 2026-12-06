@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "video",
+    "file": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\build\\en\\03\\transition.mp4",
+    "duration": 0.6
+  },
+  {
+    "kind": "video",
+    "file": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\build\\en\\03\\recording.mp4",
+    "duration": 2.4
+  },
+  {
+    "kind": "image",
+    "file": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\media\\en-03-plan.png",
+    "duration": 6.4
+  }
+]

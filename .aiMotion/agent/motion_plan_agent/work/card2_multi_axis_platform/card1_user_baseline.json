@@ -1,0 +1,26 @@
+{
+  "file": ".aiMotion\\agent\\motion_plan_agent\\work\\card1_fpga_current_loop\\Card1_FPGA_Current_Loop.pptx",
+  "sha256": "068ed24ed00707fc00784a1aaad847668116b30061b5248814608eab4901c61b",
+  "slides": [
+    {
+      "card-title": "Card 1: Servo Drive NG Platform — FPGA",
+      "card-status": "聚焦 FPGA 电流环实现",
+      "header:technology description": "Technology description",
+      "body:technology description": "FPGA 承载完整快速电流环；ARM 负责外环、参数与通信。\n采样链：ΔΣ电流采样/Encoder 接口 → 校准与时间对齐 → Clarke / Park。\n控制链：dq PI + 解耦 + 滤波 → 矢量限幅 / 抗饱和 → SVPWM。\n设计目标：16 kHz PWM、31.25 μs 电流环更新；\n设计重点：浮点处理、数值精度、确定性流水线、计算与更新时间，资源优化。",
+      "header:potential applications in bu/lob offer": "Potential applications in BU/LoB offer",
+      "body:potential applications in bu/lob offer": "高性能单轴：LXM18H 后续平台，支撑精密定位与直线电机。\n双轴 / 多轴：复用电流环 IP；轴数由资源与时序验证决定。\n标准款：裁剪反馈与算术资源，保留统一控制接口。",
+      "header:implementation diagram": "Implementation diagram",
+      "node-label:arm": "ARM: references / parameters (atomic)",
+      "node-label:adc": "Encoder / ΔΣ\nAlign i / θe / Vdc",
+      "node-label:park": "Clarke / Park\niαβ → idq",
+      "node-label:pi": "dq PI + FF+Filter\nLimit / anti-windup",
+      "node-label:limit": "Inverse Park\nSVPWM",
+      "node-label:pwm": "PWM shadow latch\nDead time / trip",
+      "node-label:plant": "Inverter + motor\nCurrent / encoder",
+      "diagram-caption": "i / θe 带时间标记；限幅反馈用于抗饱和；硬件 Trip 独立屏蔽 PWM",
+      "header:potential positive impacts on the offer": "Potential positive impacts on the offer",
+      "body:potential positive impacts on the offer": "For customer benefits\n改善电流 / 转矩控制一致性与稳定时间；提升电流环控制带宽\nFor Schneider Electric benefits\n复用 FOC IP 与回归测试，减少外环耦合及移植工作量。",
+      "footer": "Internal | Proposed design / targets, not measured results | Sources and verification gates in slide notes"
+    }
+  ]
+}

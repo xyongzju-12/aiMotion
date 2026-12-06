@@ -1,0 +1,9 @@
+flowchart LR
+    F["Confirmed fault"] --> S1["1 · Safe state<br/>assert additive inhibit<br/>+ set fault latch<br/>(Treact,fw ≤ 10 ms)"]
+    S1 --> S2["2 · Persist<br/>minimal record:<br/>code · reset cause · counter · CRC"]
+    S2 --> S3["3 · Publish<br/>register image for master polling"]
+    S3 --> S4["4 · Block re-enable<br/>until authorized reset"]
+    classDef bad fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    class F bad;
+    class S1,S2,S3,S4 sw;

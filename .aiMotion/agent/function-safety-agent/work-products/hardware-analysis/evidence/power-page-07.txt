@@ -1,0 +1,190 @@
+A
+A
+B
+B
+C
+C
+D
+D
+E
+E
+F
+F
+G
+G
+H
+H
+4
+4
+3
+3
+2
+2
+1
+1
+00
+T Measure
+FAN散热风散下启，和STO24V共额电
+主为
+LH8050QLT1G(LRC); PBSS4350T,215(Nexperia); FMMT619(GOODWORK); FMMT619(CJ)
+备为此此：
+FMMT619TA
+是品: DIODES(美美)   hua31474_v4
+P00618028
+00
+08MAY2026
+Creation for ES Phase
+CTL_FAN_CDE
+P24S
+0VS
+0VS
+-IGBT
+0VF
+P5M
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+7
+LXM18H
+PDM
+Silas LIU
+P00618028
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+7
+LXM18H
+PDM
+Silas LIU
+P00618028
+AN N?
+AN NUMBER
+SHEET
+REV
+AN DATE
+CD
+STUDIO  DESIGN  NAME :
+ISSUED BY
+REFERENCE
+SCALE
+FOLDER :
+MODIFICATION
+PROJECT :
+DATE
+REV
+60
+LXM18H S3 Power BOARD
+08MAY2026
+9
+JPS0751008
+7
+LXM18H
+PDM
+Silas LIU
+P00618028
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+All technical information contained in this document is the exclusive property of SCHNEIDER TOSHIBA INVERTER and may neither be used nor disclosed without its prior written consent.
+C81
+100nF
+10%
+50V
+R60
+4,7K
+1%
+0,25W
+D33
+BAW56LT1G
+70V
+R65
+4,7K
+1%
+0,25W
+PC2
+EL817S1(C)(TU)-F
+1
+2
+4
+3
+R63
+1K 1%
+0,1W
+C172
+10uF
+50V
+10%
+S3A
+1
+S3B
+2
+L22
+0.1R-2A
+1
+2
+R50
+4,7K
+1%
+0,1W
+C91
+100nF
+10%
+50V
+Q2
+LH8050QLT1G
+50V
+1.5A
+1
+2
+3
+R49
+330
+1%
+0.1W
+C93
+1nF
+10%
+50V
+NC
+M
+M
+M1
+M1
+FAN_OUT
+M1
+M1
+M1
+M1

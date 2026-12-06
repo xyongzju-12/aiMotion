@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph LEFT["Specification and design"]
+        direction TB
+        A1["Firmware SRS"] --> A2["Firmware SC<br/>(this document)"] --> A3["Detailed design"] --> A4["Implementation<br/>MISRA C:2023 subset"]
+    end
+    subgraph RIGHT["Verification and validation"]
+        direction TB
+        B4["Module test<br/>+ static analysis"] --> B3["Integration test<br/>+ fault injection"] --> B2["System validation<br/>timing boundary · configuration matrix"] --> B1["Safety validation report<br/>+ assessment"]
+    end
+    A1 -. "validated by" .-> B1
+    A2 -. "verified by" .-> B2
+    A3 -. "verified by" .-> B3
+    A4 -. "verified by" .-> B4
+    classDef sw fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    class A1,A2,A3,A4,B1,B2,B3,B4 sw;

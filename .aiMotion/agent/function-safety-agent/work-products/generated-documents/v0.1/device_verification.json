@@ -1,0 +1,76 @@
+{
+  "device": "STM32C031K4U6",
+  "document": ".aiMotion/reference_base/MCU/STM32C031.pdf",
+  "document_sha256": "adfe6b300e49fd9175a5076d79e6988eda91bf43c32b58a1e6d167c04c33b102",
+  "revision": "DS13867 Rev 1",
+  "checks": {
+    "Cortex-M0+": true,
+    "48MHzMaximum": true,
+    "FlashK4_16KB": true,
+    "SRAM12KBParity": true,
+    "MPUPresent": true,
+    "ADC_IN17_18_19": true,
+    "PA11PA12DefaultRemap": true,
+    "IWDGIndependentLSI": true,
+    "U6Temperature": true
+  },
+  "facts": {
+    "DEV-CORE": {
+      "pages": [
+        1,
+        9,
+        11
+      ],
+      "fact": "Cortex-M0+ with maximum 48 MHz clock; local DS13867 Rev 1."
+    },
+    "DEV-MEM": {
+      "pages": [
+        1,
+        11,
+        12,
+        104
+      ],
+      "fact": "K4 selects 16 KB Flash; 12 KB SRAM with parity; CRC unit available."
+    },
+    "DEV-MPU": {
+      "pages": [
+        11
+      ],
+      "fact": "Supplied datasheet describes an MPU; configuration and coverage not demonstrated."
+    },
+    "DEV-ADC": {
+      "pages": [
+        19,
+        20,
+        32
+      ],
+      "fact": "ADC and internal reference documented; PB0/PB1/PB2 map to ADC_IN17/18/19."
+    },
+    "DEV-GPIO": {
+      "pages": [
+        19,
+        28,
+        32,
+        33,
+        34,
+        35
+      ],
+      "fact": "32-pin map supports identified GPIO roles; default PA11/PA12 may be remapped to PA9/PA10 via SYSCFG_CFGR1; peripheral configuration remains pending."
+    },
+    "DEV-WDG": {
+      "pages": [
+        17,
+        22
+      ],
+      "fact": "IWDG uses independent LSI; WWDG also documented; reset safe-state behavior not proven."
+    },
+    "DEV-ORDER": {
+      "pages": [
+        104
+      ],
+      "fact": "K=32 pins, 4=16 KB Flash, U=UFQFPN, suffix 6=-40 to +85 C ambient and 105 C junction."
+    }
+  },
+  "restricted_source_redistributed": false,
+  "limitations": "Source-level capability verification only; fitted silicon, register configuration and target behavior unverified."
+}

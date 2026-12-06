@@ -1,0 +1,946 @@
+{
+  "zh": [
+    {
+      "id": "01",
+      "stage": 0,
+      "start": 0,
+      "duration": 10.9,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\01\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "人负责决策，AI 辅助工作",
+        "subtitle": "场景",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-01-slide1.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "人负责决策，AI 辅助工作",
+            "body": "Real evidence / current run",
+            "source": "slide1 / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 0,
+        "previousStage": null,
+        "stageStart": false
+      }
+    },
+    {
+      "id": "02",
+      "stage": 1,
+      "start": 10.9,
+      "duration": 11.3,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\02\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "一个 Agent，四项直接调用的 Skill",
+        "subtitle": "架构",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-02-slide2.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "一个 Agent，四项直接调用的 Skill",
+            "body": "Real evidence / current run",
+            "source": "slide2 / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 1,
+        "previousStage": 0,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "03",
+      "stage": 2,
+      "start": 22.200000000000003,
+      "duration": 9.4,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\03\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "先确认边界和输入基线",
+        "subtitle": "规划",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-03-plan.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "先确认边界和输入基线",
+            "body": "Real evidence / current run",
+            "source": "plan / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 2,
+        "previousStage": 1,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "04",
+      "stage": 3,
+      "start": 31.6,
+      "duration": 13.933333333333334,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\04\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "从真实 Skill 到硬件证据",
+        "subtitle": "硬件证据",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-04-skill.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "从真实 Skill 到硬件证据",
+            "body": "Real evidence / current run",
+            "source": "skill / current run"
+          },
+          {
+            "at": 4.47,
+            "image": "media/zh-04-hardware.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "从真实 Skill 到硬件证据",
+            "body": "Real evidence / current run",
+            "source": "hardware / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 3,
+        "previousStage": 2,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "05",
+      "stage": 4,
+      "start": 45.53333333333333,
+      "duration": 23.4,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\05\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "架构先行，需求可追溯",
+        "subtitle": "生成",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-05-concept.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "架构先行，需求可追溯",
+            "body": "Real evidence / current run",
+            "source": "concept / current run"
+          },
+          {
+            "at": 12,
+            "image": "media/zh-05-requirement.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "架构先行，需求可追溯",
+            "body": "Real evidence / current run",
+            "source": "requirement / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 4,
+        "previousStage": 3,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "06",
+      "stage": 5,
+      "start": 68.93333333333334,
+      "duration": 10.733333333333333,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\06\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "只读挑战，六项发现仍未关闭",
+        "subtitle": "评审",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-06-assessment.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "只读挑战，六项发现仍未关闭",
+            "body": "Real evidence / current run",
+            "source": "assessment / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 5,
+        "previousStage": 4,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "07",
+      "stage": 6,
+      "start": 79.66666666666667,
+      "duration": 14.3,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\07\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "修订文档，不削弱安全要求",
+        "subtitle": "修订",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-07-revision.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "修订文档，不削弱安全要求",
+            "body": "Real evidence / current run",
+            "source": "revision / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 6,
+        "previousStage": 5,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "08",
+      "stage": 7,
+      "start": 93.96666666666667,
+      "duration": 24.2,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\zh\\08\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "Human-in-the-Loop / 人类在环",
+        "subtitle": "人类在环",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/zh-08-human.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "Human-in-the-Loop / 人类在环",
+            "body": "Concept illustration",
+            "source": "human / current run"
+          }
+        ],
+        "lang": "zh",
+        "stages": [
+          "场景",
+          "架构",
+          "规划",
+          "硬件证据",
+          "生成",
+          "评审",
+          "修订",
+          "人类在环"
+        ],
+        "stage": 7,
+        "previousStage": 6,
+        "stageStart": true
+      }
+    }
+  ],
+  "en": [
+    {
+      "id": "01",
+      "stage": 0,
+      "start": 0,
+      "duration": 10.9,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\01\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "People own decisions. AI assists the work.",
+        "subtitle": "Context",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-01-slide1.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "People own decisions. AI assists the work.",
+            "body": "Real evidence / current run",
+            "source": "slide1 / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 0,
+        "previousStage": null,
+        "stageStart": false
+      }
+    },
+    {
+      "id": "02",
+      "stage": 1,
+      "start": 10.9,
+      "duration": 11.3,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\02\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "One agent. Four direct Skills.",
+        "subtitle": "Architecture",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-02-slide2.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "One agent. Four direct Skills.",
+            "body": "Real evidence / current run",
+            "source": "slide2 / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 1,
+        "previousStage": 0,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "03",
+      "stage": 2,
+      "start": 22.200000000000003,
+      "duration": 9.4,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\03\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "Start with scope and a controlled baseline",
+        "subtitle": "Planning",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-03-plan.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "Start with scope and a controlled baseline",
+            "body": "Real evidence / current run",
+            "source": "plan / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 2,
+        "previousStage": 1,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "04",
+      "stage": 3,
+      "start": 31.6,
+      "duration": 13.933333333333334,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\04\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "From actual Skill instructions to hardware evidence",
+        "subtitle": "Hardware",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-04-skill.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "From actual Skill instructions to hardware evidence",
+            "body": "Real evidence / current run",
+            "source": "skill / current run"
+          },
+          {
+            "at": 4.47,
+            "image": "media/en-04-hardware.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "From actual Skill instructions to hardware evidence",
+            "body": "Real evidence / current run",
+            "source": "hardware / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 3,
+        "previousStage": 2,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "05",
+      "stage": 4,
+      "start": 45.53333333333333,
+      "duration": 23.4,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\05\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "Architecture first. Traceable requirements follow.",
+        "subtitle": "Generation",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-05-concept.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "Architecture first. Traceable requirements follow.",
+            "body": "Real evidence / current run",
+            "source": "concept / current run"
+          },
+          {
+            "at": 12,
+            "image": "media/en-05-requirement.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "Architecture first. Traceable requirements follow.",
+            "body": "Real evidence / current run",
+            "source": "requirement / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 4,
+        "previousStage": 3,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "06",
+      "stage": 5,
+      "start": 68.93333333333334,
+      "duration": 10.733333333333333,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\06\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "Read-only challenge. Six findings remain open.",
+        "subtitle": "Assessment",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-06-assessment.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "Read-only challenge. Six findings remain open.",
+            "body": "Real evidence / current run",
+            "source": "assessment / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 5,
+        "previousStage": 4,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "07",
+      "stage": 6,
+      "start": 79.66666666666667,
+      "duration": 14.3,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\07\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "Revise documents. Preserve safety obligations.",
+        "subtitle": "Revision",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-07-revision.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "Revise documents. Preserve safety obligations.",
+            "body": "Real evidence / current run",
+            "source": "revision / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 6,
+        "previousStage": 5,
+        "stageStart": true
+      }
+    },
+    {
+      "id": "08",
+      "stage": 7,
+      "start": 93.96666666666667,
+      "duration": 24.2,
+      "voice": "C:\\Workspace\\AI_MotionFW_Review\\.aiMotion\\agent\\function-safety-agent\\demo-video-work\\hitl-short\\audio\\en\\08\\voice.wav",
+      "scene": {
+        "type": "evidence",
+        "title": "Human-in-the-Loop",
+        "subtitle": "Human review",
+        "source": "Current run / 2026-10-08",
+        "cards": [],
+        "cues": [
+          {
+            "at": 0,
+            "image": "media/en-08-human.png",
+            "imageSize": [
+              1920,
+              1080
+            ],
+            "crop": [
+              0,
+              0,
+              1920,
+              1080
+            ],
+            "box": [
+              70,
+              230,
+              1780,
+              700
+            ],
+            "title": "Human-in-the-Loop",
+            "body": "Concept illustration",
+            "source": "human / current run"
+          }
+        ],
+        "lang": "en",
+        "stages": [
+          "Context",
+          "Architecture",
+          "Planning",
+          "Hardware",
+          "Generation",
+          "Assessment",
+          "Revision",
+          "Human review"
+        ],
+        "stage": 7,
+        "previousStage": 6,
+        "stageStart": true
+      }
+    }
+  ]
+}

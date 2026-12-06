@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>STO SIL3 / PL e Firmware Concept — Independent Safety Assessment (Consolidated)</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            margin: 40px auto;
+            max-width: 1180px;
+            line-height: 1.55;
+            color: #202428;
+            background: #ffffff;
+        }
+
+        h1 {
+            font-size: 30px;
+            border-bottom: 3px solid #b3261e;
+            padding-bottom: 10px;
+            color: #7a1a14;
+        }
+
+        h2 {
+            font-size: 23px;
+            margin-top: 40px;
+            border-bottom: 1px solid #e6d2d0;
+            padding-bottom: 6px;
+            color: #234;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-top: 26px;
+            color: #b3261e;
+        }
+
+        code {
+            background: #f4f6f8;
+            border: 1px solid #e2e8ee;
+            border-radius: 4px;
+            padding: 1px 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.92em;
+            color: #b3261e;
+        }
+
+        pre {
+            background: #f6f8fa;
+            border: 1px solid #d9e2ea;
+            border-radius: 6px;
+            padding: 14px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-family: Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 16px 0 24px;
+            font-size: 0.92em;
+        }
+
+        th,
+        td {
+            border: 1px solid #cfd8e3;
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f7ecec;
+            font-weight: 700;
+            color: #234;
+        }
+
+        tr:nth-child(even) td {
+            background: #fbfcfd;
+        }
+
+        ul,
+        ol {
+            padding-left: 28px;
+        }
+
+        blockquote {
+            border-left: 4px solid #b3261e;
+            background: #fff5f4;
+            margin: 16px 0;
+            padding: 10px 18px;
+            color: #5a1f1a;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .note {
+            color: #5a6470;
+        }
+
+        .status {
+            background: #fdf3e7;
+            border: 1px solid #e6c79a;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 14px 0;
+        }
+
+        .crit {
+            color: #b3261e;
+            font-weight: 700;
+        }
+
+        .maj {
+            color: #b8600b;
+            font-weight: 700;
+        }
+
+        .min {
+            color: #2f5d7c;
+            font-weight: 700;
+        }
+
+        .obs {
+            color: #4a6b52;
+            font-weight: 700;
+        }
+
+        strong {
+            color: #7a1a14;
+        }
+
+        .finding {
+            border-left: 4px solid #cfd8e3;
+            background: #fbfcfd;
+            padding: 8px 14px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .finding.c {
+            border-left-color: #b3261e;
+        }
+
+        .finding.m {
+            border-left-color: #b8600b;
+        }
+
+        .finding.n {
+            border-left-color: #2f5d7c;
+        }
+
+        .finding.o {
+            border-left-color: #4a6b52;
+        }
+
+        @media print {
+            body {
+                margin: 18mm;
+                max-width: none;
+            }
+
+            pre {
+                white-space: pre-wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>STO SIL3 / PL e Firmware Concept — Independent Safety Assessment<br>
+        <span style="font-size:18px;color:#5a6470;">Consolidated (assessor findings + second-reviewer opinion)</span>
+    </h1>
+
+    <p class="note">
+        Assessor role: Independent Servo Functional Safety Assessor, <code>safety-assessor</code> skill &middot;
+        Date: 2026-07-28 &middot;
+        Target: <code>sto-sil3-firmware-concept-design.md</code> (STM32C031 <code>IC24</code> STO diagnostic firmware)
+        &middot;
+        Reference baseline (not assessed): <code>sto-sil3-system-concept-design.html</code>.
+    </p>
+
+    <div class="status">
+        <strong>Read-only independent assessment.</strong> This document does <strong>not</strong> approve or
+        certify SIL 3, PL e, Category 3, any DC/SFF/PFH value, tool qualification, or design freeze. It records
+        findings, evidence gaps, and closure obligations. It consolidates this assessor's independent findings with a
+        second reviewer's opinion; adopted second-reviewer points are conditioned to preserve assessment independence.
+    </div>
+
+    <h2>1. Assessment Summary</h2>
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Statement</th>
+        </tr>
+        <tr>
+            <td><strong>Target</strong></td>
+            <td>Firmware concept for <code>IC24</code> (<code>STM32C031K4U6</code>) as the STO diagnostic-coverage (DC)
+                layer of a hardware 1oo2 / HFT = 1 STO.</td>
+        </tr>
+        <tr>
+            <td><strong>Documents reviewed</strong></td>
+            <td><code>sto-sil3-firmware-concept-design.md</code> (assessed);
+                <code>sto-sil3-system-concept-design.md</code>/<code>.html</code> (baseline reference only).</td>
+        </tr>
+        <tr>
+            <td><strong>Claimed target</strong></td>
+            <td>Firmware = DC only, <strong>SC 2</strong>; hardware-borne actuation; peer MCU/UART non-safety. Parent
+                STO target SIL 3 / PL e, Cat 3.</td>
+        </tr>
+        <tr>
+            <td><strong>Safety boundary as understood</strong></td>
+            <td>Torque removal is pure-hardware (<code>STO*_EN</code> &rarr; <code>IC10/IC11</code> OE1). Firmware
+                provides DC + restart interlock + additive inhibit only; it must never override/bypass/delay a valid
+                hardware STO demand.</td>
+        </tr>
+        <tr>
+            <td><strong>Overall opinion</strong></td>
+            <td><span class="maj">Positive with conditions</span> — acceptable as a <em>preliminary concept / review
+                    baseline</em>, <strong>not</strong> ready for safety-integrity allocation freeze, external
+                assessment, or detailed implementation baseline.</td>
+        </tr>
+        <tr>
+            <td><strong>Top risk</strong></td>
+            <td>Until the OR/OE fail-safe truth table, the SC-2 integrity allocation, the internal-watchdog stuck-pass
+                coverage, and the quantitative PST/timing budget are closed, the core claim "firmware is DC-only and
+                cannot affect the STO safe state" is <strong>stated but not yet demonstrably proven</strong>.</td>
+        </tr>
+    </table>
+
+    <blockquote>
+        <strong>Convergence of the two reviews.</strong> Both this assessor and the second reviewer independently
+        converge on the same four architecture-level blockers: (1) SC-2 allocation is asserted, not substantiated;
+        (2) "additive-inhibit only" is unproven while OR/OE polarity is open; (3) dual-watchdog stuck-pass coverage is
+        over-stated; (4) no numeric timing/DC budget exists. This convergence raises confidence that these four are
+        genuine release blockers rather than stylistic preferences.
+    </blockquote>
+
+    <h2>2. Critical Boundary Checks</h2>
+    <table>
+        <tr>
+            <th>Check</th>
+            <th>Status</th>
+            <th>Evidence</th>
+            <th>Assessor comment</th>
+        </tr>
+        <tr>
+            <td>Wave 1 scope is explicit</td>
+            <td class="ok"><strong>Pass</strong></td>
+            <td>§0 H1, §1</td>
+            <td>Firmware realization of parent SBD block is clearly scoped.</td>
+        </tr>
+        <tr>
+            <td>Pure-hardware STO boundary is consistent</td>
+            <td class="maj">Unclear</td>
+            <td>§1, §5.1, OQ-F2/OQ-F6</td>
+            <td>Depends on unconfirmed OR/OE fail-safe direction and polarity.</td>
+        </tr>
+        <tr>
+            <td>IEC 61508-3 applicability is justified</td>
+            <td class="min">Pass (conditional)</td>
+            <td>§1, §12</td>
+            <td>SC-2 route stated; quantitative/independence justification missing.</td>
+        </tr>
+        <tr>
+            <td>Firmware diagnostics not improperly credited</td>
+            <td class="maj">Unclear</td>
+            <td>§1 honesty clause, §15</td>
+            <td>Correct in intent; depends on OR/OE confirmation + FMEDA.</td>
+        </tr>
+        <tr>
+            <td>Wave 2 / peer MCU cannot influence Wave 1 STO</td>
+            <td class="maj">Unclear</td>
+            <td>§2, §11</td>
+            <td>Logically isolated; hardware isolation/DFA evidence not supplied.</td>
+        </tr>
+        <tr>
+            <td>SIL3 / PL e quantitative claims are evidence-backed</td>
+            <td class="maj">Unclear</td>
+            <td>§7, §12</td>
+            <td>No numeric PST/DTI/DC asserted; blocks any effectiveness claim.</td>
+        </tr>
+        <tr>
+            <td>Cross-document consistency with baseline</td>
+            <td class="crit">Fail</td>
+            <td>Firmware SC 2 / no-heartbeat vs baseline SC 3 / heartbeat-credited</td>
+            <td>Interface-level contradiction must be reconciled to one authority.</td>
+        </tr>
+    </table>
+
+    <h2>3. Findings by Severity</h2>
+
+    <h3><span class="crit">Critical</span></h3>
+
+    <div class="finding c">
+        <p><strong>FSA-FW-001 — "Additive-inhibit only" is unproven while OR/OE fail-safe direction is open</strong></p>
+        <p><em>Affected:</em> §1, §5.1, FW-SR-02, FW-SR-10, OQ-F2, OQ-F6.</p>
+        <p><em>Evidence:</em> 74LVC1G32 OR fail-safe direction, OE active level, and polarity are marked TBC /
+            configuration items; OQ-F2 and OQ-F6 remain open.</p>
+        <p><em>Assessment:</em> If any OE/OR direction is opposite to the assumption, <code>STM_EN_*</code> /
+            <code>PWM_PERMISSION</code> can drift from "additive inhibit" toward "operation release/override", directly
+            attacking the DC-only boundary. <strong>Reframing (from second reviewer):</strong> FW-SR-02 should not be
+            phrased as "firmware shall never command a state that could enable torque" (normal running legitimately
+            requires permission outputs to leave the safe state). The verifiable proposition is: <em>no
+                firmware-controlled output, for any commanded state or credible MCU output failure, shall override,
+                mask, or delay a valid hardware STO demand.</em></p>
+        <p><em>Impact:</em> Undermines the central safety argument; blocks IEC 61508 / ISO 13849 architecture claim.</p>
+        <p><em>Recommendation:</em> Complete a full OR/OE truth table over demand/no-demand &times; MCU
+            power/reset/uninitialized &times; GPIO high/low/Hi-Z/analog &times; OR input open/short &times; OR output
+            stuck &times; OE1/OE2 &times; power-sequencing skew; confirm by fault injection; rewrite FW-SR-02 to the
+            override/mask/delay proposition and add "a single firmware or MCU failure shall not prevent either hardware
+            STO channel from reaching its safe state".</p>
+        <p><em>Owner:</em> Control HW / Firmware / FMEDA &middot; <em>Status:</em> Open (Release blocker)</p>
+    </div>
+
+    <div class="finding c">
+        <p><strong>FSA-FW-002 — No quantitative PST / diagnostic-interval / reaction-time / DC allocation
+                exists</strong></p>
+        <p><em>Affected:</em> §7, FW-SR-08, OQ-F7; baseline §8.</p>
+        <p><em>Evidence:</em> DTI + Treact &le; PST is stated but PST/PTI and all Tdiag_*/Tsettle_*/Treact are
+            undefined. A 1 ms scheduler, debounce, and watchdog windows are already fixed while PST is not.</p>
+        <p><em>Assessment:</em> Without a numeric budget, no diagnostic can be shown to converge within process safety
+            time, and no DC value can be assigned. The design order is inverted.</p>
+        <p><em>Impact:</em> Blocks all SIL3 / PL e quantitative closure and V&amp;V pass criteria.</p>
+        <p><em>Recommendation:</em> System hazard analysis fixes PST; allocate PST across sensing / SW diagnostic /
+            output reaction / HW propagation / power-stage turn-off; derive task period, IRQ priority, debounce,
+            watchdog window from the budget; measure worst case; add LSI/PCLK, temperature, voltage, ISR-preemption,
+            device-spread margins. Treat "1 ms tick" as a candidate until OQ-F7 closes.</p>
+        <p><em>Owner:</em> System / FSM / Firmware / V&amp;V &middot; <em>Status:</em> Open (Release blocker)</p>
+    </div>
+
+    <div class="finding c">
+        <p><strong>FSA-FW-003 — SC-2 integrity allocation is asserted, not substantiated</strong></p>
+        <p><em>Affected:</em> §1 (Firmware SC = SC 2), §12.</p>
+        <p><em>Evidence:</em> Rationale is "diagnostic function &rArr; one level below the hardware SIL &rArr; SC 2". No
+            integrity-allocation/independence analysis; IC24 diagnoses both channels with shared
+            CPU/Flash/RAM/clock/supply.</p>
+        <p><em>Assessment:</em> "Diagnostic" is not automatically "non-safety" and does not automatically permit a
+            one-level reduction. If FMEDA shows the credited DC is necessary to meet SIL 3 constraints, the firmware is
+            safety-related software; its required capability must come from a formal allocation. A one-level reduction
+            typically requires demonstrated independence, diagnostic failure not causing loss of the safety function,
+            timely detection by an independent means, and an explicit standard-clause basis.</p>
+        <p><em>Impact:</em> Could invalidate the software-lifecycle rigour baseline; late SC 2 &rarr; SC 3 escalation
+            causes rework.</p>
+        <p><em>Recommendation:</em> Restate as "<em>Provisional target: SC 2, subject to confirmation by system
+                safety-integrity allocation, independence analysis, FMEDA and assessor agreement; if the reduction
+                conditions cannot be demonstrated, develop to SIL 3 systematic-capability expectations.</em>" Add
+            mandatory deliverable <strong>SA-01 (Firmware integrity allocation report)</strong> answering: (1) does
+            hardware STO meet target PFH/SFF/architecture without firmware DC credit? (2) firmware DC contribution to
+            the SIL 3 numbers? (3) residual integrity if firmware fails wholesale? (4) why is SC 2 sufficient? (5) which
+            standard clause and conditions? (6) assessor acceptance? Reserve software-lifecycle activities at the
+            stricter level until closed.</p>
+        <p><em>Owner:</em> FSM / System / Firmware safety / FMEDA &middot; <em>Status:</em> Open (Release blocker)</p>
+    </div>
+
+    <h3><span class="maj">Major</span></h3>
+
+    <div class="finding m">
+        <p><strong>FSA-FW-004 — Dual-watchdog stuck-pass coverage is over-stated (internal, not independent)</strong>
+        </p>
+        <p><em>Affected:</em> §10, §15, FV-6; baseline §5.3/§6.</p>
+        <p><em>Evidence:</em> The concept states the internal dual watchdog is the sole liveness mechanism and that "a
+            dynamic time-correlated test cannot be reproduced by a corrupted CPU/RAM/ROM/clock".</p>
+        <p><em>Assessment:</em> IWDG + WWDG share one die, parts of the reset/supply domain, the same CPU configuration,
+            refresh logic, startup code, and safe-output path — internal diversity, not an independent channel. WWDG on
+            a peripheral/system clock may stop when that clock stops (only IWDG/LSI is then clock-independent). Multiple
+            stuck-pass modes keep refreshing while diagnostics have failed (PASS stuck, branch skipped, wrong read
+            address, GPIO output read-back, corrupted mask, stimulus+check corrupted alike, wrong task refreshing, state
+            machine stuck "healthy"). A single CPU generating stimulus, sampling, judging pass, and refreshing is a
+            self-checking loop whose DC over control-flow/registers/decoding/systematic errors cannot be assumed from a
+            block diagram.</p>
+        <p><em>Impact:</em> Over-crediting would overstate MCU-fault DC and reaction-time confidence.</p>
+        <p><em>Recommendation:</em> Delete the absolute "cannot be reproduced" claim; adopt evidence-driven
+            <strong>conditional refresh</strong> (each diagnostic emits an independent time-bounded token: sequence +
+            inverted copy + time; refresh only if all tokens fresh this cycle; refresh function rejects a plain boolean;
+            A/B loops independent; late/early/duplicate/out-of-order must not refresh; WWDG early-warning ISR must not
+            rescue-refresh; refresh inhibited in fault/init states); prove each skip/repeat/freeze/wrong-branch class
+            stops refresh by fault injection; claim only a fault-injection-substantiated coverage. If insufficient, add
+            an internal diverse measure (OQ-F5).</p>
+        <p><em>Owner:</em> Firmware safety / FMEDA &middot; <em>Status:</em> Open (Release blocker for the stuck-pass
+            argument)</p>
+    </div>
+
+    <div class="finding m">
+        <p><strong>FSA-FW-005 — Cross-document inconsistency with system baseline (SC level and heartbeat
+                credit)</strong></p>
+        <p><em>Affected:</em> firmware §1/§11 vs baseline §5.1/§5.3/§8.</p>
+        <p><em>Evidence:</em> Firmware sets SC 2 and "peer heartbeat not credited"; baseline states SC 3 and credits
+            peer-MCU heartbeat in the reaction chain.</p>
+        <p><em>Assessment:</em> Contradiction forks FMEDA inputs, coverage targets, and safety-manual obligations.
+            Contradictions must be resolved, not silently reconciled.</p>
+        <p><em>Impact:</em> Would be flagged at external review as inconsistent boundary/credit definition.</p>
+        <p><em>Recommendation:</em> Raise a single "boundary &amp; credit unification" change note; publish one
+            authoritative position and propagate to system / firmware / V&amp;V.</p>
+        <p><em>Owner:</em> FSM / System / Firmware / Safety case owner &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <div class="finding m">
+        <p><strong>FSA-FW-006 — Local-actuator (TIM1_BKIN) credit decision unresolved; self-diagnostic scope depends on
+                it</strong></p>
+        <p><em>Affected:</em> §9 (deferred OQ-F1), §17 OQ-F1.</p>
+        <p><em>Evidence:</em> OQ-F1 leaves "credit BKIN timer-break as local actuator vs monitor-only" open; if
+            credited, the full IEC 61508-2 self-test set and RM0490 polarity apply.</p>
+        <p><em>Assessment:</em> Architecture fork that should not remain open past concept freeze. "parity/hard-fault
+            &rarr; timer break is a deterministic safe path" should not be stated as established until register config,
+            electrical output path, and fault-injection evidence exist.</p>
+        <p><em>Impact:</em> Affects the SW-SRS set, verification matrix, and tool/coverage targets.</p>
+        <p><em>Recommendation:</em> Decide the BKIN credit before FMEDA; downgrade "deterministic safe path" to
+            "candidate deterministic path, pending RM0490 config + fault-injection evidence".</p>
+        <p><em>Owner:</em> Firmware safety / FMEDA / FSM &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <div class="finding m">
+        <p><strong>FSA-FW-007 — 16 KB Flash constraint threatens realizability of the credited diagnostic set</strong>
+        </p>
+        <p><em>Affected:</em> §14, OQ-F4.</p>
+        <p><em>Evidence:</em> Flash flagged "Tight" (16 KB vs previously assumed 32 KB); OQ-F4 open.</p>
+        <p><em>Assessment:</em> If diagnostics are later trimmed to fit, DC availability may be weakened after
+            requirements are committed.</p>
+        <p><em>Impact:</em> Risk of "requirements committed, implementation shrunk".</p>
+        <p><em>Recommendation:</em> Establish a minimum-viable image budget and linker-map baseline now; bind each FW-SR
+            to its code-space cost; keep the MCU STO-diagnostic only; include full release-build map, unused-region and
+            out-of-bounds checks in V&amp;V.</p>
+        <p><em>Owner:</em> Firmware / Architecture &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <div class="finding m">
+        <p><strong>FSA-FW-008 — "Internal dual watchdog alone meets liveness/DC" lacks quantitative
+                substantiation</strong></p>
+        <p><em>Affected:</em> §10, OQ-F5.</p>
+        <p><em>Evidence:</em> The concept concedes this needs FMEDA substantiation, else an internal diverse measure
+            must be added.</p>
+        <p><em>Assessment:</em> Reasonable strategy, but the evidence does not yet exist.</p>
+        <p><em>Impact:</em> Affects MCU-fault DC and reaction-time credibility.</p>
+        <p><em>Recommendation:</em> Provide a traceable fault-mode coverage table and residual-failure-rate estimate;
+            define the trigger point for adding the internal diverse measure.</p>
+        <p><em>Owner:</em> FMEDA / Firmware &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <h3><span class="min">Minor</span></h3>
+
+    <div class="finding n">
+        <p><strong>FSA-FW-009 — "FFI not applicable" is stated too absolutely</strong></p>
+        <p><em>Affected:</em> §4. <em>Evidence:</em> The design still contains credited diagnostic core, non-safety UART
+            reporting, application-policy, and HAL/LL layers.</p>
+        <p><em>Assessment:</em> Even without an MPU / hosted application, non-credited reporting/logging/NVM/error
+            handling must be shown not to block the safety task, extend WCET, corrupt shared RAM, seize safety
+            timers/DMA, disturb the watchdog under load, alter the state machine via unvalidated commands, or exhaust
+            stack/resources.</p>
+        <p><em>Recommendation:</em> Reword to "hardware-enforced mixed-criticality partitioning is not required (no
+            unrelated application hosted); nevertheless, interference from non-credited reporting/logging/maintenance
+            with credited diagnostic execution shall be controlled and verified through static allocation, bounded
+            execution time, memory ownership, interrupt-priority rules, and resource analysis."</p>
+        <p><em>Owner:</em> Firmware / Architecture &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <div class="finding n">
+        <p><strong>FSA-FW-010 — NVM fault logging must not be a synchronous action in the fault path</strong></p>
+        <p><em>Affected:</em> §8. <em>Evidence:</em> Fault reaction logs code+timestamp+context to NVM.</p>
+        <p><em>Assessment:</em> Must avoid Flash writes during supply collapse, erase in the fault ISR, blocking the
+            safe reaction, endurance exhaustion under repeated faults, and mid-write brown-out corruption; NVM driver
+            growth also pressures the 16 KB budget.</p>
+        <p><em>Recommendation:</em> Reach the safe state first (HW/register output); stage fault context in
+            retention/fixed RAM; persist only after supply is stable and latched-safe is entered; use pre-erased log
+            slots + CRC + sequence + wear budget; an NVM write failure must not affect fault latch or safe state.</p>
+        <p><em>Owner:</em> Firmware &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <div class="finding n">
+        <p><strong>FSA-FW-011 — CRC / configuration-integrity design is incomplete</strong></p>
+        <p><em>Affected:</em> §9 (CRC), FW-SR-10/FW-SR-12.</p>
+        <p><em>Assessment:</em> A runtime Flash signature alone is insufficient: golden-CRC storage/protection against
+            common-mode tampering, coverage (boot/config/vector table/const vs application only), startup-vs-sliced
+            checking, the self-modification window, and manufacturing signature generation are undefined; CRC does not
+            cover systematic software error. "Not hard-coded" should mean "centrally managed and traceable", not
+            "runtime-changeable": prefer a single controlled static board configuration, compile-time generated,
+            read-only const, versioned + CRC, bound to the PCB assembly variant, with startup board-ID/config
+            consistency check and an auto-generated pin/polarity truth-table test.</p>
+        <p><em>Recommendation:</em> Add a configuration-integrity requirement (version, CRC, legal-domain check, startup
+            board-ID match, downgrade-to-safe on mismatch) and a CRC scope/placement/period design.</p>
+        <p><em>Owner:</em> Firmware / Configuration management &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <div class="finding n">
+        <p><strong>FSA-FW-012 — Uniform 1 ms debounce is not appropriate for all input classes</strong></p>
+        <p><em>Affected:</em> §5.1 (STO enable readback "1 ms sample + debounce").</p>
+        <p><em>Assessment:</em> Safety-demand inputs, diagnostic feedback, test pulses, supply-fault edges,
+            mechanical-contact inputs, and logic-device outputs need different time-qualification. Generic debounce on
+            pure-logic signals may delay detection, miss narrow pulses, mask oscillating faults, or collide with the
+            test-pulse window.</p>
+        <p><em>Recommendation:</em> Define a per-input time-qualification policy instead of a shared debounce.</p>
+        <p><em>Owner:</em> Firmware &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <h3><span class="obs">Observations</span></h3>
+
+    <div class="finding o">
+        <p><strong>FSA-FW-013 — State-machine responsibilities need sharpening</strong></p>
+        <p><em>Affected:</em> §6 (READY vs DRIVE_RUNNING; STO_ACTIVE &rarr; READY; DIAGNOSTIC_FAULT exit).</p>
+        <p><em>Assessment:</em> Ambiguous who requests READY &rarr; DRIVE_RUNNING, from where, and how
+            loss/stuck/duplicate requests are handled; whether the safety MCU actively authorizes running or only
+            provides <code>safe_ok</code>. STO_ACTIVE &rarr; READY needs two-channel recovery timing, manual-reset
+            requirement, reset-edge-after-recovery, held-high invalidity, and separation of fault-reset from
+            STO-restart.</p>
+        <p><em>Recommendation:</em> Give the safety-MCU output an explicit semantic (<code>SAFETY_INHIBIT</code>
+            default-active, or <code>STO_DIAG_OK</code> = diagnostic status only, not drive enable). Add: "clearing the
+            diagnostic latch shall not itself produce an operation permission; after reset, safe init and startup tests
+            must re-run."</p>
+        <p><em>Owner:</em> Firmware / System &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <div class="finding o">
+        <p><strong>FSA-FW-014 — V&amp;V plan should front-load combined-fault, control-flow, timing-boundary, and
+                resource tests</strong></p>
+        <p><em>Affected:</em> §13 (FV-1..FV-12).</p>
+        <p><em>Assessment:</em> Mostly single-point / single-dimension functional cases. External review typically
+            expects: <strong>(A) output fault matrix</strong>
+            (stuck-high/low/Hi-Z/reverse-config/wrong-pull/mode-overwrite/AF-misconfig/MCU-off-with-periph-powered/power-sequencing),
+            pass criterion "hardware STO demand still drives both channels to safe within PST"; <strong>(B) control-flow
+                fault injection</strong> (skip module, replay old PASS, reorder, run A not B, stuck pass flag, frozen
+            timestamp, counter rollback, abnormal watchdog-refresh, stuck WWDG ISR, long global-IRQ-off, main loop
+            running but ADC/GPIO stale); <strong>(C) timing-boundary</strong> (response just before/after window,
+            correct-then-stuck, baseline not restored, cross-channel crosstalk, test-pulse observed by the other
+            channel, ADC dither near threshold, LSI min/max, high/low temp, low voltage); <strong>(D)
+                resource/robustness</strong> (worst stack, nested IRQ, UART flood, STO during NVM write, supply fault
+            during Flash check, log-full, release-build map, linker unused/out-of-bounds, reset-cause register). Also
+            verify test pulses cannot momentarily release STO or produce torque in DRIVE_RUNNING.</p>
+        <p><em>Recommendation:</em> Add test groups A–D and the test-pulse-safety case.</p>
+        <p><em>Owner:</em> V&amp;V / Firmware / Hardware &middot; <em>Status:</em> Open</p>
+    </div>
+
+    <h2>4. Traceability and Evidence-Gap Matrix</h2>
+    <table>
+        <tr>
+            <th>Safety claim</th>
+            <th>Expected evidence</th>
+            <th>Available evidence</th>
+            <th>Gap</th>
+            <th>Priority</th>
+        </tr>
+        <tr>
+            <td>Firmware is additive-inhibit only; cannot override STO</td>
+            <td>OR/OE truth table, MCU output-state enumeration, power/fail-mode tests, single-fault analysis, fault
+                injection</td>
+            <td>Concept statement + OQ</td>
+            <td>OQ-F2 / OQ-F6 open</td>
+            <td class="crit">Critical</td>
+        </tr>
+        <tr>
+            <td>DTI + Treact &le; PST</td>
+            <td>PST/PTI, parameter budget, worst-case path measurement</td>
+            <td>Formula + ownership only</td>
+            <td>No numbers, no margin</td>
+            <td class="crit">Critical</td>
+        </tr>
+        <tr>
+            <td>Firmware SC = SC 2</td>
+            <td>Integrity-allocation report, independence analysis, standard-clause basis, assessor acceptance</td>
+            <td>Generic "one level below" statement</td>
+            <td>Formal allocation missing</td>
+            <td class="crit">Critical</td>
+        </tr>
+        <tr>
+            <td>Internal dual watchdog meets liveness/DC; stuck-pass covered</td>
+            <td>Fault-mode coverage, residual-failure-rate, conditional-refresh + fault-injection evidence</td>
+            <td>Principle-level; over-strong claim</td>
+            <td>Quantitative + injection evidence missing</td>
+            <td class="maj">Major</td>
+        </tr>
+        <tr>
+            <td>SC-2 lifecycle executable</td>
+            <td>Toolchain evidence, coverage strategy, requirement-to-test trace</td>
+            <td>Obligation list</td>
+            <td>Not unified with baseline</td>
+            <td class="maj">Major</td>
+        </tr>
+        <tr>
+            <td>16 KB carries all credited functions</td>
+            <td>Map file, module budget, optimization baseline</td>
+            <td>"Tight" note</td>
+            <td>No engineering closure</td>
+            <td class="maj">Major</td>
+        </tr>
+        <tr>
+            <td>Timer-break / parity-break is a deterministic safe path</td>
+            <td>RM0490 register config, output-path verification, fault injection</td>
+            <td>Datasheet feature only</td>
+            <td>Config + injection evidence missing</td>
+            <td class="maj">Major</td>
+        </tr>
+    </table>
+
+    <h2>5. Dependent-Failure / CCF Questions</h2>
+    <ol>
+        <li>Can a single OR-gate or OE2-path fault make both channels simultaneously "releasable"? (OQ-F2)</li>
+        <li>Are the two diagnostic loops sufficiently independent in timing, scheduling, and resources to avoid
+            synchronized undetected common-mode failure?</li>
+        <li>Do the digital (<code>_DET</code>) and range (<code>_DET2</code>) supply monitors share a single fragile
+            element making the diversity illusory?</li>
+        <li>Under simultaneous main-clock fault + RAM disturbance + task overload, does the watchdog strategy still meet
+            PST?</li>
+        <li>Do IWDG and WWDG share reset/supply-domain or refresh-logic elements that defeat their claimed diversity
+            under a common-cause event?</li>
+        <li>Can configuration update or version mismatch deterministically downgrade to the safe state?</li>
+        <li>Can a firmware output failure combined with a power-sequencing skew (MCU powered, STO supply absent, or
+            reverse) hold a channel releasable?</li>
+    </ol>
+
+    <h2>6. V&amp;V Readiness Review</h2>
+    <ul>
+        <li><strong>Ready</strong> for detailed V&amp;V <em>planning</em>: state machine, fault reaction, and FV seed
+            set are coherent.</li>
+        <li><strong>Not ready</strong> for external assessment or design-integrity freeze.</li>
+        <li><strong>Primary blockers:</strong> OR/OE polarity confirmation (Gate 0); quantitative PST/timing budget
+            (Gate 1); SC-2 allocation basis (Gate 1); stuck-pass / watchdog coverage substantiation (Gate 2).</li>
+        <li><strong>Test-plan strengthening:</strong> add output-fault matrix, control-flow fault injection,
+            timing-boundary tests, resource/robustness tests, and an explicit test-pulse-safety case in DRIVE_RUNNING
+            (FSA-FW-014).</li>
+    </ul>
+
+    <h2>7. Gated Closure Plan for Open Questions</h2>
+    <table>
+        <tr>
+            <th>Gate</th>
+            <th>Purpose</th>
+            <th>Items</th>
+            <th>Rationale</th>
+        </tr>
+        <tr>
+            <td><strong>Gate 0</strong></td>
+            <td>Freeze hardware semantics</td>
+            <td>OQ-F2 (OR/OE full truth table); OQ-F6 (polarity, pin, reset default); OQ-F3 (buffer feedback real
+                circuit); confirm test pulse cannot momentarily release STO or produce torque</td>
+            <td>Firmware requirements cannot stabilize until hardware semantics are fixed</td>
+        </tr>
+        <tr>
+            <td><strong>Gate 1</strong></td>
+            <td>System safety allocation</td>
+            <td>OQ-F7 (PST, PTI, mission profile); PL e route for Category/MTTFd/DCavg/CCF; residual PFH if firmware
+                fails; decide whether SC 2 is acceptable (SA-01)</td>
+            <td>Sets the quantitative and integrity basis</td>
+        </tr>
+        <tr>
+            <td><strong>Gate 2</strong></td>
+            <td>MCU &amp; diagnostic architecture</td>
+            <td>OQ-F5 (stuck-pass quantitative coverage); OQ-F1 (timer-break safety credit); CPU/Flash/RAM/clock/I/O
+                diagnostic allocation; conditional-refresh + fault-injection strategy</td>
+            <td>Substantiates DC and reaction time</td>
+        </tr>
+        <tr>
+            <td><strong>Gate 3</strong></td>
+            <td>Implementation feasibility</td>
+            <td>OQ-F4 (16 KB budget); WCET/stack/RAM; toolchain &amp; library strategy; structural-coverage capability
+            </td>
+            <td>Confirms the credited set is realizable</td>
+        </tr>
+    </table>
+
+    <h2>8. Recommended Core Safety Argument (Claim–Argument–Evidence)</h2>
+    <table>
+        <tr>
+            <th>Claim</th>
+            <th>Evidence to produce</th>
+        </tr>
+        <tr>
+            <td><strong>1. A firmware fault cannot prevent hardware STO.</strong></td>
+            <td>Schematic truth table; MCU output-state enumeration; power/fail-mode tests; single-fault analysis;
+                OE1/OE2 logic verification; fault injection.</td>
+        </tr>
+        <tr>
+            <td><strong>2. Credited diagnostics detect target DU faults within the required time.</strong></td>
+            <td>FMEDA fault-to-diagnostic mapping; diagnostic interval; worst-case reaction time; fault-injection
+                coverage; test window; residual undetected-failure rate.</td>
+        </tr>
+        <tr>
+            <td><strong>3. A diagnostic-firmware fault does not produce an unacceptable false PASS.</strong></td>
+            <td>Program-flow monitoring design; conditional watchdog refresh; RAM/Flash/clock diagnostics; control-flow
+                fault injection; software design verification; systematic-capability and tool evidence.</td>
+        </tr>
+        <tr>
+            <td><strong>4. No reset, communication fault, or configuration error causes unintended restart.</strong>
+            </td>
+            <td>Reset-state measurement; boot timing; reset/restart state machine; configuration CRC and board-ID; UART
+                malformed-command tests; STO-recovery and manual-reset tests.</td>
+        </tr>
+    </table>
+
+    <h2>9. Recommended Next Actions</h2>
+    <ol>
+        <li><strong>Must close before external assessment (Release Blockers):</strong> SC allocation basis (SA-01);
+            OR/OE/additive-inhibit truth table (OQ-F2/OQ-F6); quantitative PST timing budget (OQ-F7); stuck-pass /
+            watchdog coverage argument (OQ-F5); test-pulse safety in DRIVE_RUNNING; hardware polarity and power-up
+            default states.</li>
+        <li><strong>Must close before design/FMEDA freeze:</strong> BKIN credit decision (OQ-F1); 16 KB resource
+            baseline and function lock (OQ-F4); unify system/firmware SC and heartbeat position (FSA-FW-005).</li>
+        <li><strong>Should close before validation campaign:</strong> configuration-integrity requirement; NVM-write
+            staging; CRC scope design; per-input time-qualification; combined-fault / control-flow / timing-boundary /
+            resource test groups.</li>
+        <li><strong>Track as improvement:</strong> state-machine semantic sharpening; convert every OQ into an
+            acceptance clause with owner and milestone.</li>
+    </ol>
+
+    <h2>10. Wording Changes Recommended in the Concept</h2>
+    <p class="note">The following should not enter a frozen version as-is; condition them until evidence closes.</p>
+    <table>
+        <tr>
+            <th>Current wording</th>
+            <th>Recommended conditioned wording</th>
+        </tr>
+        <tr>
+            <td>"Firmware is determined to be SC 2"</td>
+            <td><strong>Provisional target SC 2</strong>, pending SA-01</td>
+        </tr>
+        <tr>
+            <td>"Firmware output can never enable torque"</td>
+            <td><strong>No firmware output/failure shall override, mask, or delay a valid hardware STO demand</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>"IWDG + WWDG are sufficient to solve stuck-pass"</td>
+            <td><strong>Internal diverse monitoring; coverage to be substantiated by fault injection</strong></td>
+        </tr>
+        <tr>
+            <td>"Dynamic tests cannot be reproduced by corrupted CPU/RAM/ROM"</td>
+            <td><strong>Delete the absolute claim; keep only fault-injection-substantiated coverage</strong></td>
+        </tr>
+        <tr>
+            <td>"FFI entirely not applicable"</td>
+            <td><strong>Hardware partitioning not required; interference control still required and verified</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>"parity/hard-fault &rarr; timer break is a deterministic safe path"</td>
+            <td><strong>Candidate deterministic path</strong>, pending RM0490 config + electrical-path + fault-injection
+                evidence</td>
+        </tr>
+        <tr>
+            <td>Any definitive SIL 3 / PL e feasibility judgement</td>
+            <td>Withhold until PST, DC allocation, and OR/OE truth table close</td>
+        </tr>
+    </table>
+
+    <h2>11. Assessment Status</h2>
+    <blockquote>
+        <strong>Status: Conditionally accepted as a preliminary firmware concept, with major architecture findings
+            open. Not approved for safety-integrity allocation freeze or detailed implementation
+            baseline.</strong><br><br>
+        <strong>Release blockers:</strong> SC allocation basis &middot; OR/OE/additive-inhibit truth table &middot;
+        PST &amp; quantitative timing budget &middot; stuck-pass / watchdog coverage argument &middot; test-pulse
+        safety in DRIVE_RUNNING &middot; hardware polarity and power-up default states.
+    </blockquote>
+
+    <h2>12. What Was Adopted From the Second Reviewer</h2>
+    <table>
+        <tr>
+            <th>Second-reviewer point</th>
+            <th>Assessor disposition</th>
+        </tr>
+        <tr>
+            <td>"First affirm, then challenge" structure; four core blockers</td>
+            <td class="ok"><strong>Adopted</strong> — same four blockers independently confirmed.</td>
+        </tr>
+        <tr>
+            <td>Diagnostic credit must be evidence-backed, not mechanism-named</td>
+            <td class="ok"><strong>Adopted</strong> (§3, §8).</td>
+        </tr>
+        <tr>
+            <td>Full OR/OE state enumeration</td>
+            <td class="ok"><strong>Adopted</strong> as Gate-0 blocker (FSA-FW-001).</td>
+        </tr>
+        <tr>
+            <td>Gate 0–3 sequencing of open questions</td>
+            <td class="ok"><strong>Adopted</strong> (§7).</td>
+        </tr>
+        <tr>
+            <td>Watchdog circular-diagnosis / token-based conditional refresh</td>
+            <td class="ok"><strong>Adopted</strong> (FSA-FW-004).</td>
+        </tr>
+        <tr>
+            <td>NVM staged-write strategy</td>
+            <td class="ok"><strong>Adopted</strong> (FSA-FW-010).</td>
+        </tr>
+        <tr>
+            <td>CRC integrity-design incompleteness</td>
+            <td class="ok"><strong>Adopted</strong> (FSA-FW-011).</td>
+        </tr>
+        <tr>
+            <td>Per-input time-qualification vs uniform 1 ms debounce</td>
+            <td class="ok"><strong>Adopted</strong> (FSA-FW-012).</td>
+        </tr>
+        <tr>
+            <td>SA-01 firmware integrity allocation report</td>
+            <td class="ok"><strong>Adopted</strong> (FSA-FW-003).</td>
+        </tr>
+        <tr>
+            <td>Rewrite of FW-SR-02 to "override/mask/delay" proposition</td>
+            <td class="ok"><strong>Adopted</strong> (FSA-FW-001).</td>
+        </tr>
+        <tr>
+            <td>Calling some claims "clearly over-strong / self-contradictory"</td>
+            <td class="maj"><strong>Adopted with softened wording</strong> — reframed as "stated but not yet
+                demonstrably proven / condition the wording" to keep independence and avoid over-definitive
+                concept-stage verdicts.</td>
+        </tr>
+        <tr>
+            <td>Forcing an SC 2 vs SC 3 either/or now</td>
+            <td class="min"><strong>Not adopted as a verdict</strong> — kept as a provisional target with an upgrade
+                path (SA-01).</td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

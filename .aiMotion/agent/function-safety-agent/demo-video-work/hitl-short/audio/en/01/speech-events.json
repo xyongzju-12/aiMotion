@@ -1,0 +1,110 @@
+﻿[
+    {
+        "Char":  0,
+        "At":  0.099999999999999992,
+        "Length":  3,
+        "Text":  "One"
+    },
+    {
+        "Char":  4,
+        "At":  0.32999999999999996,
+        "Length":  5,
+        "Text":  "fresh"
+    },
+    {
+        "Char":  10,
+        "At":  0.635,
+        "Length":  10,
+        "Text":  "functional"
+    },
+    {
+        "Char":  21,
+        "At":  1.145,
+        "Length":  6,
+        "Text":  "safety"
+    },
+    {
+        "Char":  28,
+        "At":  1.585,
+        "Length":  4,
+        "Text":  "task"
+    },
+    {
+        "Char":  34,
+        "At":  2.9699999999999998,
+        "Length":  3,
+        "Text":  "The"
+    },
+    {
+        "Char":  38,
+        "At":  3.13,
+        "Length":  8,
+        "Text":  "engineer"
+    },
+    {
+        "Char":  47,
+        "At":  3.63,
+        "Length":  7,
+        "Text":  "defines"
+    },
+    {
+        "Char":  55,
+        "At":  4.115,
+        "Length":  5,
+        "Text":  "scope"
+    },
+    {
+        "Char":  62,
+        "At":  4.645,
+        "Length":  7,
+        "Text":  "reviews"
+    },
+    {
+        "Char":  70,
+        "At":  5.0699999999999994,
+        "Length":  8,
+        "Text":  "evidence"
+    },
+    {
+        "Char":  80,
+        "At":  5.7,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  84,
+        "At":  5.83,
+        "Length":  7,
+        "Text":  "remains"
+    },
+    {
+        "Char":  92,
+        "At":  6.245,
+        "Length":  11,
+        "Text":  "accountable"
+    },
+    {
+        "Char":  104,
+        "At":  6.8,
+        "Length":  3,
+        "Text":  "for"
+    },
+    {
+        "Char":  108,
+        "At":  6.97,
+        "Length":  9,
+        "Text":  "decisions"
+    },
+    {
+        "Char":  118,
+        "At":  7.5349999999999993,
+        "Length":  3,
+        "Text":  "and"
+    },
+    {
+        "Char":  122,
+        "At":  7.665,
+        "Length":  8,
+        "Text":  "outcomes"
+    }
+]

@@ -1,0 +1,12 @@
+flowchart LR
+    START(( )) --> CA["Channel A<br/>opto A · enable A · buffer A"]
+    START --> CB["Channel B<br/>opto B · enable B · buffer B"]
+    CA --> END(( ))
+    CB --> END
+    DIAGN["Safety-MCU diagnostic layer<br/>NOT in the success path —<br/>acts only on the DU → DD split of A and B"]
+    DIAGN -. "diagnoses" .-> CA
+    DIAGN -. "diagnoses" .-> CB
+    classDef s fill:#fdecea,stroke:#c0392b,color:#5a1a12;
+    classDef d fill:#e6f4fa,stroke:#1c7ea8,color:#0d3a4d;
+    class CA,CB s;
+    class DIAGN d;

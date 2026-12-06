@@ -1,0 +1,11 @@
+1
+00:00:00,100 --> 00:00:04,670
+One main agent routes four direct Skills: hardware analysis, design,
+
+2
+00:00:04,670 --> 00:00:07,130
+assessment, and standards.
+
+3
+00:00:07,130 --> 00:00:09,495
+Design is reused for revision.
