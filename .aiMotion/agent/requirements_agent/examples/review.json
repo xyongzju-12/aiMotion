@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "REQ-DEMO-001",
+  "revision": 1,
+  "event": "demo/recorder/pilot/v1",
+  "state": "clarifying",
+  "title": "验证采集批次长度上限和超限提示",
+  "owner": "SA（示例角色）",
+  "scope": {
+    "product": "Demo Recorder",
+    "board": null,
+    "baseline": "demo-device-v1",
+    "target_release": null,
+    "in_scope": "演练设备启用批次诊断的采集模式",
+    "excluded": "连续采集、传输性能"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "product",
+      "source": "examples/demo-device.json",
+      "locator": "requested",
+      "version": "demo-device-v1",
+      "fact": "演练设备允许选择采样批次的长度。",
+      "limit": "合成场景，不代表真实设备。"
+    },
+    {
+      "id": "E2",
+      "kind": "product",
+      "source": "examples/demo-device.json",
+      "locator": "capped",
+      "version": "demo-device-v1",
+      "fact": "演练规格规定，批次长度不能高于缓冲区上限 U。",
+      "limit": "合成场景，不代表真实设备。"
+    },
+    {
+      "id": "E3",
+      "kind": "product",
+      "source": "examples/demo-device.json",
+      "locator": "diagnostic",
+      "version": "demo-device-v1",
+      "fact": "在启用批次诊断时，超长输入应产生一条诊断消息。",
+      "limit": "合成场景，不代表真实设备。"
+    }
+  ],
+  "analysis": {
+    "based_on": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "inference": "可先核对现有测试。",
+    "hypothesis": "边界行为需要联合验证。",
+    "counterevidence": "已有诊断需求，尚无漏报证据。",
+    "value": "防止边界回归并避免重复增加告警。",
+    "alternative": "已有匹配板型和版本的测试时复核后复用。"
+  },
+  "requirement": "批次诊断启用时，接受不超过 U 的批次，超长时限制到 U 并产生一条诊断。",
+  "constraints": {
+    "timing_resources": "本次只观察初始化逻辑，时序和资源结论需另有目标板预算与测量。",
+    "interface_compatibility": "沿用原批次格式。",
+    "failure_behavior": "不可达配置标为未验证，禁止当作通过。",
+    "safety": "specialist_required",
+    "assessment_ref": null
+  },
+  "priority": {
+    "proposal": "优先核实",
+    "rationale": "演示如何验证输入边界。",
+    "effort": "先核对配置，再估算补测投入。"
+  },
+  "dependencies": [
+    "演练板配置",
+    "缓冲区大小",
+    "既有用例"
+  ],
+  "conflicts": [],
+  "related": [],
+  "acceptance": [
+    {
+      "id": "AC-1",
+      "kind": "normal",
+      "given": "批次诊断启用，U 大于 1，设置批次长度 U−1",
+      "when": "初始化采集",
+      "then": "批次长度为 U−1，无超限诊断。",
+      "method": "在模拟设备上读取采集配置并统计诊断次数。",
+      "basis": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "AC-2",
+      "kind": "boundary",
+      "given": "批次诊断启用，U 大于 1，设置批次长度 U",
+      "when": "初始化采集",
+      "then": "批次长度为 U，无超限诊断。",
+      "method": "在模拟设备上读取采集配置并统计诊断次数。",
+      "basis": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "id": "AC-3",
+      "kind": "exception",
+      "given": "批次诊断启用，U 大于 1，设置批次长度 U+1",
+      "when": "初始化采集",
+      "then": "批次长度为 U，收到一条超限诊断。",
+      "method": "在模拟设备上读取采集配置并统计诊断次数。",
+      "basis": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "目标配置是否启用批次诊断？",
+      "owner": "平台负责人",
+      "close_with": "提供实际配置和缓冲区大小。"
+    }
+  ],
+  "next_action": "确认板型和诊断开关后再安排验证。",
+  "history": [
+    {
+      "revision": 1,
+      "change": "合成演练数据，未作产品承诺。",
+      "decision_ref": null
+    }
+  ]
+}

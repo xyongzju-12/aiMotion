@@ -1,0 +1,214 @@
+{
+  "mode": "proactive",
+  "capability": "预览峰值",
+  "trigger": "生成概览",
+  "outcome": "保留区间极值",
+  "review": {
+    "schema_version": 1,
+    "id": "REQ-PEAK-001",
+    "revision": 1,
+    "event": "demo/recorder/literature/v1",
+    "state": "clarifying",
+    "title": "离线波形概览保留短时极值",
+    "owner": "SA（示例角色）",
+    "scope": {
+      "product": "Demo Recorder",
+      "board": null,
+      "baseline": "demo-device-v1",
+      "target_release": null,
+      "in_scope": "离线查看器的压缩预览",
+      "excluded": "固件中断、原始证据替换、在线控制"
+    },
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "literature",
+        "source": "https://doi.org/10.14778/2732951.2732953",
+        "locator": "M4，折线栅格化与分组点选择",
+        "version": "PVLDB 2014",
+        "fact": "文中讨论分组首末点、最小值和最大值对折线展示的作用。",
+        "limit": "依赖其渲染模型，不能推出设备实时成本。"
+      },
+      {
+        "id": "E2",
+        "kind": "literature",
+        "source": "https://arxiv.org/abs/2305.00332",
+        "locator": "MinMaxLTTB 摘要",
+        "version": "2023",
+        "fact": "先预选极值，再对候选执行 LTTB。",
+        "limit": "二次筛选不能直接证明每桶极值都保留。"
+      },
+      {
+        "id": "E3",
+        "kind": "product",
+        "source": "examples/demo-device.json",
+        "locator": "waveform",
+        "version": "demo-device-v1",
+        "fact": "单次采集记录带有样本序列与一个可选的触发索引。",
+        "limit": "合成场景，不代表真实设备。"
+      }
+    ],
+    "analysis": {
+      "based_on": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "inference": "离线预览的峰值保留值得独立验证。",
+      "hypothesis": "等间隔抽点可能漏掉调试关心的窄峰。",
+      "counterevidence": "短记录逐点展示可能已足够，尚未取得当前查看器的抽点逻辑。",
+      "value": "调试人员能从概览定位需要放大的异常区间。",
+      "alternative": "直接展示全量，或只在离线工具评估分桶预览。"
+    },
+    "requirement": "当查看器启用概览时，每个非空区间应保留可回查原始索引的最大值与最小值，不修改原始数据。",
+    "constraints": {
+      "timing_resources": "比较全量、现有方法和候选方法的耗时及峰值内存，预算待应用负责人确认。",
+      "interface_compatibility": "原始导出格式与样本顺序保持一致。",
+      "failure_behavior": "空区间不得补造数据。",
+      "safety": "unknown",
+      "assessment_ref": null
+    },
+    "priority": {
+      "proposal": "研究池",
+      "rationale": "缺少真实长记录与性能基准，暂不进入固件开发。",
+      "effort": "先做离线对照，数据规模和渲染成本决定后续投入。"
+    },
+    "dependencies": [
+      "真实长波形",
+      "查看器分桶规则"
+    ],
+    "conflicts": [],
+    "related": [],
+    "acceptance": [
+      {
+        "id": "AC-1",
+        "kind": "normal",
+        "given": "单桶样本 [0,9,0,-7,0]",
+        "when": "生成预览",
+        "then": "保留 9@1 和 -7@3，原序列不变。",
+        "method": "Host 与全量扫描结果和输入摘要对照。",
+        "basis": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "id": "AC-2",
+        "kind": "boundary",
+        "given": "单点桶 [4]",
+        "when": "生成预览",
+        "then": "最大最小均能追至唯一原点。",
+        "method": "Host 检查返回索引。",
+        "basis": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "id": "AC-3",
+        "kind": "exception",
+        "given": "区间没有有效样本",
+        "when": "生成预览",
+        "then": "该区间标为无数据，不输出虚构零值。",
+        "method": "Host 检查空桶结果。",
+        "basis": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "现有显示是否漏峰，典型数据量多大？",
+        "owner": "应用负责人",
+        "close_with": "提供可重放的长波形、现有输出及性能预算。"
+      },
+      {
+        "question": "适用范围及证据隔离是否成立？",
+        "owner": "测试负责人与架构师",
+        "close_with": "确认适用平台和原始证据保留策略。"
+      }
+    ],
+    "next_action": "先查真实记录上的漏峰和成本。若全量展示已满足需要，停止选型。",
+    "history": [
+      {
+        "revision": 1,
+        "change": "合成演练数据，未作产品承诺。",
+        "decision_ref": null
+      }
+    ]
+  },
+  "register": [
+    {
+      "id": "E1",
+      "channel": "public",
+      "category": "observation",
+      "published": null,
+      "retrieved": "2026-12-13",
+      "applicability": "Demo Recorder · 离线查看器的压缩预览 · PVLDB 2014",
+      "access": "public",
+      "confidence": "high",
+      "reason": "已定位公开原文，限原文场景。",
+      "currency": "current",
+      "related": [],
+      "conflicts_with": [],
+      "verify": "依赖其渲染模型，不能推出设备实时成本。"
+    },
+    {
+      "id": "E2",
+      "channel": "public",
+      "category": "observation",
+      "published": null,
+      "retrieved": "2026-12-13",
+      "applicability": "Demo Recorder · 离线查看器的压缩预览 · 2023",
+      "access": "public",
+      "confidence": "high",
+      "reason": "已定位公开原文，限原文场景。",
+      "currency": "current",
+      "related": [],
+      "conflicts_with": [],
+      "verify": "二次筛选不能直接证明每桶极值都保留。"
+    },
+    {
+      "id": "E3",
+      "channel": "repository",
+      "category": "observation",
+      "published": null,
+      "retrieved": "2026-12-13",
+      "applicability": "Demo Recorder · 离线查看器的压缩预览 · demo-device-v1",
+      "access": "internal",
+      "confidence": "high",
+      "reason": "可核对演练数据。",
+      "currency": "current",
+      "related": [],
+      "conflicts_with": [],
+      "verify": "合成场景，不代表真实设备。"
+    }
+  ],
+  "coverage": [
+    {
+      "channel": "public",
+      "scope": "案例所列公开原文",
+      "status": "verified",
+      "blocking": false,
+      "note": "仅声明静态取证范围。"
+    },
+    {
+      "channel": "repository",
+      "scope": "演练设备的本地资料",
+      "status": "verified",
+      "blocking": false,
+      "note": "仅核对演练输入。"
+    },
+    {
+      "channel": "sharepoint",
+      "scope": "试点决策记录",
+      "status": "unavailable",
+      "blocking": true,
+      "note": "离线案例，无正式评估原件，需补证。"
+    }
+  ]
+}

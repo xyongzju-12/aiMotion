@@ -1,0 +1,186 @@
+{
+  "mode": "proactive",
+  "capability": "触发窗口",
+  "trigger": "打开单次记录",
+  "outcome": "解释前后点数",
+  "review": {
+    "schema_version": 1,
+    "id": "REQ-VIEW-001",
+    "revision": 1,
+    "event": "demo/recorder/competitor/v1",
+    "state": "clarifying",
+    "title": "单次采集时解释触发前后窗口",
+    "owner": "SA（示例角色）",
+    "scope": {
+      "product": "Demo Recorder",
+      "board": null,
+      "baseline": "demo-device-v1",
+      "target_release": null,
+      "in_scope": "上位机离线解释单次波形",
+      "excluded": "连续 USB 示波、触发算法和采集协议修改"
+    },
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "competitor",
+        "source": "https://infosys.beckhoff.com/content/1033/te13xx_tc3_scopeview/12307681163.html",
+        "locator": "Reporting Trigger / Trigger Group",
+        "version": "2026-12-13 查阅，网页未给产品构建号",
+        "fact": "可设置触发前最短等待及触发后继续记录的时间。",
+        "limit": "报告触发时间与设备采样点数的语义不同。"
+      },
+      {
+        "id": "E2",
+        "kind": "product",
+        "source": "examples/demo-device.json",
+        "locator": "waveform",
+        "version": "demo-device-v1",
+        "fact": "单次采集记录带有样本序列与一个可选的触发索引。",
+        "limit": "合成场景，不代表真实设备。"
+      }
+    ],
+    "analysis": {
+      "based_on": [
+        "E1",
+        "E2"
+      ],
+      "inference": "可研究用户如何判断已保存波形的事件前后覆盖范围。",
+      "hypothesis": "现有工具可能没有明确触发点的样本归属。",
+      "counterevidence": "固件已有位置字段，现有客户端可能已经显示，需要先检查。",
+      "value": "调试人员可判断记录是否足以分析事件。",
+      "alternative": "若等效信息已存在，补充使用说明并关闭新增功能提议。"
+    },
+    "requirement": "对具有有效触发索引的单次记录，查看器应分别显示触发前和触发后样本数，并明确触发点本身的归属。",
+    "constraints": {
+      "timing_resources": "离线计算，不更改采样周期和设备内存布局。",
+      "interface_compatibility": "兼容无触发索引的旧记录，保持导出内容。",
+      "failure_behavior": "索引缺失或无效时标为未知。",
+      "safety": "unknown",
+      "assessment_ref": null
+    },
+    "priority": {
+      "proposal": "先查现状",
+      "rationale": "有可比交互，缺少本机界面证据和客户反馈。",
+      "effort": "低成本核对现有界面，改动量取决于索引能否获得。"
+    },
+    "dependencies": [
+      "主机格式说明",
+      "单次波形样本"
+    ],
+    "conflicts": [],
+    "related": [],
+    "acceptance": [
+      {
+        "id": "AC-1",
+        "kind": "normal",
+        "given": "8 个有效样本，零基索引 3，触发点单列",
+        "when": "打开记录",
+        "then": "前 3 点，触发 1 点，后 4 点。",
+        "method": "Host 固定序列逐点对照，三项之和为 8。",
+        "basis": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "id": "AC-2",
+        "kind": "boundary",
+        "given": "同一序列，索引分别为 0 和 7",
+        "when": "分别打开两条记录",
+        "then": "前后计数分别为 0/7 与 7/0。",
+        "method": "Host 对照首末点。",
+        "basis": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "id": "AC-3",
+        "kind": "exception",
+        "given": "索引缺失或等于 8",
+        "when": "打开记录",
+        "then": "显示未知，原记录保持不变。",
+        "method": "Host 检查显示并比较前后原文件摘要。",
+        "basis": [
+          "E1",
+          "E2"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "客户端是否已有等效显示，索引如何定义？",
+        "owner": "应用负责人",
+        "close_with": "提供匹配版本截图、数据格式和样本。"
+      },
+      {
+        "question": "适用板型及是否仅限离线展示？",
+        "owner": "接口人与架构师",
+        "close_with": "确认板修订、作用域和专项评估结论。"
+      }
+    ],
+    "next_action": "核对一份真实导出和对应客户端，已有等效能力则关闭或改提说明文档。",
+    "history": [
+      {
+        "revision": 1,
+        "change": "合成演练数据，未作产品承诺。",
+        "decision_ref": null
+      }
+    ]
+  },
+  "register": [
+    {
+      "id": "E1",
+      "channel": "public",
+      "category": "observation",
+      "published": null,
+      "retrieved": "2026-12-13",
+      "applicability": "Demo Recorder · 上位机离线解释单次波形 · 2026-12-13 查阅，网页未给产品构建号",
+      "access": "public",
+      "confidence": "high",
+      "reason": "已定位公开原文，限原文场景。",
+      "currency": "current",
+      "related": [],
+      "conflicts_with": [],
+      "verify": "报告触发时间与设备采样点数的语义不同。"
+    },
+    {
+      "id": "E2",
+      "channel": "repository",
+      "category": "observation",
+      "published": null,
+      "retrieved": "2026-12-13",
+      "applicability": "Demo Recorder · 上位机离线解释单次波形 · demo-device-v1",
+      "access": "internal",
+      "confidence": "high",
+      "reason": "可核对演练数据。",
+      "currency": "current",
+      "related": [],
+      "conflicts_with": [],
+      "verify": "合成场景，不代表真实设备。"
+    }
+  ],
+  "coverage": [
+    {
+      "channel": "public",
+      "scope": "案例所列公开原文",
+      "status": "verified",
+      "blocking": false,
+      "note": "仅声明静态取证范围。"
+    },
+    {
+      "channel": "repository",
+      "scope": "演练设备的本地资料",
+      "status": "verified",
+      "blocking": false,
+      "note": "仅核对演练输入。"
+    },
+    {
+      "channel": "sharepoint",
+      "scope": "试点决策记录",
+      "status": "unavailable",
+      "blocking": true,
+      "note": "离线案例，无正式评估原件，需补证。"
+    }
+  ]
+}

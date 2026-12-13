@@ -1,0 +1,510 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "需求评审输入 v1（确认前快照）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "revision",
+    "event",
+    "state",
+    "title",
+    "owner",
+    "scope",
+    "evidence",
+    "analysis",
+    "requirement",
+    "constraints",
+    "priority",
+    "dependencies",
+    "conflicts",
+    "related",
+    "acceptance",
+    "questions",
+    "next_action",
+    "history"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Z0-9]+-[0-9]{3,}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "state": {
+      "enum": [
+        "candidate",
+        "clarifying",
+        "review",
+        "deferred"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "board",
+        "baseline",
+        "target_release",
+        "in_scope",
+        "excluded"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "board": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "target_release": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "in_scope": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "excluded": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "source",
+          "locator",
+          "version",
+          "fact",
+          "limit"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E[1-9][0-9]*$"
+          },
+          "kind": {
+            "enum": [
+              "competitor",
+              "literature",
+              "product",
+              "customer",
+              "business",
+              "standard",
+              "test"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "locator": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "fact": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "limit": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "based_on",
+        "inference",
+        "hypothesis",
+        "counterevidence",
+        "value",
+        "alternative"
+      ],
+      "properties": {
+        "based_on": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^E[1-9][0-9]*$"
+          }
+        },
+        "inference": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "hypothesis": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "counterevidence": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "alternative": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "requirement": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timing_resources",
+        "interface_compatibility",
+        "failure_behavior",
+        "safety",
+        "assessment_ref"
+      ],
+      "properties": {
+        "timing_resources": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "interface_compatibility": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "failure_behavior": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "safety": {
+          "enum": [
+            "unknown",
+            "specialist_required",
+            "assessed"
+          ]
+        },
+        "assessment_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "priority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposal",
+        "rationale",
+        "effort"
+      ],
+      "properties": {
+        "proposal": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "rationale": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "effort": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "related": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "given",
+          "when",
+          "then",
+          "method",
+          "basis"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AC-[1-9][0-9]*$"
+          },
+          "kind": {
+            "enum": [
+              "normal",
+              "boundary",
+              "exception"
+            ]
+          },
+          "given": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "when": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "then": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "method": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "basis": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^E[1-9][0-9]*$"
+            }
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "owner",
+          "close_with"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "close_with": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "next_action": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "change",
+          "decision_ref"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "change": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "decision_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "questions": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "conflicts": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "board": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "constraints": {
+            "type": "object",
+            "properties": {
+              "safety": {
+                "const": "assessed"
+              },
+              "assessment_ref": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "acceptance": {
+            "type": "array",
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "normal"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "boundary"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "exception"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

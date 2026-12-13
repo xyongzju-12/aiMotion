@@ -1,0 +1,30 @@
+[
+  {
+    "channel": "outlook",
+    "tool": "search_mail",
+    "arguments": {
+      "query": "DEMO waveform"
+    }
+  },
+  {
+    "channel": "minutes",
+    "tool": "read_minutes",
+    "arguments": {
+      "query": "D01"
+    }
+  },
+  {
+    "channel": "teams",
+    "tool": "search_teams",
+    "arguments": {
+      "query": "D01"
+    }
+  },
+  {
+    "channel": "shared-folder",
+    "tool": "search_files",
+    "arguments": {
+      "query": "DEMO board"
+    }
+  }
+]
